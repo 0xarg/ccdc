@@ -6,6 +6,7 @@ import SubNavigation from "@/components/shared/SubNavigation";
 import ContentSection from "@/components/shared/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import gepHero from "@/assets/gep-hero.jpg";
 import {
   Accordion,
   AccordionContent,
@@ -35,7 +36,7 @@ const GlobalEducation = () => {
       <PageHero
         breadcrumb="Programs"
         title="Global Education Programs"
-        backgroundImage="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1920&h=600&fit=crop"
+        backgroundImage={gepHero}
       />
 
       <SubNavigation items={programsSubNav} />

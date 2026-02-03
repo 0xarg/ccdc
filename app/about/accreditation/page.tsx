@@ -93,7 +93,7 @@ const Accreditation = () => {
       <PageHero
         breadcrumb="About"
         title="Accreditation & Affiliations"
-        backgroundImage={affiliationHero.src}
+        backgroundImage={affiliationHero}
       />
       
       <SubNavigation items={aboutSubNav} />

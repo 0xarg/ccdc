@@ -5,6 +5,7 @@ import SubNavigation from "@/components/shared/SubNavigation";
 import ContentSection from "@/components/shared/ContentSection";
 import AIChatbot from "@/components/AIChatbot";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import financialAidHero from "@/assets/financial-aid-hero.jpg";
 
 const subNavItems = [
   { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
@@ -20,6 +21,7 @@ const FinancialAid = () => {
       <PageHero
         breadcrumb="Admissions & Tuition"
         title="Financial Aid"
+        backgroundImage={financialAidHero}
       />
       <SubNavigation items={subNavItems} />
 

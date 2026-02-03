@@ -199,7 +199,7 @@ const TuitionCosts = () => {
       <PageHero
         breadcrumb="Admissions And Tuition /"
         title="Tuition & Costs"
-        backgroundImage={tuitionCostsHero.src}
+        backgroundImage={tuitionCostsHero}
       />
       
       <SubNavigation items={admissionsSubNav} />

@@ -64,7 +64,7 @@ const Admissions = () => {
       <PageHero
         breadcrumb="Admissions And Tuition"
         title="Admissions & Tuition"
-        backgroundImage={admissionsHero.src}
+        backgroundImage={admissionsHero}
       />
       
       <SubNavigation items={admissionsSubNav} />

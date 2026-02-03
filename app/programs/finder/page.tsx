@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { programs } from "../../../data/program";
 import AIChatbot from "@/components/AIChatbot";
+import expandingHistory from "@/assets/expanding-history.png";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -102,7 +103,7 @@ const ProgramFinder = () => {
       <PageHero
         breadcrumb="Programs"
         title="Program Finder"
-        backgroundImage="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&h=600&fit=crop"
+        backgroundImage={expandingHistory}
       />
 
       <SubNavigation items={programsSubNav} />

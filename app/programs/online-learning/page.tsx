@@ -5,8 +5,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
 import SubNavigation from "@/components/shared/SubNavigation";
 import ContentSection from "@/components/shared/ContentSection";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import onlineLearningHero from "@/assets/online-learning-hero.jpg";
 import { programs } from "../../../data/program";
 import AIChatbot from "@/components/AIChatbot";
 
@@ -29,7 +28,7 @@ const OnlineLearning = () => {
       <PageHero
         breadcrumb="Programs"
         title="Online Learning"
-        backgroundImage="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1920&h=600&fit=crop"
+        backgroundImage={onlineLearningHero}
       />
 
       <SubNavigation items={programsSubNav} />

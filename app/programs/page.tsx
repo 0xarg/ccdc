@@ -36,7 +36,7 @@ const Programs = () => {
       <PageHero
         breadcrumb="Academics"
         title="Programs"
-        backgroundImage={programsHero.src}
+        backgroundImage={programsHero}
       />
 
       <SubNavigation items={programsSubNav} />

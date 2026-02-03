@@ -171,7 +171,7 @@ const About = () => {
       <PageHero
         breadcrumb="About"
         title="About Columbia College"
-        backgroundImage={aboutHero.src}
+        backgroundImage={aboutHero}
       />
       
       <SubNavigation items={aboutSubNav} />

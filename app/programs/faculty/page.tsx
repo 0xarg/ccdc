@@ -6,6 +6,7 @@ import ContentSection from "@/components/shared/ContentSection";
 import { GraduationCap, Briefcase, Users, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AIChatbot from "@/components/AIChatbot";
+import facultyHero from "@/assets/faculty-hero.jpg";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -98,7 +99,7 @@ const Faculty = () => {
       <PageHero
         breadcrumb="Programs"
         title="Faculty"
-        backgroundImage="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1920&h=600&fit=crop"
+        backgroundImage={facultyHero}
       />
 
       <SubNavigation items={programsSubNav} />

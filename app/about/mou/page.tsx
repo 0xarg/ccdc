@@ -38,7 +38,7 @@ const MOU = () => {
       <PageHero
         breadcrumb="About"
         title="Memorandum of Understanding"
-        backgroundImage={mouHero.src}
+        backgroundImage={mouHero}
       />
       
       <SubNavigation items={aboutSubNav} />
