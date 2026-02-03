@@ -14,8 +14,8 @@ import AIChatbot from "@/components/AIChatbot";
 const admissionsSubNav = [
   { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
   { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "#" },
-  { label: "FAFSA FAQ", href: "#" },
+  { label: "Financial Aid", href: "/admissions/financial-aid" },
+  { label: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
 ];
 
 
