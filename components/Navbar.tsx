@@ -54,6 +54,7 @@ const navItems: NavItem[] = [
   },
   {
     title: "Student Services",
+    href: "/student-services",
     items: [
       { title: "Policies", href: "/student-services/policies" },
       { title: "Library", href: "/student-services/library" },
@@ -128,6 +129,42 @@ export const Navbar = () => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
+            {/* Top utility bar - hides on scroll */}
+      <div
+        className={cn(
+          "transition-all duration-500 overflow-hidden",
+          isScrolled ? "h-0 opacity-0" : "h-10 opacity-100"
+        )}
+      >
+        <div className="h-full bg-black/40 backdrop-blur-sm">
+          <div className="container-wide h-full flex items-center justify-end gap-4">
+            <a 
+              href="#" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-white/90 hover:text-white text-sm transition-colors"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Calendar
+            </a>
+            <span className="text-white/40">|</span>
+            <a 
+              href="https://ccdc.instructure.com/login/canvas" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/90 hover:text-white text-sm font-medium transition-colors"
+            >
+              CANVAS
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Main navbar */}
       <div
         className={cn(
@@ -279,7 +316,7 @@ export const Navbar = () => {
               
               {/* Research link */}
               <Link
-                href="#"
+                href="/alumni"
                 className={cn(
                   "h-12 px-4 text-sm font-medium transition-all duration-300 flex items-center relative group",
                   isScrolled 

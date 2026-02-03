@@ -13,6 +13,7 @@ interface ContentSectionProps {
   children: ReactNode;
   variant?: "light" | "dark" | "muted";
   className?: string;
+  disableAnimation?: boolean;
 }
 
 export const ContentSection = ({
@@ -24,6 +25,7 @@ export const ContentSection = ({
   children,
   variant = "light",
   className,
+  disableAnimation = false,
 }: ContentSectionProps) => {
   const { ref, isVisible } = useScrollAnimation();
 
@@ -47,7 +49,9 @@ export const ContentSection = ({
         <div
           className={cn(
             "transition-all duration-700",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            disableAnimation 
+              ? "opacity-100 translate-y-0" 
+              : (isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")
           )}
         >
           {(title || subtitle || image) && (
