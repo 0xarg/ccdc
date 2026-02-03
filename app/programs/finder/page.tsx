@@ -10,6 +10,7 @@ import ProgramFilters from "@/components/programs/ProgramFilters";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { programs } from "../../../data/program";
+import AIChatbot from "@/components/AIChatbot";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -198,6 +199,7 @@ const ProgramFinder = () => {
       </section>
 
       <Footer />
+      <AIChatbot />
     </div>
   );
 };

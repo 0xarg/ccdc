@@ -1,11 +1,12 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { useTypewriter } from "@/hooks/use-typewriter";
+import Image, { StaticImageData } from "next/image";
 
 interface PageHeroProps {
   breadcrumb: string;
   title: string;
-  backgroundImage?: string;
+  backgroundImage?: StaticImageData;
   className?: string;
 }
 
@@ -17,10 +18,11 @@ export const PageHero = ({ breadcrumb, title, backgroundImage, className }: Page
       {/* Background */}
       <div className="absolute inset-0 z-0">
         {backgroundImage ? (
-          <img
+          <Image
             src={backgroundImage}
             alt=""
             className="w-full h-full object-cover"
+            fill
           />
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary via-primary-dark to-primary" />

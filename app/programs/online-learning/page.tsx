@@ -8,6 +8,7 @@ import ContentSection from "@/components/shared/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { programs } from "../../../data/program";
+import AIChatbot from "@/components/AIChatbot";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -256,6 +257,7 @@ const OnlineLearning = () => {
       </ContentSection>
 
       <Footer />
+      <AIChatbot />
     </div>
   );
 };

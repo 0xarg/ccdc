@@ -17,6 +17,7 @@ import interactiveCalendar from "../../assets/calendar-phone.png";
 
 import Link from "next/link";
 import Image from "next/image";
+import AIChatbot from "@/components/AIChatbot";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -201,6 +202,8 @@ const Programs = () => {
       </ContentSection>
 
       <Footer />
+            <AIChatbot />
+
     </div>
   );
 };

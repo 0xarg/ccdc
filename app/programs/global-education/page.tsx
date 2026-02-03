@@ -12,6 +12,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import AIChatbot from "@/components/AIChatbot";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -352,6 +353,7 @@ const GlobalEducation = () => {
       </ContentSection>
 
       <Footer />
+      <AIChatbot />
     </div>
   );
 };

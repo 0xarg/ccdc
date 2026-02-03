@@ -12,6 +12,8 @@ import mouHero from "../../../assets/mou-hero.jpg";
 import potomac from "../../../assets/potomac.jpg";
 import strayer from "../../../assets/strayer.jpg";
 import Image from "next/image";
+import { mouPartners } from "@/data/mou-images";
+
 const aboutSubNav = [
   { label: "About", href: "/about", isAnchor: false },
   { label: "Mission & Vision", href: "/about#mission-vision", isAnchor: false },
@@ -26,40 +28,7 @@ const transferPartners = [
   { name: "Strayer University", logo: strayer },
 ];
 
-const partnerInstitutions = [
-  { name: "The Society of Business Practitioners, U.K." },
-  { name: "Kunjang University" },
-  { name: "Daegu Health College" },
-  { name: "Daejin University" },
-  { name: "Digital Seoul Culture Arts University" },
-  { name: "Seoul Digital University" },
-  { name: "Baekseok University" },
-  { name: "Baekseok Culture University" },
-  { name: "Wonkwang Health Science University" },
-  { name: "Incheon JEI University" },
-  { name: "Korea Tourism College" },
-  { name: "Daily University News Network" },
-  { name: "Korea Hotel and Tourism College" },
-  { name: "Seoul Robotics High School" },
-  { name: "Daegu Technopark Bio Industry Center" },
-  { name: "Kyungdong University" },
-  { name: "Korea Pro-Make-Up Artists Career Exchange Association" },
-  { name: "MBC Academy Beauty School" },
-  { name: "Chungbuk Health & Science University" },
-  { name: "Kwandong University" },
-  { name: "Gachon University" },
-  { name: "Konyang University" },
-  { name: "Sahmyook Health University" },
-  { name: "Gangwon Provincial College" },
-  { name: "Ansan University" },
-  { name: "Yewon Arts University" },
-  { name: "Technological Vocational College of Dezhou" },
-  { name: "Changchun Guanghua University" },
-  { name: "EC English" },
-  { name: "Hyatt Regency Tysons Corner Center" },
-  { name: "Caritas Academy" },
-  { name: "Tongmyong University" },
-];
+const partnerInstitutions = mouPartners;
 
 const MOU = () => {
   return (

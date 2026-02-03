@@ -43,23 +43,21 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    title: "Admissions & Aid",
+    title: "Admissions & Tuition",
+    href: "/admissions",
     items: [
-      { title: "How to Apply", href: "#" },
-      { title: "Tuition & Costs", href: "#" },
-      { title: "Financial Aid", href: "#" },
-      { title: "Scholarships", href: "#" },
-      { title: "FAFSA FAQ", href: "#" },
+      { title: "Tuition & Costs", href: "/admissions/tuition-costs" },
+      { title: "How to Apply", href: "/admissions/how-to-apply" },
+      { title: "Financial Aid", href: "/admissions/financial-aid" },
+      { title: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
     ],
   },
   {
-    title: "Student Life",
+    title: "Student Services",
     items: [
-      { title: "Campus Life", href: "#" },
-      { title: "Student Organizations", href: "#" },
-      { title: "International Students", href: "#" },
-      { title: "Veterans & Military", href: "#" },
-      { title: "Career Services", href: "#" },
+      { title: "Policies", href: "/student-services/policies" },
+      { title: "Library", href: "/student-services/library" },
+      { title: "CANVAS", href: "/student-services/canvas" },
     ],
   },
 ];
@@ -290,7 +288,7 @@ export const Navbar = () => {
                 )}
               >
                 <span className="relative">
-                  Research
+                  Alumni
                   <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary transform origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100" />
                 </span>
               </Link>

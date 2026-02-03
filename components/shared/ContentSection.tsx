@@ -3,8 +3,11 @@ import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { ReactNode } from "react";
 
+// include image prop
 interface ContentSectionProps {
   id?: string;
+  image?: string;
+  imageAlt?: string;
   title?: string;
   subtitle?: string;
   children: ReactNode;
@@ -14,6 +17,8 @@ interface ContentSectionProps {
 
 export const ContentSection = ({
   id,
+  image,
+  imageAlt,
   title,
   subtitle,
   children,
@@ -45,7 +50,7 @@ export const ContentSection = ({
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           )}
         >
-          {(title || subtitle) && (
+          {(title || subtitle || image) && (
             <div className="text-center mb-12">
               {title && (
                 <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
@@ -59,6 +64,9 @@ export const ContentSection = ({
                 )}>
                   {subtitle}
                 </p>
+              )}
+              {image && (
+                <img src={image} alt={imageAlt || "Content Section Image"} className="w-full h-auto" />
               )}
             </div>
           )}
