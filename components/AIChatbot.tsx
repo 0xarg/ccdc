@@ -1,10 +1,47 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
+import { X, Send, Sparkles, Loader2 } from "lucide-react";
+
+const ChatbotIcon = ({ className, capColor = "primary", bodyColor = "white" }: { className?: string; capColor?: "primary" | "foreground"; bodyColor?: "white" | "blue" }) => {
+  const capFill = capColor === "primary" ? "hsl(var(--primary))" : "hsl(var(--foreground))";
+  const bodyFill = bodyColor === "blue" ? "#a3d3e3" : "white";
+  
+  return (
+    <svg
+      viewBox="0 0 64 70"
+      className={className}
+      fill="none"
+    >
+      {/* Graduation cap */}
+      <polygon points="32,2 6,14 32,26 58,14" fill={capFill} />
+      <rect x="30" y="14" width="4" height="8" fill={capFill} />
+      {/* Tassel */}
+      <line x1="58" y1="14" x2="58" y2="24" stroke={capFill} strokeWidth="2" />
+      <circle cx="58" cy="26" r="3" fill={capFill} />
+    
+    {/* Speech bubble body - main shape */}
+    <path 
+      d="M32 18C16 18 4 28 4 41c0 7 4 13 10 17l-4 14 14-7c2.5.6 5.2 1 8 1 16 0 28-10 28-25S48 18 32 18z" 
+      fill={bodyFill}
+    />
+    
+    {/* Robot face area - dark visor */}
+    <ellipse cx="32" cy="40" rx="18" ry="12" fill="#1a2744" />
+    
+    {/* Eyes - glowing cyan */}
+    <circle cx="24" cy="40" r="4" fill="#00CFFF" />
+    <circle cx="40" cy="40" r="4" fill="#00CFFF" />
+    
+    {/* Eye highlights */}
+    <circle cx="25.5" cy="38.5" r="1.5" fill="white" opacity="0.8" />
+    <circle cx="41.5" cy="38.5" r="1.5" fill="white" opacity="0.8" />
+    </svg>
+  );
+};
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
-import { Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
-import { Input } from "./ui/input";
-import { Button } from "./ui/button";
-import { ScrollArea } from "./ui/scroll-area";
 
 interface Message {
   id: string;
@@ -25,7 +62,7 @@ export const AIChatbot = () => {
     {
       id: "welcome",
       role: "assistant",
-      content: "Hello! I'm Columbia College DC's virtual assistant. How can I help you today? Ask me about our programs, admissions, financial aid, or anything else!",
+      content: "Hi I'm Colby. How can I help you today? Feel free to ask in your own language.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -88,63 +125,79 @@ export const AIChatbot = () => {
 
   return (
     <>
-      {/* Chat Button */}
+      {/* Chat Button - Robot icon IS the button */}
       <button
         onClick={() => setIsOpen(true)}
         className={cn(
-          "fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary shadow-elegant-lg flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:shadow-xl",
+          "fixed bottom-6 right-6 z-50 w-16 h-16 flex items-center justify-center transition-all duration-300 hover:scale-110 group",
           isOpen && "scale-0 opacity-0"
         )}
         aria-label="Open AI Assistant"
       >
-        <MessageCircle className="w-6 h-6" />
-        <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full border-2 border-card animate-pulse" style={{ backgroundColor: 'hsl(160, 84%, 39%)' }} />
+        <ChatbotIcon className="w-full h-full drop-shadow-[0_4px_12px_rgba(0,0,0,0.4)] group-hover:drop-shadow-[0_4px_20px_rgba(139,21,56,0.5)]" />
+        <span className="absolute top-0 right-0 w-4 h-4 rounded-full bg-green-500 border-2 border-white animate-pulse" />
       </button>
 
       {/* Chat Dialog */}
       <div
         className={cn(
-          "fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-48px)] h-[560px] max-h-[calc(100vh-120px)] bg-card border border-border rounded-2xl shadow-elegant-lg flex flex-col overflow-hidden transition-all duration-300 origin-bottom-right",
+          "fixed bottom-6 right-6 z-50 w-[400px] max-w-[calc(100vw-48px)] h-[600px] max-h-[calc(100vh-120px)] rounded-3xl shadow-2xl flex flex-col overflow-hidden transition-all duration-500 origin-bottom-right",
+          "bg-gradient-to-b from-card to-background border border-border/50",
           isOpen ? "scale-100 opacity-100" : "scale-0 opacity-0 pointer-events-none"
         )}
       >
         {/* Header */}
-        <div className="bg-primary px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h3 className="text-white font-semibold text-sm">Columbia Assistant</h3>
-              <p className="text-white/70 text-xs">AI-powered help</p>
-            </div>
+        <div className="relative bg-gradient-to-r from-primary via-primary to-primary-dark px-5 py-5">
+          {/* Decorative pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-24 h-24 bg-white rounded-full blur-2xl" />
           </div>
-          <button
-            onClick={() => setIsOpen(false)}
-            className="w-8 h-8 rounded-full hover:bg-white/20 flex items-center justify-center text-white transition-colors"
-            aria-label="Close chat"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          
+          <div className="relative flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <ChatbotIcon className="w-14 h-14" capColor="foreground" />
+              <div>
+                <h3 className="text-white font-bold text-base">Colby Assistant</h3>
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  <p className="text-white/80 text-xs">Online • AI-powered help</p>
+                </div>
+              </div>
+            </div>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="w-10 h-10 rounded-xl hover:bg-white/20 flex items-center justify-center text-white transition-all duration-200 hover:rotate-90"
+              aria-label="Close chat"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Messages */}
-        <ScrollArea className="flex-1 p-4" ref={scrollRef}>
+        <ScrollArea className="flex-1 p-5" ref={scrollRef}>
           <div className="space-y-4">
-            {messages.map((message) => (
+            {messages.map((message, index) => (
               <div
                 key={message.id}
                 className={cn(
-                  "flex",
+                  "flex animate-fade-in",
                   message.role === "user" ? "justify-end" : "justify-start"
                 )}
+                style={{ animationDelay: `${index * 50}ms` }}
               >
+                {message.role === "assistant" && (
+                  <div className="w-8 h-8 mr-2 flex-shrink-0">
+                    <ChatbotIcon className="w-full h-full" bodyColor="blue" />
+                  </div>
+                )}
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-4 py-3 text-sm",
+                    "max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed",
                     message.role === "user"
-                      ? "bg-primary text-white rounded-br-md"
-                      : "bg-secondary text-foreground rounded-bl-md"
+                      ? "bg-gradient-to-br from-primary to-primary-dark text-white rounded-br-md shadow-lg shadow-primary/20"
+                      : "bg-secondary/80 backdrop-blur-sm text-foreground rounded-bl-md border border-border/50"
                   )}
                 >
                   {message.content}
@@ -152,9 +205,16 @@ export const AIChatbot = () => {
               </div>
             ))}
             {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-secondary rounded-2xl rounded-bl-md px-4 py-3">
-                  <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+              <div className="flex justify-start animate-fade-in">
+                <div className="w-8 h-8 mr-2 flex-shrink-0">
+                  <ChatbotIcon className="w-full h-full" bodyColor="blue" />
+                </div>
+                <div className="bg-secondary/80 backdrop-blur-sm rounded-2xl rounded-bl-md px-4 py-3 border border-border/50">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <div className="w-2 h-2 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                  </div>
                 </div>
               </div>
             )}
@@ -163,14 +223,14 @@ export const AIChatbot = () => {
 
         {/* Suggested Questions */}
         {messages.length === 1 && (
-          <div className="px-4 pb-2">
-            <p className="text-xs text-muted-foreground mb-2">Suggested questions:</p>
+          <div className="px-5 pb-3">
+            <p className="text-xs text-muted-foreground mb-3 font-medium">Quick questions:</p>
             <div className="flex flex-wrap gap-2">
               {suggestedQuestions.map((question) => (
                 <button
                   key={question}
                   onClick={() => handleSend(question)}
-                  className="text-xs bg-secondary hover:bg-secondary/80 text-foreground px-3 py-1.5 rounded-full transition-colors"
+                  className="text-xs bg-secondary/80 hover:bg-primary hover:text-white text-foreground px-3 py-2 rounded-full transition-all duration-200 border border-border/50 hover:border-primary hover:shadow-lg hover:shadow-primary/20"
                 >
                   {question}
                 </button>
@@ -180,27 +240,30 @@ export const AIChatbot = () => {
         )}
 
         {/* Input */}
-        <div className="p-4 border-t border-border">
-          <div className="flex gap-2">
+        <div className="p-4 border-t border-border/50 bg-background/80 backdrop-blur-sm">
+          <div className="flex gap-3">
             <Input
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyPress}
               placeholder="Type your message..."
-              className="flex-1 bg-secondary border-0 focus-visible:ring-1 focus-visible:ring-primary"
+              className="flex-1 bg-secondary/50 border-border/50 rounded-xl focus-visible:ring-2 focus-visible:ring-primary/50 transition-all"
               disabled={isLoading}
             />
             <Button
               onClick={() => handleSend()}
               size="icon"
-              className="bg-primary hover:bg-primary-dark text-white shrink-0"
+              className={cn(
+                "bg-gradient-to-br from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white rounded-xl shrink-0 transition-all duration-300",
+                input.trim() && "shadow-lg shadow-primary/30 hover:scale-105"
+              )}
               disabled={!input.trim() || isLoading}
             >
               <Send className="w-4 h-4" />
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground text-center mt-2">
+          <p className="text-[10px] text-muted-foreground text-center mt-3 opacity-60">
             Powered by AI • May occasionally make mistakes
           </p>
         </div>

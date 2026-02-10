@@ -175,43 +175,49 @@
   :root {
     /* Core brand colors */
     --background: 0 0% 100%;
-    --foreground: 0 0% 12%;
-    
-    /* Columbia Crimson - primary brand */
-    --primary: 352 80% 45%;
+    --foreground: 209 96% 18%;
+
+    /* Columbia Red - primary brand #ec2427 */
+    --primary: 359 85% 53%;
     --primary-foreground: 0 0% 100%;
-    --primary-dark: 352 80% 38%;
+    --primary-dark: 359 85% 45%;
+
+    /* Secondary accent colors */
+    --secondary-yellow: 52 91% 73%;
+    --secondary-blue: 195 50% 76%;
     
     /* Sophisticated neutrals */
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 12%;
+    --card-foreground: 209 96% 18%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 12%;
+    --card-foreground: 209 96% 18%;
     
-    --secondary: 0 0% 97%;
-    --secondary-foreground: 0 0% 12%;
+   --secondary: 195 50% 95%;
+    --secondary-foreground: 209 96% 18%;
     
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 195 30% 96%;
+    --muted-foreground: 209 40% 40%;
     
-    --accent: 352 80% 45%;
-    --accent-foreground: 0 0% 100%;
+     --accent: 52 91% 73%;
+    --accent-foreground: 209 96% 18%;
+
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 352 80% 45%;
+ --border: 209 20% 88%;
+    --input: 209 20% 88%;
+    --ring: 359 85% 53%;
+
     
     --success: 160 84% 39%;
     
     --radius: 0.5rem;
     
     /* Section backgrounds */
-    --section-light: 0 0% 98%;
-    --section-dark: 0 0% 8%;
+   --section-light: 195 30% 97%;
+    --section-dark: 209 96% 18%;
     --section-dark-foreground: 0 0% 100%;
     
     /* Sidebar */
@@ -226,45 +232,47 @@
   }
 
   .dark {
-    --background: 0 0% 6%;
+    --background: 209 96% 8%;
     --foreground: 0 0% 98%;
     
-    --primary: 352 80% 50%;
+    --primary: 359 85% 55%;
     --primary-foreground: 0 0% 100%;
     
-    --card: 0 0% 8%;
+     --secondary-yellow: 52 91% 73%;
+    --secondary-blue: 195 50% 76%;
+    --card: 209 80% 12%;
     --card-foreground: 0 0% 98%;
     
-    --popover: 0 0% 8%;
+    --popover: 209 80% 12%;
     --popover-foreground: 0 0% 98%;
     
-    --secondary: 0 0% 15%;
+    --secondary: 209 60% 20%;
     --secondary-foreground: 0 0% 98%;
     
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+   --muted: 209 50% 18%;
+    --muted-foreground: 195 30% 70%;
     
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    
+   --accent: 52 91% 73%;
+    --accent-foreground: 209 96% 18%;
+
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 352 80% 50%;
+ --border: 209 50% 25%;
+    --input: 209 50% 25%;
+    --ring: 359 85% 55%;
     
-    --section-light: 0 0% 10%;
-    --section-dark: 0 0% 4%;
+    --section-light: 209 80% 12%;
+    --section-dark: 209 96% 10%;
     
-    --sidebar-background: 0 0% 10%;
+--sidebar-background: 209 80% 12%;
     --sidebar-foreground: 0 0% 96%;
-    --sidebar-primary: 352 76% 48%;
+    --sidebar-primary: 359 85% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 16%;
+    --sidebar-accent: 209 60% 20%;
     --sidebar-accent-foreground: 0 0% 96%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 352 91% 60%;
+    --sidebar-border: 209 50% 25%;
+    --sidebar-ring: 359 85% 60%;
   }
 
   * {

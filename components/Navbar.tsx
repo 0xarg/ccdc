@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -139,9 +139,7 @@ export const Navbar = () => {
         <div className="h-full bg-black/40 backdrop-blur-sm">
           <div className="container-wide h-full flex items-center justify-end gap-4">
             <a 
-              href="#" 
-              target="_blank" 
-              rel="noopener noreferrer"
+              href="/calendar" 
               className="flex items-center gap-2 text-white/90 hover:text-white text-sm transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,6 +159,14 @@ export const Navbar = () => {
             >
               CANVAS
             </a>
+            <span className="text-white/40">|</span>
+             <Link 
+              href="/contact"
+              className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              Contact
+            </Link>
           </div>
         </div>
       </div>

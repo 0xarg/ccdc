@@ -1,25 +1,34 @@
+"use client";
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
 import SubNavigation from "@/components/shared/SubNavigation";
 import ContentSection from "@/components/shared/ContentSection";
+import QuickInfo from "@/components/QuickInfo";
 import AIChatbot from "@/components/AIChatbot";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone } from "lucide-react";
-import julie from "@/assets/julie-park.jpg";
-import brisilda from "@/assets/brisilda-lekorgo.jpg";
-import faisal from "@/assets/faisal-amarkhil.jpg";
-import nargis from "@/assets/nargis-azizi.jpg";
-import andrea from "@/assets/andrea-de-pablo.jpg";
-import joy from "@/assets/joy-uthenphan.jpg";
-import howToApplyHero from "@/assets/how-to-apply-hero.jpg";
+import { cn } from "@/lib/utils";
 
 const subNavItems = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
+  { label: "Tuition & Costs", href: "/admissions/tuition" },
   { label: "How to Apply", href: "/admissions/how-to-apply" },
   { label: "Financial Aid", href: "/admissions/financial-aid" },
   { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },
+];
+
+const sidebarNav = [
+  { id: "overview", label: "How to Apply for On-Ground Programs" },
+  { id: "visas", label: "Visas" },
+  { id: "f1-students", label: "F-1 Students" },
+  { id: "f1-application", label: "F-1 Application" },
+  { id: "f1-denial", label: "F-1 Application Denial" },
+  { id: "f1-orientation", label: "F-1 Orientation" },
+  { id: "f1-online-j1", label: "F-1 Online for J-1 Programs" },
+  { id: "j1-registration", label: "J-1 Online Registration" },
+  { id: "j1-denial", label: "J-1 Application Denial" },
+  { id: "maintaining-visa", label: "Maintaining Visa Status" },
 ];
 
 const admissionsReps = [
@@ -29,7 +38,7 @@ const admissionsReps = [
     description: "Contact for questions about the enrollment process.",
     email: "juliep@ccdc.edu",
     phone: "(703) 206-0508",
-    image: julie,
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face",
     flag: null,
   },
   {
@@ -38,7 +47,7 @@ const admissionsReps = [
     description: "From Albania. Contact for questions about the enrollment process.",
     email: "brosildal@ccdc.edu",
     phone: "(240) 687-8045",
-    image: brisilda,
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face",
     flag: "🇦🇱",
   },
   {
@@ -47,7 +56,7 @@ const admissionsReps = [
     description: "From Afghanistan. Contact for enrollment assistance.",
     email: "faisala@ccdc.edu",
     phone: "(571) 552-2655",
-    image: faisal,
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face",
     flag: "🇦🇫",
   },
   {
@@ -56,7 +65,7 @@ const admissionsReps = [
     description: "From Afghanistan. Contact for enrollment assistance.",
     email: "nargisa@ccdc.edu",
     phone: "(703) 843-5026",
-    image: nargis,
+    image: "https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=150&h=150&fit=crop&crop=face",
     flag: "🇦🇫",
   },
   {
@@ -65,7 +74,7 @@ const admissionsReps = [
     description: "From Spain. Contact for enrollment assistance.",
     email: "andreap@ccdc.edu",
     phone: "(703) 202-0203",
-    image: andrea,
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face",
     flag: "🇪🇸",
   },
   {
@@ -74,1239 +83,570 @@ const admissionsReps = [
     description: "From Thailand. Specializes in the Dental Laboratory Technology program.",
     email: "joyu@ccdc.edu",
     phone: "(703) 943-6163",
-    image: joy,
+    image: "https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=150&h=150&fit=crop&crop=face",
     flag: "🇹🇭",
   },
 ];
 
 const HowToApply = () => {
+  const [activeSection, setActiveSection] = useState("overview");
+
+  const renderContent = () => {
+    switch (activeSection) {
+      case "overview":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">How to Apply for On-Ground Programs</h2>
+              <p className="text-muted-foreground mb-6">An Overview</p>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 1: Pay Fees</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Registration Fee of $150 must be paid by each new student at the time of initial enrollment.</li>
+                  <li>A non-refundable International Student Services Fee of $300 is paid by international students with F-1 visas transferring into Columbia College.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 2: Complete & Submit Forms</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Download all relevant forms.</li>
+                  <li>Submit completed forms to the Admissions department.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 3: Provide Transcripts / Credentials</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Official documents, transcripts, and/or credentials are required for all new and transfer students.</li>
+                  <li>A Translation document is required for non-English transcripts or credentials.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 4: International Students</h3>
+                <p className="text-muted-foreground mb-2">International students must go through additional steps. Please see the following sections:</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Visas</li>
+                  <li>F-1 Students</li>
+                  <li>F-1 Application</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 5: Prior to First Day</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>All students must sign the Enrollment Agreement & attend a student orientation.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 6: Complete First Year</h3>
+                <p className="text-muted-foreground mb-2">New students must complete certain procedures during their first year of registration.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>All new students must sign a release form permitting the release of confidential records, unless the student qualifies for the Educational Rights and Privacy Act.</li>
+                  <li>Complete required documentation for credit-granting purposes.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "visas":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">Visas</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">J-1</h3>
+                <p className="text-muted-foreground mb-4">J-1 is the exchange student visa status. To be eligible for a J-1 visa, students must be studying in the U.S. while being sponsored by an organization in the Department of State's Exchange Visitor Program.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>To apply for a <strong>J-1 Exchange Visa</strong>, students must be sponsored by the partner organization in the student's home country.</li>
+                  <li>The DS-2019 form is the document required for applying for the J-1 Exchange Visa. It is issued by the U.S. Department of State to J-1 visa students.</li>
+                  <li>Information regarding a student's DS-2019 is handled by the partner organization in the student's home country.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">F-1</h3>
+                <p className="text-muted-foreground mb-4">F-1 is the student visa status. To be eligible for an F-1 visa, students must be studying in the U.S. while being enrolled in an academic program.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>To apply for an <strong>F-1 Student Visa</strong>, students must apply through a U.S. school that is certified by Student and Exchange Visitor Program (SEVP).</li>
+                  <li>The I-20 form is the document required for applying for the F-1 Student Visa. It is issued by the school's International Student Office.</li>
+                  <li>For information regarding a student's I-20, please contact the International Student Office.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Change of Status from J-1 to F-1</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Students on J-1 visas can change their visa status while living in the United States.</li>
+                  <li>To apply for the change of status, the student must first leave the J-1 partner organization's program.</li>
+                  <li>The J-1 partner organization will end the student's current program and the student will fall out of status.</li>
+                  <li>The student can then apply for the new visa status through the new school.</li>
+                  <li>Columbia College DC will provide an I-20 document with "change of status" indicated on the form.</li>
+                  <li>An application for the F-1 Student Visa must be filed while the student is living in the United States.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "f1-students":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">F-1 Students</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Transfer-in With I-20</h3>
+                <p className="text-muted-foreground mb-4">Students currently in the United States with an F-1 visa who wish to continue studying can transfer from their current school to Columbia College DC.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Submit a request for your SEVIS record to your previous school.</li>
+                  <li>The I-20 Transfer In Form must be submitted with appropriate signatures from the previous school.</li>
+                  <li>Once Columbia College DC receives the student's SEVIS record, a new I-20 can be issued.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Change of Status</h3>
+                <p className="text-muted-foreground mb-4">Students may apply to Columbia College DC for a change of status while living in the U.S.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>If you are currently living in the United States and studying as a J-1 student, you can change your visa status.</li>
+                  <li>After leaving the J-1 partner organization's program, the student falls out of status.</li>
+                  <li>The student can then apply for the new visa through Columbia College DC.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">On-Campus Employment</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>F-1 students are eligible for on-campus employment.</li>
+                  <li>Students must not work more than <strong>20 hours per week</strong> while school is in session.</li>
+                  <li>Students may work <strong>full-time during breaks</strong>, such as the summer.</li>
+                  <li>Students who work more than 20 hours per week while school is in session will be in violation of their visa status.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "f1-application":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">F-1 Application</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Applying for a New F-1 Student Visa</h3>
+                <p className="text-muted-foreground mb-4">Students living outside of the United States can apply for a new F-1 Student Visa through Columbia College DC.</p>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 1: Submit Required Documents</h3>
+                <p className="text-muted-foreground mb-3">The following documents must be submitted to obtain an I-20 form from Columbia College DC:</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>I-20 Request Form</li>
+                  <li>Copy of Passport (information page)</li>
+                  <li>Bank Statement (must show a balance of at least $15,500 USD)</li>
+                  <li>Sponsor Affidavit (if the bank statement is not in the student's name)</li>
+                  <li>High School Diploma or equivalent (translated to English if necessary)</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 2: Pay Fees</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Registration Fee of $150</li>
+                  <li>International Student Services Fee of $300 (non-refundable)</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 3: Receive I-20</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Once all documents and fees are received, Columbia College DC will issue an I-20 form.</li>
+                  <li>The I-20 will be mailed to the student's address or picked up in person.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 4: Pay SEVIS Fee</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>The SEVIS Fee of $350 must be paid online at <a href="https://www.fmjfee.com" className="text-primary underline hover:text-primary-dark" target="_blank" rel="noopener noreferrer">www.fmjfee.com</a>.</li>
+                  <li>Students must save the receipt as proof of payment.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 5: Schedule Visa Interview</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Schedule a visa interview at the nearest U.S. Embassy or Consulate.</li>
+                  <li>Bring all required documents to the interview, including the I-20, passport, SEVIS fee receipt, bank statements, and acceptance letter.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Step 6: Travel to the U.S.</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Once the visa is approved, students can travel to the United States.</li>
+                  <li>Students may enter the U.S. up to 30 days before the program start date indicated on the I-20.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "f1-denial":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">F-1 Application Denial</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Visa Denial</h3>
+                <p className="text-muted-foreground mb-4">If a student's visa application is denied at the Embassy:</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>The student should review the denial letter to understand the reason for the denial.</li>
+                  <li>Common reasons include: insufficient financial proof, ties to home country not demonstrated, or incomplete documentation.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Reapplying After Denial</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Students may reapply for a visa after a denial.</li>
+                  <li>It is recommended to address the specific reason(s) for the denial before reapplying.</li>
+                  <li>Additional documentation or evidence may be required.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Refund Policy for Visa Denial</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>If a student is denied a visa, they may be eligible for a partial refund.</li>
+                  <li>The International Student Services Fee of $300 is <strong>non-refundable</strong>.</li>
+                  <li>Tuition and other fees may be refunded upon request with proof of visa denial.</li>
+                  <li>Contact the Admissions Office for more information on refunds.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "f1-orientation":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">F-1 Orientation</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Mandatory Orientation</h3>
+                <p className="text-muted-foreground mb-4">All new F-1 students must attend an International Student Orientation before classes begin.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Orientation is typically held one week before classes begin.</li>
+                  <li>Students will receive information about the orientation date and time upon arrival.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">What to Bring</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Passport</li>
+                  <li>I-20 Document</li>
+                  <li>I-94 Arrival/Departure Record</li>
+                  <li>Visa Stamp (in passport)</li>
+                  <li>Proof of U.S. Address</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Topics Covered</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Immigration regulations and maintaining F-1 status</li>
+                  <li>Academic policies and expectations</li>
+                  <li>Campus resources and student services</li>
+                  <li>Health and safety information</li>
+                  <li>Cultural adjustment tips</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "f1-online-j1":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">F-1 Online for J-1 Programs</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Overview</h3>
+                <p className="text-muted-foreground mb-4">J-1 exchange students can take online courses through Columbia College DC while maintaining their J-1 visa status.</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Online courses are offered to J-1 students through partner organizations.</li>
+                  <li>Students remain under the sponsorship of their J-1 partner organization.</li>
+                  <li>Columbia College DC provides the online coursework.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Available Programs</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>English as a Second Language (ESL)</li>
+                  <li>Business Administration</li>
+                  <li>Computer Applications</li>
+                  <li>Other programs may be available upon request</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">How to Enroll</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Contact your J-1 partner organization to express interest.</li>
+                  <li>The partner organization will coordinate with Columbia College DC.</li>
+                  <li>Once enrolled, students will receive login credentials for the online learning platform (Canvas).</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Benefits</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Flexible scheduling - study at your own pace</li>
+                  <li>Access to quality U.S. education</li>
+                  <li>Earn credits toward a certificate or degree</li>
+                  <li>Maintain your J-1 status while studying online</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "j1-registration":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">J-1 Online Registration</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Registration Process</h3>
+                <p className="text-muted-foreground mb-4">J-1 students registering for online courses must complete the following steps:</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Complete the J-1 Online Registration Form (available from your partner organization)</li>
+                  <li>Submit required documents to your J-1 partner organization</li>
+                  <li>Partner organization will forward materials to Columbia College DC</li>
+                  <li>Columbia College DC will process the registration</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Required Documents</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Completed J-1 Online Registration Form</li>
+                  <li>Copy of DS-2019</li>
+                  <li>Copy of Passport (information page)</li>
+                  <li>Copy of Visa Stamp</li>
+                  <li>Previous academic transcripts or diplomas (if applicable)</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">After Registration</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Students will receive Canvas login credentials via email</li>
+                  <li>Access to online courses begins on the session start date</li>
+                  <li>Technical support is available for any issues with the online platform</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Payment</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Tuition and fees are handled through the J-1 partner organization</li>
+                  <li>Contact your partner organization for specific payment information</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "j1-denial":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">J-1 Application Denial</h2>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Visa Denial</h3>
+                <p className="text-muted-foreground mb-4">If a J-1 visa application is denied at the U.S. Embassy or Consulate:</p>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Contact your J-1 partner organization immediately.</li>
+                  <li>Review the denial letter to understand the specific reason(s) for the denial.</li>
+                  <li>Your partner organization will guide you on the next steps.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Reapplying After Denial</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Students may reapply for a J-1 visa after a denial.</li>
+                  <li>Work with your partner organization to address the reason(s) for denial.</li>
+                  <li>Additional documentation may be required for the new application.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Refund Policy</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Refund policies for J-1 students are handled by the partner organization.</li>
+                  <li>Columbia College DC does not directly handle refunds for J-1 visa denials.</li>
+                  <li>Contact your partner organization directly for information on refunds.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "maintaining-visa":
+        return (
+          <div className="space-y-8">
+            <div>
+              <h2 className="font-serif text-3xl font-bold mb-4">Maintaining Visa Status</h2>
+              <p className="text-muted-foreground mb-6">As an international student, you must follow U.S. immigration regulations to maintain your legal visa status:</p>
+            </div>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Enroll Full-Time</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Register in a full course of study at all times</li>
+                  <li>F-1 visa holders must take at least <strong>12 credits per session</strong> or <strong>18 hours per week</strong></li>
+                  <li>Failure to do so will result in termination of F-1 status</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Attend Classes</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Excessive absences are reported to SEVIS under USCIS rules</li>
+                  <li>If you cannot attend due to illness or another valid reason, submit a doctor's note or medical appointment notice promptly</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Keep Your Passport Valid</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Your passport must remain valid for the duration of your program</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Maintain a Valid I-20</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>If your program extends beyond your current I-20 expiration date, you must apply for an extension <strong>before it expires</strong></li>
+                  <li>Visit the International Students Office for the extension process</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Work Authorization</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>You may not work off-campus without <a href="#" className="text-primary underline hover:text-primary-dark">prior authorization</a> from both USCIS and the International Students Office</li>
+                  <li>Unauthorized employment is a violation of your visa status</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-3">Report Address Changes</h3>
+                <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
+                  <li>Update your address with both <a href="#" className="text-primary underline hover:text-primary-dark">USCIS</a> and the International Students Office <strong>within 10 days of moving</strong></li>
+                  <li>Failure to report may result in penalties, including fines or jail time</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <PageHero
         breadcrumb="Admissions & Tuition"
         title="How To Apply"
-        backgroundImage={howToApplyHero}
       />
       <SubNavigation items={subNavItems} />
 
       <main className="flex-1">
         <ContentSection>
-          <Tabs defaultValue="overview" className="w-full">
-            <TabsList className="w-full flex-wrap h-auto gap-2 bg-transparent p-0 mb-8">
-              <TabsTrigger 
-                value="overview" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
+            {/* Sticky Sidebar Navigation */}
+            <aside className="hidden lg:block">
+              <nav className="sticky top-24 space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4 px-3">
+                  Topics
+                </p>
+                {sidebarNav.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveSection(item.id)}
+                    className={cn(
+                      "w-full text-left px-3 py-2 rounded-lg text-sm transition-colors",
+                      activeSection === item.id
+                        ? "bg-primary text-primary-foreground font-medium"
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+            </aside>
+
+            {/* Mobile Dropdown Navigation */}
+            <div className="lg:hidden mb-6">
+              <select
+                value={activeSection}
+                onChange={(e) => setActiveSection(e.target.value)}
+                className="w-full p-3 rounded-lg border border-border bg-background text-foreground"
               >
-                Domestic (U.S. Citizens & Permanent Residents)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="veterans" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-                Veterans
-              </TabsTrigger>
-              <TabsTrigger 
-                value="f1-students-visa" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-                F-1 Student Visa         
-                </TabsTrigger>
-              <TabsTrigger 
-                value="f1-transfer-in" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-F-1 Student Visa (Transfer-In with I-20)              </TabsTrigger>
-              <TabsTrigger 
-                value="f1-change-of-status" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               F-1 Student Visa (Change of Status)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="f1-orientation" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               F-1 Student Visa (1+1+1 Program)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="j1-online" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-                J-1 Exchange Visitor (College/University Student)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="j1-registration" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               J-1 Exchange Visitor (Professor / Research Scholar)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="j1-student-intern" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               J-1 Exchange Visitor (Student Intern)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="j1-au-pair" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               J-1 Exchange Visitor (Au Pair)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="on-campus-employment" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               On-Campus Employment (F-1 Student Visa)
-              </TabsTrigger>
-              <TabsTrigger 
-                value="maintaining-visa" 
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground px-4 py-2 rounded-full border border-border data-[state=active]:border-primary"
-              >
-               Maintaining Visa Status
-              </TabsTrigger>
-             
-            </TabsList>
-
-            {/* Domestic (U.S. Citizens & Permanent Residents) */}
-            <TabsContent value="overview" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">Domestic (U.S. Citizens & Permanent Residents)</h2>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Application</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Submit required documents at <a href="/admissions/application-for-admission" className="text-primary underline">Application for Admission</a> and <a href="/admissions/student-enrollment-agreement" className="text-primary underline">Student Enrollment Agreement</a></li>
-                      <li>Submit a high school diploma or proof of graduation from a high school or the equivalent certified by the State Department of Education
-</li>
-                       <li>Copy of passport or permanent resident card (if you are a veteran, please submit a copy of your military ID)</li>
-                        <li>Pay application fee</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Placement Test</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>If you need to take a placement test, you should take the CaMLA (Cambridge Michigan Language Assessments) test. You will receive information from our Admissions staff regarding how to complete the CaMLA test.</li>
-                     
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Pay Tuition & Fees</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Make payments in person or online by wire. Find out more about our tuition.</li>
-                      <li>If you study at the main campus, purchase a parking tag if needed.</li>
-                      <li>Purchase or rent your books from the bookstore.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Financial Assistance</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Apply for <a href="/admissions/financial-aid" className="text-primary underline">Financial Aid</a>
-</li>
-                      <li>If you are looking for Veteran Education Benefits, scroll down to  <span className="font-bold">Veterans</span> section
-</li>
-                      <li>If you are an <span className="font-bold">Au pair</span>, please scroll down to section <span className="font-bold">J-1 Exchange Visitor (Au Pair)</span> for more information.
-</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Attend Orientation</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You will be notified the time of location of the new student orientation. Please make sure to modify your schedule to be able to attend the orientation.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Register for Classes</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                        <li>Meet CCDC academic advisors and register for classes
-</li>
-                        <li>Attend Class!</li>
-                    </ul>
-                  </div>
-
-                  
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* Veterans */}
-            <TabsContent value="veterans" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">Veterans</h2>
-                  <p className="text-muted-foreground mb-6">We are honored to serve you at Columbia College. This institution is approved to offer GI Bill®* educational benefits by the Virginia State Approving Agency.</p>
-                  <p className="text-muted-foreground mb-6">There are multiple GI Bill® benefits available depending on your service dates, veteran status, and other factors. Below is a guide to help you through the application process.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">📚 Steps for Your Education</h3>
-                    <p className="text-muted-foreground mb-4">The Post 9/11 GI Bill®* is an education benefit provided to individuals who served on active duty on or after September 11, 2001. In many cases, the dependents of an active-duty official can also receive benefits. These benefits are determined by certain criteria: the length of your qualifying active duty, the location of the college campus, how you've taken your courses and your "rate of pursuit" in college. Qualifying students can receive up to 100% tuition reimbursement.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Required Documents for GI Bill®</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>F-G (Financial Guarantee) Letter</li>
-                      <li>Copy of Military ID</li>
-                      <li>High School Diploma or waiver form</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Applications for Benefits</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>VA students can apply online: <a href="https://www.va.gov/education/how-to-apply/" className="text-primary underline" target="_blank" rel="noopener noreferrer">Apply for Benefits</a></li>
-                      <li>If you cannot apply online, call <span className="font-bold">1-888-442-4551</span> to request a mailed application.</li>
-                      <li>All VA students must file an application when they first start school:
-                        <ul className="list-disc pl-6 space-y-2 text-muted-foreground mt-2">
-                          <li><span className="font-bold">New students (never received benefits):</span>
-                            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mt-2">
-                              <li>Veterans: VA Form 22-1990</li>
-                              <li>Dependents: VA Form 22-5490</li>
-                              <li>Transfer of Entitlement (ToE) students: VA Form 22-1990e</li>
-                            </ul>
-                          </li>
-                          <li><span className="font-bold">Previously received benefits:</span>
-                            <ul className="list-disc pl-6 space-y-2 text-muted-foreground mt-2">
-                              <li>Veterans & ToE: VA Form 22-1995</li>
-                              <li>Dependents: VA Form 22-5495</li>
-                            </ul>
-                          </li>
-                          <li>Applying for CH 33 in lieu of or relinquishing another benefit: VA Form 22-1990</li>
-                        </ul>
-                      </li>
-                      <li>Active-duty service members who are eligible for Chapter 33 benefits and have exhausted Tuition Assistance (TA) may request certification to use VA benefits by notifying Columbia College's School Certifying Official before enrolling.</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4"><span className="font-bold">Please note:</span> It may take up to 12 weeks for the VA to process an application. Applicants typically receive a certificate of eligibility by mail, which must be submitted to the Admissions Office/Financial Aid to receive benefits.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">🏦 Change of Address & Direct Deposit</h3>
-                    <p className="text-muted-foreground mb-4">Keep your address and direct deposit information current.</p>
-                    <p className="text-muted-foreground mb-4">Chapters 30, 1606 & 1607 students can use the WAVE system (after logging in to the Main Menu).</p>
-                    <p className="text-muted-foreground mb-4">To start or change direct deposit (Chapters 30, 33, 35, 1606, 1607), have the following ready:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Account number</li>
-                      <li>9-digit bank routing number</li>
-                      <li>Account type (checking/savings)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4">Even with direct deposit, keep your mailing address updated, as official correspondence is sent to your address.</p>
-                    <p className="text-muted-foreground mt-4">Students not on WAVE can call <span className="font-bold">1-877-838-2778</span> to manage direct deposit.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">🌐 eBenefits</h3>
-                    <p className="text-muted-foreground mb-4">Students are encouraged to register for eBenefits to:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>View up-to-date educational entitlement</li>
-                      <li>Update direct deposit and personal info</li>
-                      <li>Download VA letters and documents</li>
-                      <li>Check payment status (education & disability)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4">Students may register for either a Basic or Premium eBenefits account. To register, they must be enrolled in the Defense Enrollment Eligibility Reporting System (DEERS).</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Monthly Enrollment Verification</h3>
-                    <p className="text-muted-foreground mb-4">Students using Chapter 30, 1606, or 1607 benefits must complete a monthly enrollment verification using either:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>WAVE (Web Automated Verification of Enrollment), or</li>
-                      <li>IVR (Interactive Voice Response).</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4"><span className="font-bold">Note:</span> Chapter 33 and Chapter 35 students are generally not required to verify monthly. The exception is Chapter 35 NCD students, who receive a monthly paper verification (VA Form 22-8979).</p>
-                    
-                    <div className="mt-6">
-                      <h4 className="text-lg font-semibold mb-3">WAVE (preferred method)</h4>
-                      <p className="text-muted-foreground mb-4">WAVE allows students to verify enrollment online and offers additional features not available via IVR. Students can access WAVE at: <a href="https://www.va.gov/education/verify-school-enrollment/" className="text-primary underline" target="_blank" rel="noopener noreferrer">https://www.va.gov/education/verify-school-enrollment/</a></p>
-                      <p className="text-muted-foreground mb-4">To use WAVE, students must be:</p>
-                      <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                        <li>Enrolled in an approved educational program, and</li>
-                        <li>Currently awarded benefits.</li>
-                      </ul>
-                      <p className="text-muted-foreground mt-4">Through WAVE, students can:</p>
-                      <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                        <li>Verify there has been no change to enrollment</li>
-                        <li>Report an enrollment change</li>
-                        <li>Update mailing address</li>
-                        <li>Set up or change direct deposit information</li>
-                        <li>View enrollment dates and monthly benefit amount</li>
-                        <li>Check remaining entitlement</li>
-                        <li>Sign up for a monthly email reminder</li>
-                      </ul>
-                    </div>
-
-                    <div className="mt-6">
-                      <h4 className="text-lg font-semibold mb-3">IVR (phone-in option)</h4>
-                      <p className="text-muted-foreground mb-4">Students may verify enrollment by phone at <span className="font-bold">1-877-823-2378</span>, as long as no changes were made to their enrollment in the previous month.</p>
-                      <p className="text-muted-foreground">If changes did occur, students must contact their VA Certifying Official. Payments may be delayed until the change is processed.</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Comparison of Education Programs</h3>
-                    <p className="text-muted-foreground mb-4">A full comparison is available on the <a href="https://www.benefits.va.gov/gibill/" className="text-primary underline" target="_blank" rel="noopener noreferrer">GI Bill® Website</a>.</p>
-                    
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse border border-border">
-                        <thead>
-                          <tr className="bg-muted">
-                            <th className="border border-border p-3 text-left">Program</th>
-                            <th className="border border-border p-3 text-left">Eligibility</th>
-                            <th className="border border-border p-3 text-left">Benefits for In-Service Students</th>
-                            <th className="border border-border p-3 text-left">Entitlement</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td className="border border-border p-3">CH 33</td>
-                            <td className="border border-border p-3">Service members with 90+ aggregate days of active duty after 9/10/01.</td>
-                            <td className="border border-border p-3">Eligible after completing 90 days of aggregate service.</td>
-                            <td className="border border-border p-3">36 months. May extend to end of term if expires during term. (If there's a kicker, the kicker doesn't extend.)</td>
-                          </tr>
-                          <tr>
-                            <td className="border border-border p-3">CH 30</td>
-                            <td className="border border-border p-3">2 years active duty, 3 years active duty, or 2 years active duty plus 4 years reserves.</td>
-                            <td className="border border-border p-3">Payable after 2 years continuous active duty.</td>
-                            <td className="border border-border p-3">36 months. May extend to end of term if expires during term. (If there's a kicker, the kicker doesn't extend.)</td>
-                          </tr>
-                          <tr>
-                            <td className="border border-border p-3">CH 35</td>
-                            <td className="border border-border p-3">Veteran's death or permanent and total disability result of service.</td>
-                            <td className="border border-border p-3">No.</td>
-                            <td className="border border-border p-3">45 months. No extensions. (Except for child in special restorative training)</td>
-                          </tr>
-                          <tr>
-                            <td className="border border-border p-3">CH 1606</td>
-                            <td className="border border-border p-3">Completion of initial active duty for training. Must be active reservist with 6-year obligation.</td>
-                            <td className="border border-border p-3">Yes.</td>
-                            <td className="border border-border p-3">36 months. No extensions.</td>
-                          </tr>
-                          <tr>
-                            <td className="border border-border p-3">CH 1607</td>
-                            <td className="border border-border p-3">90 days or more active duty support of contingency operation or fulltime National Guard duty responding to national emergency</td>
-                            <td className="border border-border p-3">Yes.</td>
-                            <td className="border border-border p-3">36 months. No extensions.</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <div className="mt-4 space-y-2 text-sm text-muted-foreground">
-                      <p><span className="font-bold">Note:</span></p>
-                      <ul className="list-disc pl-6 space-y-1">
-                        <li>Eligibility criteria are complex. The following statements are general snippets about eligibility criteria. Students should file an application so the Regional Processing Office can determine if they are eligible and the conditions of their eligibility.</li>
-                        <li>Refer to the specific benefit for detailed information.</li>
-                        <li>48 months maximum under two or more programs.</li>
-                      </ul>
-                    </div>
-
-                    <p className="text-muted-foreground mt-4 text-sm">GI Bill® is a registered trademark of the U.S. Department of Veterans Affairs (VA). For more information, please visit: <a href="https://www.benefits.va.gov/gibill/" className="text-primary underline" target="_blank" rel="noopener noreferrer">https://www.benefits.va.gov/gibill/</a></p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Helpful Links & Resources</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li><a href="https://www.va.gov/education/how-to-apply/" className="text-primary underline" target="_blank" rel="noopener noreferrer">VA Application System</a></li>
-                      <li><a href="https://www.va.gov/find-locations/" className="text-primary underline" target="_blank" rel="noopener noreferrer">VA Facility & Location Finder</a></li>
-                      <li>Virginia Department of Veterans Services<br />James Monroe Building, 101 North 14th Street, 17th Floor,<br />Richmond, VA 23219<br />📞 Phone: +1 (804) 786-0286<br />📧 Email: <a href="mailto:info@DVS.virginia.gov" className="text-primary underline">info@DVS.virginia.gov</a></li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">College Contact:</h3>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold">👩💼 Sung Kim, School Certifying Official (SCO)</p>
-                      <p className="text-muted-foreground mt-2">8620 Westwood Center Drive<br />Vienna, VA 22182</p>
-                      <p className="text-muted-foreground mt-2">📞 Phone: +1 (703) 206-0508<br />📧 Email: <a href="mailto:sungk@ccdc.edu" className="text-primary underline">sungk@ccdc.edu</a></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* F-1 Student Visa */}
-            <TabsContent value="f1-students-visa" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">F-1 Student Visa</h2>
-                  <p className="text-muted-foreground mb-4">If you live outside the United States and wish to obtain a student visa (F-1), you must request an I-20 form. Follow the steps below to apply to Columbia College and request your I-20.</p>
-                  <p className="text-muted-foreground mb-4">If you are unfamiliar with the student visa and I-20 form, click them to learn more.</p>
-                  <p className="text-muted-foreground mb-4"><span className="font-bold">Note:</span> This process applies to students applying for a new I-20 from outside the U.S.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Application</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>International Application for Admission</li>
-                      <li>Student Enrollment Agreement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Request I-20</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>I-20 Request Form</li>
-                      <li>International Student Enrollment Acknowledgement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Bank Statement</h3>
-                    <p className="text-muted-foreground mb-3">All new F-1 international students must show proof of guaranteed funds for their first year of study.</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Provide a bank statement dated within six months of the program start date.</li>
-                      <li>Ending balance must be over $30,000 for enrollment in an associate degree program.</li>
-                      <li>If you have a sponsor: Download and complete the Affidavit of Support, signed by your sponsor.</li>
-                      <li>If applying with dependents (F-2 visas), show an additional $5,000 per dependent in your bank balance.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Proof of High School Completion</h3>
-                    <p className="text-muted-foreground mb-3">Provide proof of completing a U.S. high school education or its equivalent.</p>
-                    <p className="text-muted-foreground mb-3">Acceptable forms include:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Copy of your high school or secondary school diploma, OR</li>
-                      <li>Copy of your college or university transcript</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Passport</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Provide a valid copy of your passport</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Application Fees</h3>
-                    <p className="text-muted-foreground mb-3">International applicants must submit:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application fee: $100 (non-refundable)</li>
-                      <li>Tuition deposit: $150 (non-refundable)</li>
-                      <li>Mailing fee: minimum $80 (non-refundable, varies by location)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-3 mb-2 font-semibold">Payment Options:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Credit Card: Submit the Credit Card Authorization Form (includes a $60 foreign transaction fee)</li>
-                      <li>Wire Transfer</li>
-                    </ul>
-                    <div className="bg-muted p-4 rounded-lg mt-4">
-                      <p className="text-muted-foreground mb-2 font-semibold">Submit all forms and documents to:</p>
-                      <p className="text-muted-foreground">International Student Admissions Office<br />8620 Westwood Center Drive<br />Vienna, VA 22182</p>
-                      <p className="text-muted-foreground mt-2">📞 Phone: (703) 206-0508<br />📧 Email: <a href="mailto:admissions@ccdc.edu" className="text-primary underline">admissions@ccdc.edu</a><br />🕒 Office Hours: Monday – Friday, 8:30 AM – 5:00 PM</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Acceptance Letter / I-20</h3>
-                    <p className="text-muted-foreground mb-3">Once your documents are reviewed and all requirements are met:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You will receive your I-20 and Acceptance Letter</li>
-                      <li>The I-20 will be mailed to you or you will be contacted to arrange pick-up.</li>
-                      <li>Ensure your contact information (home address, email, and phone) is complete on your application.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 8: Pay the SEVIS Fee</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Pay the SEVIS fee at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a></li>
-                      <li>Don't forget the applicant's name, signature and date on the bottom of original I-20.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 9: Apply for Your F-1 Visa</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Complete the Nonimmigrant Visa Application (Form DS-160) <a href="https://ceac.state.gov/genniv/" className="text-primary underline" target="_blank" rel="noopener noreferrer">here</a></li>
-                      <li>Upload a photo that meets official requirements</li>
-                      <li>Print the DS-160 confirmation and bring it to your interview</li>
-                      <li>Schedule your visa interview</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 10: Prepare for Your Visa Interview</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Check your U.S. Embassy's website for specific document requirements</li>
-                      <li>Bring all required documents to your appointment</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 11: Pay Tuition</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Pay 20 weeks of tuition within two weeks of visa approval</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 12: Prepare for Travel and Class Registration</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You may arrive in the U.S. up to 30 days before your program start date</li>
-                      <li>Immediately report your arrival to the school</li>
-                      <li>Visit the campus for:
-                        <ul className="list-disc pl-6 space-y-1 mt-2">
-                          <li>Campus tour</li>
-                          <li>Orientation</li>
-                          <li>Class registration</li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* F-1 Transfer-In */}
-            <TabsContent value="f1-transfer-in" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">F-1 Student Visa (Transfer-In with I-20)</h2>
-                  <p className="text-muted-foreground mb-4">This process is for students who already have an I-20 and wish to transfer into Columbia College. Follow the steps below.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Apply to CCDC</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>International Application for Admission</li>
-                      <li>I-20 Request Form</li>
-                      <li>Student Enrollment Acknowledgement</li>
-                      <li>Student Enrollment Agreement</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4 mb-3">Submit all required documents to the International Student Admissions Office, including:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Valid copy of your passport and F-1 visa</li>
-                      <li>Proof of completion of a U.S. high school education or equivalent, or a college transcript</li>
-                      <li>Copy of your current I-20</li>
-                      <li>Bank statement dated within six months of the program start date
-                        <ul className="list-disc pl-6 space-y-1 mt-2">
-                          <li>Ending balance must be over $30,000 for enrollment in an associate degree program</li>
-                          <li>If you have a sponsor: download and submit a signed Affidavit of Support</li>
-                          <li>If applying with dependents (F-2), show an additional $5,000 per dependent in your bank balance</li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Application Fees</h3>
-                    <p className="text-muted-foreground mb-3">Submit all application fees:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application fee: $100 (non-refundable)</li>
-                      <li>Mailing fee: minimum $80 (non-refundable, varies by delivery location)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-3 mb-2 font-semibold">Payment Options:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Credit Card: Submit the Credit Card Authorization Form (includes a $60 foreign transaction fee)</li>
-                      <li>Wire Transfer</li>
-                    </ul>
-                    <div className="bg-muted p-4 rounded-lg mt-4">
-                      <p className="text-muted-foreground mb-2 font-semibold">Submit all forms and documents to:</p>
-                      <p className="text-muted-foreground">International Student Admissions Office<br />8620 Westwood Center Drive<br />Vienna, VA 22182</p>
-                      <p className="text-muted-foreground mt-2">📞 Phone: (703) 206-0508<br />📧 Email: <a href="mailto:admissions@ccdc.edu" className="text-primary underline">admissions@ccdc.edu</a><br />🕒 Office Hours: Monday – Friday, 8:30 AM – 5:00 PM</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Receive Acceptance Letter from CCDC</h3>
-                    <p className="text-muted-foreground mb-3">The International Student Admissions Office will issue you following forms within five business days:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Acceptance Letter</li>
-                      <li>International Student Transfer Eligibility Form</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Request Transfer out of Current School</h3>
-                    <p className="text-muted-foreground">You must sign Section A of the Transfer Eligibility form and give it to your current school, with a copy of your acceptance letter from CCDC.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Receive release of your SEVIS record to CCDC</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Your current school's international student advisor should complete section B of the transfer eligibility form and return it to CCDC's International Students Office.</li>
-                      <li>The international Student advisor at your current school should release your SEVIS record (I-20) to Columbia College.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Receive a call or email from CCDC</h3>
-                    <p className="text-muted-foreground">When you receive a call or email from us, you may complete your class registration.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: New I-20 from CCDC</h3>
-                    <p className="text-muted-foreground">You must register for classes and start studying in Columbia College while you wait for your I-20 to be issued.</p>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* F-1 Change of Status */}
-            <TabsContent value="f1-change-of-status" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">F-1 Student Visa (Change of Status)</h2>
-                  <p className="text-muted-foreground mb-4">This process is for students who need to change their current non-immigrant visa status to a student visa. Follow the steps below to apply to Columbia College and request an I-20.</p>
-                  <p className="text-muted-foreground mb-4">You should schedule an appointment with the International Student Admissions Office to discuss whether a change of status is possible in your case.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Application</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>International Application for Admission</li>
-                      <li>Student Enrollment Agreement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Request I-20</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>I-20 Request Form</li>
-                      <li>International Student Enrollment Acknowledgement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Request Change of Status</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Change of Status Request Form</li>
-                      <li>Change of Status Agreement</li>
-                      <li>Request for Deferred Admission</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Bank Statement</h3>
-                    <p className="text-muted-foreground mb-3">All new F-1 international students are required to show proof that funds are guaranteed for their first year of study.</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Provide a bank statement dated within six months of the program start date</li>
-                      <li>Ending balance must be over $30,000 for enrollment in an associate degree program</li>
-                      <li>If you have a sponsor: download and submit a signed Affidavit of Support</li>
-                      <li>If applying with dependents (F-2), show an additional $5,000 per dependent in your bank balance</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Proof of Completion of High School Education</h3>
-                    <p className="text-muted-foreground mb-3">Provide proof of completing a U.S. high school education or its equivalent. Acceptable forms include:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Copy of your high school or secondary school diploma, OR</li>
-                      <li>Copy of your college or university transcript</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Passport and Immigration Documents</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Valid copy of your passport</li>
-                      <li>Copy of your current visa</li>
-                      <li>Submit I-94 form (You can get it <a href="https://i94.cbp.dhs.gov/" className="text-primary underline" target="_blank" rel="noopener noreferrer">here</a>) and any other immigration documentation related to your current status</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Application Fee</h3>
-                    <p className="text-muted-foreground mb-3">To apply, international applicants must submit:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application fee: $100 (non-refundable)</li>
-                      <li>Tuition deposit: one session's tuition (non-refundable)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-3 mb-2 font-semibold">Payment Options:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Credit Card: Submit the Credit Card Authorization Form (includes a $60 foreign transaction fee)</li>
-                      <li>Wire Transfer</li>
-                    </ul>
-                    <div className="bg-muted p-4 rounded-lg mt-4">
-                      <p className="text-muted-foreground mb-2 font-semibold">Submit all forms and documents to:</p>
-                      <p className="text-muted-foreground">International Student Admissions Office<br />8620 Westwood Center Drive<br />Vienna, VA 22182</p>
-                      <p className="text-muted-foreground mt-2">📞 Phone: (703) 206-0508<br />📧 Email: <a href="mailto:admissions@ccdc.edu" className="text-primary underline">admissions@ccdc.edu</a><br />🕒 Office Hours: Monday – Friday, 8:30 AM – 5:00 PM</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 8: Pay the SEVIS Fee</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Pay the SEVIS fee at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a></li>
-                      <li>Don't forget the applicant's name, signature and date on the bottom of original I-20.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 9: Apply for Change of Status at USCIS</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Receipt of SEVIS fee to show payment</li>
-                      <li>Form I-539, Application to Extend/Change Nonimmigrant Status</li>
-                      <li>If you are changing status from B-1, B-2, or F-2 status, you cannot begin your studies for a course of study for a certificate or a diploma prior to approval of their change of status.</li>
-                      <li>There is no other factor that requires you to depart the U.S. prior to making a reentry based on a different classification. (ex. A USCIS officer may determine that you should obtain a new visa prior to being readmitted into the U.S.)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-4 mb-2 font-semibold">USCIS Resources</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li><a href="https://egov.uscis.gov/processing-times/" className="text-primary underline" target="_blank" rel="noopener noreferrer">USCIS Processing Times</a></li>
-                      <li><a href="https://www.uscis.gov/forms" className="text-primary underline" target="_blank" rel="noopener noreferrer">USCIS Forms</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* F-1 1+1+1 Program */}
-            <TabsContent value="f1-orientation" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">F-1 Student Visa (1+1+1 Program)</h2>
-                  <p className="text-muted-foreground mb-4">This process is for students applying from outside the U.S. for the F-1 1+1+1 Program. Follow the steps below to apply to Columbia College and request an I-20.</p>
-                  <p className="text-muted-foreground mb-4">You should contact with our Global Education Center Coordinator to discuss your eligibility for this program</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Eligibility Confirmation</h3>
-                    <p className="text-muted-foreground mb-3">You should contact with our Global Education Center Coordinator to discuss your eligibility for this program</p>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold mb-2">GEC Coordinator</p>
-                      <p className="text-muted-foreground">👨💼 SooBong (Paul) Kim<br />📧 Email: <a href="mailto:paulk@ccdc.edu" className="text-primary underline">paulk@ccdc.edu</a></p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Application</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>International Application for Admission</li>
-                      <li>Student Enrollment Agreement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Request I-20</h3>
-                    <p className="text-muted-foreground mb-3">Download, complete, print, and sign:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>I-20 Request Form</li>
-                      <li>International Student Enrollment Acknowledgement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Bank Statement</h3>
-                    <p className="text-muted-foreground mb-3">All new F-1 international students must show proof of guaranteed funds for their first year of study.</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Provide a bank statement dated within six months of the program start date.</li>
-                      <li>Ending balance must be over $20,000 for enrollment in an associate degree program.</li>
-                      <li>If you have a sponsor: Download and complete the Affidavit of Support, signed by your sponsor.</li>
-                      <li>If applying with dependents (F-2 visas), show an additional $5,000 per dependent in your bank balance.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Proof of High School Completion</h3>
-                    <p className="text-muted-foreground mb-3">Provide proof of completing a high school education or its equivalent.</p>
-                    <p className="text-muted-foreground mb-3">Acceptable forms include:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Copy of your high school transcript/diploma</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Passport</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Provide a valid copy of your passport</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Application Fees</h3>
-                    <p className="text-muted-foreground mb-3">International applicants must submit:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application fee: $100 (non-refundable)</li>
-                      <li>Tuition deposit: $150 (non-refundable)</li>
-                      <li>Mailing fee: minimum $80 (non-refundable, varies by location)</li>
-                    </ul>
-                    <p className="text-muted-foreground mt-3 mb-2 font-semibold">Payment Options:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Credit Card: Submit the Credit Card Authorization Form (includes a $60 foreign transaction fee)</li>
-                      <li>Wire Transfer</li>
-                    </ul>
-                    <div className="bg-muted p-4 rounded-lg mt-4">
-                      <p className="text-muted-foreground mb-2 font-semibold">Submit all forms and documents to:</p>
-                      <p className="text-muted-foreground">International Student Admissions Office<br />8620 Westwood Center Drive<br />Vienna, VA 22182</p>
-                      <p className="text-muted-foreground mt-2">📞 Phone: (703) 206-0508<br />📧 Email: <a href="mailto:admissions@ccdc.edu" className="text-primary underline">admissions@ccdc.edu</a><br />🕒 Office Hours: Monday – Friday, 8:30 AM – 5:00 PM</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 8: Acceptance Letter / I-20</h3>
-                    <p className="text-muted-foreground mb-3">Once your documents are reviewed and all requirements are met:</p>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You will receive your I-20 and Acceptance Letter</li>
-                      <li>The I-20 will be mailed to you or you will be contacted to arrange pick-up.</li>
-                      <li>Ensure your contact information (home address, email, and phone) is complete on your application.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 9: Pay the SEVIS Fee</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Pay the SEVIS fee at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a></li>
-                      <li>Don't forget the applicant's name, signature and date on the bottom of original I-20.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 10: Apply for Your F-1 Visa</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Complete the Nonimmigrant Visa Application (Form DS-160) <a href="https://ceac.state.gov/genniv/" className="text-primary underline" target="_blank" rel="noopener noreferrer">here</a></li>
-                      <li>Upload a photo that meets official requirements</li>
-                      <li>Print the DS-160 confirmation and bring it to your interview</li>
-                      <li>Schedule your visa interview</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 11: Prepare for Your Visa Interview</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Check your U.S. Embassy's website for specific document requirements</li>
-                      <li>Bring all required documents to your appointment</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 12: Pay Tuition</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Pay your tuition within two weeks of visa approval</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 13: Begin Online Studies</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You will begin Year 1 courses online from their home country using Canvas</li>
-                      <li>Access lessons, submit assignments, and interact with instructors virtually</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 14: Transition to On-Campus Study</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>After completing the online classes, you will travel to the U.S. to begin on-campus study at Columbia College</li>
-                      <li>Report to Columbia College upon arrival, attend orientation, and register for classes</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* J-1 Exchange Visitor (College/University Student) */}
-            <TabsContent value="j1-online" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">J-1 Exchange Visitor (College/University Student)</h2>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Eligibility Confirmation</h3>
-                    <p className="text-muted-foreground mb-3">Please contact Columbia College to confirm your eligibility for this program:</p>
-                    <div className="bg-muted p-4 rounded-lg mb-4">
-                      <p className="font-semibold mb-2">Global Education Center (GEC)</p>
-                      <p className="text-muted-foreground">📍 Address: 8081 Wolftrap Rd, Vienna, VA 22182<br />📞 Telephone: +1 (703) 429-0590<br />🌐 Homepage: <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">www.ccdcj1.com</a><br />📧 Email: <a href="mailto:j1@ccdc.edu" className="text-primary underline">j1@ccdc.edu</a></p>
-                      <p className="text-muted-foreground mt-2">👩💼 Kelly Ahn, Professor<br />📧 Email: <a href="mailto:kellya@ccdc.edu" className="text-primary underline">kellya@ccdc.edu</a></p>
-                    </div>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold mb-2">Seoul Office</p>
-                      <p className="text-muted-foreground">📍 Address: #1020, Manhattan Building, Gukjegeumyung-ro 6-gil 33, Yeongdeungpo-gu, Seoul, South Korea<br />📞 Telephone: +82 (2) 579-2296</p>
-                      <p className="text-muted-foreground mt-2">👩💼 Lydia Lee, International Program Director<br />📧 Email: <a href="mailto:lydial@ccdc.edu" className="text-primary underline">lydial@ccdc.edu</a></p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Submit Required Documents</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application form</li>
-                      <li>Copy of valid passport</li>
-                      <li>Copy of high school or university transcript/diploma</li>
-                      <li>Financial statement (minimum $20,000/year)</li>
-                      <li>English language proficiency verified by Columbia College (through interview)</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Zoom Interview</h3>
-                    <p className="text-muted-foreground">After submission of the required $300 program fee, you will attend a Zoom interview scheduled by our International Students Office.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: DS-2019 Issuance</h3>
-                    <p className="text-muted-foreground">Once approved after interviews, Columbia College will issue Form DS-2019.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Pay SEVIS Fee</h3>
-                    <p className="text-muted-foreground">Pay at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a>.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Apply for J-1 Visa</h3>
-                    <p className="text-muted-foreground">Complete DS-160, upload photo, attend U.S. Embassy visa interview.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Arrival & Orientation</h3>
-                    <p className="text-muted-foreground mb-3">Report to Columbia College, attend orientation, and begin your coursework.</p>
-                    <p className="text-muted-foreground">For more information, visit our <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">Global Education Programs Page</a></p>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* J-1 Exchange Visitor (Professor / Research Scholar) */}
-            <TabsContent value="j1-registration" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">J-1 Exchange Visitor (Professor / Research Scholar)</h2>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Eligibility Confirmation</h3>
-                    <p className="text-muted-foreground mb-3">Please contact to confirm your eligibility for this program:</p>
-                    <div className="bg-muted p-4 rounded-lg mb-4">
-                      <p className="font-semibold mb-2">Global Education Center (GEC)</p>
-                      <p className="text-muted-foreground">📍 Address: 8081 Wolftrap Rd, Vienna, VA 22182<br />📞 Telephone: +1 (703) 429-0590<br />🌐 Homepage: <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">www.ccdcj1.com</a><br />📧 Email: <a href="mailto:j1@ccdc.edu" className="text-primary underline">j1@ccdc.edu</a></p>
-                      <p className="text-muted-foreground mt-2">👩💼 Kelly Ahn, Professor<br />📧 Email: <a href="mailto:kellya@ccdc.edu" className="text-primary underline">kellya@ccdc.edu</a></p>
-                    </div>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold mb-2">Seoul Office</p>
-                      <p className="text-muted-foreground">📍 Address: #1020, Manhattan Building, Gukjegeumyung-ro 6-gil 33, Yeongdeungpo-gu, Seoul, South Korea<br />📞 Telephone: +82 (2) 579-2296</p>
-                      <p className="text-muted-foreground mt-2">👩💼 Lydia Lee, International Program Director<br />📧 Email: <a href="mailto:lydial@ccdc.edu" className="text-primary underline">lydial@ccdc.edu</a></p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Submit Required Documents</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application form</li>
-                      <li>Copy of valid passport</li>
-                      <li>Copy of college/university transcript/diploma</li>
-                      <li>Financial statement (minimum $20,000/year)</li>
-                      <li>English language proficiency verified by Columbia College (through interview)</li>
-                      <li>Curriculum vitae and cover letter</li>
-                      <li>Research proposal (Columbia College would assist)</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Zoom Interview</h3>
-                    <p className="text-muted-foreground">After submission of the required $300 program fee, you will attend a Zoom interview scheduled by our International Students Office.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: DS-2019 Issuance</h3>
-                    <p className="text-muted-foreground">Once approved after interviews, Columbia College will issue Form DS-2019.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Host Placement</h3>
-                    <p className="text-muted-foreground">Columbia College assists in revising research proposal and secures placement with a U.S. host institution (university, library, museum, or research institute).</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Pay SEVIS Fee</h3>
-                    <p className="text-muted-foreground">Pay at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a>.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Apply for J-1 Visa</h3>
-                    <p className="text-muted-foreground">Complete DS-160, upload photo, attend U.S. Embassy visa interview.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 8: Arrival & Orientation</h3>
-                    <p className="text-muted-foreground mb-3">Report to Columbia College, attend orientation, and begin your coursework.</p>
-                    <p className="text-muted-foreground">For more information, visit our <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">Global Education Programs Page</a></p>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* J-1 Exchange Visitor (Student Intern) */}
-            <TabsContent value="j1-student-intern" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">J-1 Exchange Visitor (Student Intern)</h2>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Eligibility Confirmation</h3>
-                    <p className="text-muted-foreground mb-3">Please contact to confirm your eligibility for this program:</p>
-                    <div className="bg-muted p-4 rounded-lg mb-4">
-                      <p className="font-semibold mb-2">Global Education Center (GEC)</p>
-                      <p className="text-muted-foreground">📍 Address: 8081 Wolftrap Rd, Vienna, VA 22182<br />📞 Telephone: +1 (703) 429-0590<br />🌐 Homepage: <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">www.ccdcj1.com</a><br />📧 Email: <a href="mailto:j1@ccdc.edu" className="text-primary underline">j1@ccdc.edu</a></p>
-                      <p className="text-muted-foreground mt-2">👩💼 Kelly Ahn, Professor<br />📧 Email: <a href="mailto:kellya@ccdc.edu" className="text-primary underline">kellya@ccdc.edu</a></p>
-                    </div>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold mb-2">Seoul Office</p>
-                      <p className="text-muted-foreground">📍 Address: #1020, Manhattan Building, Gukjegeumyung-ro 6-gil 33, Yeongdeungpo-gu, Seoul, South Korea<br />📞 Telephone: +82 (2) 579-2296</p>
-                      <p className="text-muted-foreground mt-2">👩💼 Lydia Lee, International Program Director<br />📧 Email: <a href="mailto:lydial@ccdc.edu" className="text-primary underline">lydial@ccdc.edu</a></p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Submit Required Documents</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Application form</li>
-                      <li>Copy of valid passport</li>
-                      <li>Proof of enrollment at a university outside the U.S. or status as a recent graduate</li>
-                      <li>Financial statement (minimum $20,000/year)</li>
-                      <li>English language proficiency verified by Columbia College (through interview)</li>
-                      <li>Resume or Curriculum Vitae (Columbia College would assist)</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Zoom Interview</h3>
-                    <p className="text-muted-foreground">After submission of the required $300 program fee, you will attend a Zoom interview scheduled by our International Students Office.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: DS-2019 Issuance</h3>
-                    <p className="text-muted-foreground">Once approved after interviews, Columbia College will issue Form DS-2019.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 5: Host Placement</h3>
-                    <p className="text-muted-foreground">Columbia College assists in revising résumé/CV and secures placement with a U.S. host company.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 6: Pay SEVIS Fee</h3>
-                    <p className="text-muted-foreground">Pay at <a href="https://www.fmjfee.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">fmjfee.com</a>.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 7: Apply for J-1 Visa</h3>
-                    <p className="text-muted-foreground">Complete DS-160, upload photo, attend U.S. Embassy visa interview.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 8: Arrival & Orientation</h3>
-                    <p className="text-muted-foreground mb-3">Report to Columbia College, attend orientation, and begin your coursework.</p>
-                    <p className="text-muted-foreground">For more information, visit our <a href="http://www.ccdcj1.com" className="text-primary underline" target="_blank" rel="noopener noreferrer">Global Education Programs Page</a></p>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* J-1 Exchange Visitor (Au Pair) */}
-            <TabsContent value="j1-au-pair" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">J-1 Exchange Visitor (Au Pair)</h2>
-                  <p className="text-muted-foreground mb-4">This program is designed for current J-1 Au Pairs already in the U.S. who need to fulfill their required educational component. Au pairs may enroll in Vocational English (VESL) courses or selected Associate Degree courses at Columbia College.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Application Process</h3>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Submit Required Documents</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Domestic Application Form</li>
-                      <li>Copy of valid passport & J-1 Visa</li>
-                      <li>Copy of high school diploma or equivalent</li>
-                      <li>Copy of DS-2019</li>
-                      <li>Enrollment Agreement</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Submit Required Documents</h3>
-                    <p className="text-muted-foreground mb-3">Make payments in person or online by wire. Pricing are based on different options in the following table:</p>
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse border border-border">
-                        <thead>
-                          <tr className="bg-muted">
-                            <th className="border border-border p-3 text-left">Class</th>
-                            <th className="border border-border p-3 text-left">Hours</th>
-                            <th className="border border-border p-3 text-left">Period</th>
-                            <th className="border border-border p-3 text-left">Total Hours</th>
-                            <th className="border border-border p-3 text-left">Price</th>
-                            <th className="border border-border p-3 text-left">Remark</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td className="border border-border p-3">VESL</td>
-                            <td className="border border-border p-3">7.5 hours per week</td>
-                            <td className="border border-border p-3">10 weeks</td>
-                            <td className="border border-border p-3">75 hours</td>
-                            <td className="border border-border p-3">$550</td>
-                            <td className="border border-border p-3">First 5 weeks: 2 classes (10 hours/week) = 50 hours; Second 5 weeks: 1 class (5 hours/week) = 25 hours</td>
-                          </tr>
-                          <tr>
-                            <td className="border border-border p-3">Associate Program</td>
-                            <td className="border border-border p-3">1 Associate class per week, 1 VESL class a week</td>
-                            <td className="border border-border p-3">10 weeks</td>
-                            <td className="border border-border p-3">75 hours</td>
-                            <td className="border border-border p-3">$860</td>
-                            <td className="border border-border p-3">If students start from B session, they take VESL first and then associate degree for the next A session (15 weeks).</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground mt-4">
-                      <li>If you study at the main campus, purchase a parking tag if needed.</li>
-                      <li>Purchase or rent your books from the bookstore.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Orientation</h3>
-                    <p className="text-muted-foreground">You will be notified the time of location of the new student orientation. Please make sure to modify your schedule to be able to attend the orientation.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 4: Register for Classes</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Meet CCDC academic advisors and register for classes</li>
-                      <li>Attend class!</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* On-Campus Employment */}
-            <TabsContent value="on-campus-employment" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">On-Campus Employment (F-1 Student Visa)</h2>
-                  <p className="text-muted-foreground mb-4">Looking to gain work experience while studying? International students can apply for on-campus jobs! They are a great way to build your resume, connect with the campus community, and earn extra income.</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">What You Need to Know</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li><strong>Where you can work:</strong> On-campus jobs include positions within the school (like library or office support) and services on campus such as the bookstore or cafeteria.</li>
-                      <li><strong>How many hours:</strong>
-                        <ul className="list-disc pl-6 space-y-1 mt-2">
-                          <li>During the semester → up to 20 hours per week.</li>
-                          <li>During breaks and vacation → up to 40 hours per week.</li>
-                        </ul>
-                      </li>
-                      <li><strong>Eligibility:</strong> You must be an enrolled student to work on campus.</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">How to Apply</h3>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 1: Share Your Resume</h3>
-                    <p className="text-muted-foreground">Send your resume to our International Student Advisor to get started.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 2: Interview</h3>
-                    <p className="text-muted-foreground">If selected, Human Resources will contact you with interview details.</p>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Step 3: Job Offer</h3>
-                    <p className="text-muted-foreground mb-4">Students who are successful in the interviews will receive an official job offer, including job duties and next steps.</p>
-                    <div className="bg-muted p-4 rounded-lg">
-                      <p className="font-semibold mb-2">International Student Advisor</p>
-                      <p className="text-muted-foreground">👨💼 BongWook Yoon<br />📍 Address: 8620 Westwood Center Drive, Vienna, VA 22182<br />📞 Telephone: +1 (703) 206-0508<br />📧 Email: <a href="mailto:beauy@ccdc.edu" className="text-primary underline">beauy@ccdc.edu</a></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-
-            {/* Maintaining Visa Status */}
-            <TabsContent value="maintaining-visa" className="mt-0">
-              <div className="space-y-8">
-                <div>
-                  <h2 className="font-serif text-3xl font-bold mb-4">Maintaining Visa Status</h2>
-                  <p className="text-muted-foreground mb-6">As an international student, you must follow U.S. immigration regulations to maintain your legal visa status:</p>
-                </div>
-
-                <div className="space-y-6">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Enroll Full-Time</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Register in a full course of study at all times</li>
-                      <li>F-1 visa holders must take at least <strong>12 credits per session</strong> or <strong>18 hours per week</strong></li>
-                      <li>Failure to do so will result in termination of F-1 status</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Attend Classes</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Excessive absences are reported to SEVIS under USCIS rules</li>
-                      <li>If you cannot attend due to illness or another valid reason, submit a doctor's note or medical appointment notice promptly</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Keep Your Passport Valid</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Your passport must remain valid for the duration of your program</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Maintain a Valid I-20</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>If your program extends beyond your current I-20 expiration date, you must apply for an extension <strong>before it expires</strong></li>
-                      <li>Visit the International Students Office for the extension process</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Work Authorization</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>You may not work off-campus without prior authorization from both USCIS and the International Students Office</li>
-                      <li>Unauthorized employment is a violation of your visa status</li>
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold mb-3">Report Address Changes</h3>
-                    <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
-                      <li>Update your address with both USCIS and the International Students Office <strong>within 10 days of moving</strong></li>
-                      <li>Failure to report may result in penalties, including fines or jail time</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </TabsContent>
-          </Tabs>
+                {sidebarNav.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Content Area */}
+            <div className="min-h-[60vh]">
+              {renderContent()}
+            </div>
+          </div>
         </ContentSection>
 
         {/* Admissions Representatives */}
@@ -1317,28 +657,28 @@ F-1 Student Visa (Transfer-In with I-20)              </TabsTrigger>
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <img
-                      src={rep.image.src}
+                      src={rep.image}
                       alt={rep.name}
                       className="w-16 h-16 rounded-full object-cover border-2 border-white/30"
                     />
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-                        {rep.name}
-                        {rep.flag && <span>{rep.flag}</span>}
-                      </h3>
-                      <p className="text-white/60 text-sm font-medium">{rep.title}</p>
-                      <p className="text-white/80 text-sm mt-2">{rep.description}</p>
-                      <div className="flex flex-wrap items-center gap-4 mt-3 text-sm">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-semibold text-white">{rep.name}</h3>
+                        {rep.flag && <span className="text-lg">{rep.flag}</span>}
+                      </div>
+                      <p className="text-white/80 text-sm mb-1">{rep.title}</p>
+                      <p className="text-white/60 text-sm mb-3">{rep.description}</p>
+                      <div className="flex flex-col gap-1 text-sm">
                         <a
                           href={`mailto:${rep.email}`}
-                          className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors"
+                          className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
                         >
                           <Mail className="w-4 h-4" />
                           {rep.email}
                         </a>
                         <a
-                          href={`tel:${rep.phone.replace(/[^0-9]/g, '')}`}
-                          className="flex items-center gap-1.5 text-white/80 hover:text-white transition-colors"
+                          href={`tel:${rep.phone}`}
+                          className="flex items-center gap-2 text-white/80 hover:text-white transition-colors"
                         >
                           <Phone className="w-4 h-4" />
                           {rep.phone}
@@ -1352,6 +692,7 @@ F-1 Student Visa (Transfer-In with I-20)              </TabsTrigger>
           </div>
         </ContentSection>
 
+        <QuickInfo />
       </main>
 
       <Footer />
