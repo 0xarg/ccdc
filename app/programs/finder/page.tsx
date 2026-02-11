@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { LayoutGrid, List } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -21,7 +21,7 @@ const programsSubNav = [
   { label: "Faculty", href: "/programs/faculty" },
 ];
 
-const ProgramFinder = () => {
+const ProgramFinderContent = () => {
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"program" | "career">("program");
@@ -110,6 +110,101 @@ const ProgramFinder = () => {
   };
 
   return (
+    <section className="py-20">
+      <div className="container-wide">
+        <div className="flex gap-8">
+          {/* Filters Sidebar */}
+          <ProgramFilters
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            searchMode={searchMode}
+            setSearchMode={setSearchMode}
+            selectedStudyTypes={selectedStudyTypes}
+            setSelectedStudyTypes={setSelectedStudyTypes}
+            selectedMonths={selectedMonths}
+            setSelectedMonths={setSelectedMonths}
+            selectedIndustries={selectedIndustries}
+            setSelectedIndustries={setSelectedIndustries}
+            availableOnline={availableOnline}
+            setAvailableOnline={setAvailableOnline}
+            onClearFilters={handleClearFilters}
+          />
+
+          {/* Results */}
+          <div className="flex-1">
+            {/* Results Header */}
+            <div className="flex items-center justify-between mb-6">
+              <p className="text-muted-foreground">
+                <span className="font-semibold text-foreground">{filteredPrograms.length}</span>{" "}
+                {filteredPrograms.length === 1 ? "program" : "programs"} found
+              </p>
+
+              {/* View Toggle */}
+              <div className="flex items-center gap-2 bg-secondary rounded-lg p-1">
+                <button
+                  onClick={() => setViewMode("list")}
+                  className={cn(
+                    "p-2 rounded transition-all",
+                    viewMode === "list"
+                      ? "bg-background shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                  aria-label="List view"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={cn(
+                    "p-2 rounded transition-all",
+                    viewMode === "grid"
+                      ? "bg-background shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Program Cards */}
+            {filteredPrograms.length > 0 ? (
+              <div
+                className={cn(
+                  viewMode === "grid"
+                    ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+                    : "space-y-4"
+                )}
+              >
+                {filteredPrograms.map((program) => (
+                  <ProgramCard
+                    key={program.id}
+                    program={program}
+                    variant={viewMode}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-16 bg-card border border-border rounded-xl">
+                <p className="text-xl font-serif font-bold mb-2">No programs found</p>
+                <p className="text-muted-foreground mb-6">
+                  Try adjusting your filters or search query
+                </p>
+                <Button onClick={handleClearFilters} variant="outline">
+                  Clear All Filters
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const ProgramFinder = () => {
+  return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
@@ -121,96 +216,9 @@ const ProgramFinder = () => {
 
       <SubNavigation items={programsSubNav} />
 
-      <section className="py-20">
-        <div className="container-wide">
-          <div className="flex gap-8">
-            {/* Filters Sidebar */}
-            <ProgramFilters
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              searchMode={searchMode}
-              setSearchMode={setSearchMode}
-              selectedStudyTypes={selectedStudyTypes}
-              setSelectedStudyTypes={setSelectedStudyTypes}
-              selectedMonths={selectedMonths}
-              setSelectedMonths={setSelectedMonths}
-              selectedIndustries={selectedIndustries}
-              setSelectedIndustries={setSelectedIndustries}
-              availableOnline={availableOnline}
-              setAvailableOnline={setAvailableOnline}
-              onClearFilters={handleClearFilters}
-            />
-
-            {/* Results */}
-            <div className="flex-1">
-              {/* Results Header */}
-              <div className="flex items-center justify-between mb-6">
-                <p className="text-muted-foreground">
-                  <span className="font-semibold text-foreground">{filteredPrograms.length}</span>{" "}
-                  {filteredPrograms.length === 1 ? "program" : "programs"} found
-                </p>
-
-                {/* View Toggle */}
-                <div className="flex items-center gap-2 bg-secondary rounded-lg p-1">
-                  <button
-                    onClick={() => setViewMode("list")}
-                    className={cn(
-                      "p-2 rounded transition-all",
-                      viewMode === "list"
-                        ? "bg-background shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                    aria-label="List view"
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode("grid")}
-                    className={cn(
-                      "p-2 rounded transition-all",
-                      viewMode === "grid"
-                        ? "bg-background shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                    aria-label="Grid view"
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Program Cards */}
-              {filteredPrograms.length > 0 ? (
-                <div
-                  className={cn(
-                    viewMode === "grid"
-                      ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
-                      : "space-y-4"
-                  )}
-                >
-                  {filteredPrograms.map((program) => (
-                    <ProgramCard
-                      key={program.id}
-                      program={program}
-                      variant={viewMode}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className="text-center py-16 bg-card border border-border rounded-xl">
-                  <p className="text-xl font-serif font-bold mb-2">No programs found</p>
-                  <p className="text-muted-foreground mb-6">
-                    Try adjusting your filters or search query
-                  </p>
-                  <Button onClick={handleClearFilters} variant="outline">
-                    Clear All Filters
-                  </Button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={<div className="container-wide py-20">Loading programs...</div>}>
+         <ProgramFinderContent />
+      </Suspense>
 
       <Footer />
       <AIChatbot />

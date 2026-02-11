@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -13,6 +13,7 @@ import { Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { howToApplyTabs, admissionsRepresentatives } from "@/data/howToApplyContent";
 import howToApplyBg from "@/assets/how-to-apply-hero.jpg";
+
 const subNavItems = [
   { label: "Tuition & Costs", href: "/admissions/tuition" },
   { label: "How to Apply", href: "/admissions/how-to-apply" },
@@ -20,7 +21,7 @@ const subNavItems = [
   { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },
 ];
 
-const HowToApply = () => {
+const HowToApplyContent = () => {
   const searchParams = useSearchParams();
   const [activeSection, setActiveSection] = useState(howToApplyTabs[0].id);
 
@@ -106,6 +107,54 @@ const HowToApply = () => {
   };
 
   return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="flex flex-col lg:flex-row gap-8">
+        {/* Sidebar Navigation */}
+        <aside className="hidden lg:block lg:w-64 flex-shrink-0">
+          <nav className="sticky top-24 space-y-1">
+            {sidebarNav.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setActiveSection(item.id)}
+                className={cn(
+                  "w-full text-left px-4 py-2 rounded-lg transition-colors",
+                  activeSection === item.id
+                    ? "bg-primary text-primary-foreground"
+                    : "hover:bg-muted text-muted-foreground"
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        {/* Mobile Dropdown Navigation */}
+        <div className="lg:hidden">
+          <select
+            value={activeSection}
+            onChange={(e) => setActiveSection(e.target.value)}
+            className="w-full px-4 py-2 border border-border rounded-lg bg-background"
+          >
+            {sidebarNav.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Main Content */}
+        <div className="flex-1 max-w-4xl">
+          {renderContent()}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const HowToApply = () => {
+  return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <PageHero
@@ -116,49 +165,9 @@ const HowToApply = () => {
       <SubNavigation items={subNavItems} />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <div className="flex flex-col lg:flex-row gap-8">
-            {/* Sidebar Navigation */}
-            <aside className="hidden lg:block lg:w-64 flex-shrink-0">
-              <nav className="sticky top-24 space-y-1">
-                {sidebarNav.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setActiveSection(item.id)}
-                    className={cn(
-                      "w-full text-left px-4 py-2 rounded-lg transition-colors",
-                      activeSection === item.id
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-muted text-muted-foreground"
-                    )}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </nav>
-            </aside>
-
-            {/* Mobile Dropdown Navigation */}
-            <div className="lg:hidden">
-              <select
-                value={activeSection}
-                onChange={(e) => setActiveSection(e.target.value)}
-                className="w-full px-4 py-2 border border-border rounded-lg bg-background"
-              >
-                {sidebarNav.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Main Content */}
-            <div className="flex-1 max-w-4xl">
-              {renderContent()}
-            </div>
-          </div>
-        </div>
+        <Suspense fallback={<div className="container mx-auto px-4 py-12">Loading...</div>}>
+          <HowToApplyContent />
+        </Suspense>
       </main>
 
       <AIChatbot />

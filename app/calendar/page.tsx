@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { addMonths, subMonths, addWeeks, subWeeks, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, format } from "date-fns";
 import Navbar from "@/components/Navbar";
@@ -46,7 +46,7 @@ const getCurrentSeason = (): Season => {
   return "winter";
 };
 
-const Calendar = () => {
+const CalendarContent = () => {
   const searchParams = useSearchParams();
   const [currentDate, setCurrentDate] = useState(new Date(2026, 1, 9)); // Feb 9, 2026 as reference
   const [viewMode, setViewMode] = useState<ViewMode>("season");
@@ -291,9 +291,7 @@ const Calendar = () => {
   };
 
   return (
-    <div className="min-h-screen mt-20 bg-background">
-      <Navbar />
-
+    <>
       <main className="pt-32 pb-20">
         <div className="container-wide">
           <div className="flex flex-col lg:flex-row gap-8">
@@ -427,7 +425,17 @@ const Calendar = () => {
           </div>
         </DialogContent>
       </Dialog>
+    </>
+  );
+};
 
+const Calendar = () => {
+  return (
+    <div className="min-h-screen mt-20 bg-background">
+      <Navbar />
+      <Suspense fallback={<div className="pt-32 pb-20 container-wide">Loading calendar...</div>}>
+         <CalendarContent />
+      </Suspense>
       <AIChatbot />
       <Footer />
     </div>
