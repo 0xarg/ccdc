@@ -1,5 +1,6 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { addMonths, subMonths, addWeeks, subWeeks, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, format } from "date-fns";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -46,13 +47,39 @@ const getCurrentSeason = (): Season => {
 };
 
 const Calendar = () => {
+  const searchParams = useSearchParams();
   const [currentDate, setCurrentDate] = useState(new Date(2026, 1, 9)); // Feb 9, 2026 as reference
-  const [viewMode, setViewMode] = useState<ViewMode>("year");
+  const [viewMode, setViewMode] = useState<ViewMode>("season");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("grid");
   const [season, setSeason] = useState<Season>(getCurrentSeason());
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<EventCategory[]>([]);
   const [selectedDate, setSelectedDate] = useState<{ date: Date; events: CalendarEvent[] } | null>(null);
+
+  // Read URL parameters on mount
+  useEffect(() => {
+    const category = searchParams.get("category");
+    const view = searchParams.get("view");
+
+    // Apply category filter if provided
+    if (category) {
+      const categoryMap: Record<string, EventCategory> = {
+        "News and Events": "news-events",
+        "Important Dates": "registration-start",
+        "Programs": "programs",
+      };
+      const mappedCategory = categoryMap[category];
+      if (mappedCategory) {
+        setSelectedCategories([mappedCategory]);
+      }
+    }
+
+    // Apply view mode if provided
+    if (view && (view === "year" || view === "season" || view === "month" || view === "week")) {
+      setViewMode(view as ViewMode);
+    }
+  }, [searchParams]);
+
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -229,27 +256,6 @@ const Calendar = () => {
       case "season":
         return (
           <div className="space-y-6">
-            {/* Season Selector */}
-            <div className="flex items-center gap-2 justify-center">
-              {(["winter", "spring", "summer", "fall"] as Season[]).map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSeason(s)}
-                  className={cn(
-                    "px-4 py-2 rounded-full text-sm font-medium transition-all capitalize",
-                    season === s
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {s === "winter" && "❄️ "}
-                  {s === "spring" && "🌸 "}
-                  {s === "summer" && "☀️ "}
-                  {s === "fall" && "🍂 "}
-                  {s}
-                </button>
-              ))}
-            </div>
             <SeasonView
               year={year}
               season={season}

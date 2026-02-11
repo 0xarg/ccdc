@@ -6,6 +6,11 @@
   /* Fonts */
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Crimson Pro", Georgia, serif;
+  --font-oswald: "Oswald", ui-sans-serif, system-ui, sans-serif;
+
+  /* Font Sizes */
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5rem;
 
   /* Columbia Brand Colors */
   --color-primary: hsl(var(--primary));

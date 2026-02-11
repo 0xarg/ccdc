@@ -81,13 +81,11 @@ export const Hero = () => {
 
       {/* Content - Centered with tighter typography */}
       <div className="relative z-10 container-wide text-center pt-28 pb-28">
-        <div className="max-w-4xl mx-auto space-y-6">
+        <div className="max-w-5xl mx-auto space-y-6">
           {/* Bold Condensed Headline - tighter spacing */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[0.95] tracking-[-0.02em] uppercase animate-fade-in">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-oswald text-white leading-[0.95] tracking-[-0.02em] uppercase animate-fade-in">
             YOUR FUTURE 
-            {/* hero.title */}
-            <br />
-            <span className="text-primary">STARTS HERE</span>
+            <span className="font-oswald text-primary"> STARTS HERE</span>
           </h1>
 
           {/* Typewriter Subheadline */}
@@ -113,20 +111,14 @@ export const Hero = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder=""
-                  className="w-full px-5 py-4 pr-14 bg-transparent text-foreground font-semibold text-base focus:outline-none"
+                  placeholder="Search for programs..."
+                  className="w-full px-5 py-4 pr-14 bg-transparent text-foreground  text-base focus:outline-none"
                 />
-                {!searchQuery && (
-                  <span className="absolute left-5 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold text-base pointer-events-none">
-                    {placeholderText}
-                    <span className="animate-pulse">|</span>
-                  </span>
-                )}
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary hover:bg-primary-dark text-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-105"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-primary hover:bg-primary-dark text-white rounded-lg flex items-center justify-center transition-all duration-300 hover:scale-105 cursor-pointer"
                 >
-                  <Search className="w-5 h-5" />
+                  <Search className="w-5 h-5 cursor-pointer" />
                 </button>
               </div>
             </form>
@@ -139,7 +131,7 @@ export const Hero = () => {
           >
             <a
               href="#"
-              className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-white font-semibold text-base rounded-lg hover:bg-primary-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border border-primary-dark/20"
+              className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-white font-semibold text-base rounded-full hover:bg-primary-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border border-primary-dark/20"
             >
               Explore Programs
             </a>

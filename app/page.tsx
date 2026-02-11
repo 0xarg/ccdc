@@ -11,6 +11,7 @@ import StudentServices from "@/components/StudentServices";
 import CareerServices from "@/components/CareerServices";
 import Footer from "@/components/Footer";
 import AIChatbot from "@/components/AIChatbot";
+import ProgramsOverview from "@/components/ProgramOverview";
 
 const Index = () => {
   return (
@@ -20,9 +21,9 @@ const Index = () => {
         <Hero />
         <QuickInfo /> 
         <NewsEvents />
-        <WhyColumbia />
-        <LearningExperience />
+        <ProgramsOverview />
         <PopularPrograms />
+        <WhyColumbia />
         <Testimonial />
         <StudentServices />
         <CareerServices />

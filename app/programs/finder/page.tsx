@@ -1,5 +1,6 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { LayoutGrid, List } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -21,6 +22,7 @@ const programsSubNav = [
 ];
 
 const ProgramFinder = () => {
+  const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchMode, setSearchMode] = useState<"program" | "career">("program");
   const [selectedStudyTypes, setSelectedStudyTypes] = useState<string[]>([]);
@@ -28,6 +30,17 @@ const ProgramFinder = () => {
   const [selectedIndustries, setSelectedIndustries] = useState<string[]>([]);
   const [availableOnline, setAvailableOnline] = useState(false);
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
+
+  // Read URL parameters on mount
+  useEffect(() => {
+    const degreeType = searchParams.get("degreeType");
+    
+    // Apply degree type filter if provided
+    if (degreeType) {
+      setSelectedStudyTypes([degreeType]);
+    }
+  }, [searchParams]);
+
 
   const filteredPrograms = useMemo(() => {
     return programs.filter((program) => {
@@ -108,7 +121,7 @@ const ProgramFinder = () => {
 
       <SubNavigation items={programsSubNav} />
 
-      <section className="py-12">
+      <section className="py-20">
         <div className="container-wide">
           <div className="flex gap-8">
             {/* Filters Sidebar */}

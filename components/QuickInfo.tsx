@@ -1,8 +1,8 @@
 import { Calendar, Clock, ArrowRight, DollarSign } from "lucide-react";
 
 const quickLinks = [
-  { icon: Calendar, label: "CALENDAR", href: "#" },
-  { icon: DollarSign, label: "COST CALCULATOR", href: "#" },
+  { icon: Calendar, label: "CALENDAR", href: "/calendar", target: "_self"  },
+  { icon: DollarSign, label: "COST CALCULATOR", href: "https://www.ccdc.edu/netpricecal/npcalc.htm",target: "_blank" },
 ];
 
 const importantDates = [
@@ -20,7 +20,7 @@ const importantDates = [
 
 export const QuickInfo = () => {
   return (
-    <section className="relative z-20 translate-y-6">
+    <section className="relative z-20 translate-y-0">
       <div className="container-wide px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-xl border border-border/50 overflow-hidden">
           <div className="flex flex-col sm:flex-row items-stretch divide-y sm:divide-y-0 sm:divide-x divide-border">
@@ -30,6 +30,7 @@ export const QuickInfo = () => {
                 <a
                   key={link.label}
                   href={link.href}
+                  target={link.target ?? ""}
                   className="group flex items-center gap-2 text-primary hover:text-primary-dark font-medium text-xs md:text-sm transition-all duration-300"
                 >
                   <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 group-hover:translate-x-0.5 transition-transform" />

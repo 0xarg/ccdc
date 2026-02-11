@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Phone, PersonStanding } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, PersonStanding, UserCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -85,7 +85,9 @@ export const Navbar = () => {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(languages[0]);
   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, right: 0 });
   const languageDropdownRef = useRef<HTMLDivElement>(null);
+  const languageButtonRef = useRef<HTMLButtonElement>(null);
 
   const pathname = usePathname();
   const router = useRouter();
@@ -207,14 +209,25 @@ export const Navbar = () => {
               href="#"
               className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-colors"
             >
-              <PersonStanding className="w-3.5 h-3.5" />
+              <UserCircle className="w-3.5 h-3.5" />
               Login
             </Link>
             <span className="text-white/40">|</span>
             {/* Language Dropdown */}
             <div className="relative" ref={languageDropdownRef}>
               <button
-                onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
+              
+                ref={languageButtonRef}
+                onClick={() => {
+                  if (languageButtonRef.current) {
+                    const rect = languageButtonRef.current.getBoundingClientRect();
+                    setDropdownPosition({
+                      top: rect.bottom + 8,
+                      right: window.innerWidth - rect.right
+                    });
+                  }
+                  setIsLanguageDropdownOpen(!isLanguageDropdownOpen);
+                }}
                 className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-all duration-200 hover:scale-105"
               >
                 <span className="text-lg">{selectedLanguage.flag}</span>
@@ -223,43 +236,47 @@ export const Navbar = () => {
                   isLanguageDropdownOpen && "rotate-180"
                 )} />
               </button>
-              
-              {isLanguageDropdownOpen && (
-                <div className="fixed top-12 right-4 w-48 bg-black/20 backdrop-blur-sm rounded-xl shadow-2xl border border-border/50 overflow-hidden z-[9999] animate-fade-in">
-                  <div className="py-2">
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        onClick={() => {
-                          setSelectedLanguage(lang);
-                          setIsLanguageDropdownOpen(false);
-                        }}
-                        className={cn(
-                          "w-full flex items-center gap-3 px-4 py-3 text-sm transition-all duration-200 relative group",
-                          selectedLanguage.code === lang.code
-                            ? "bg-primary/10 text-primary font-semibold"
-                            : "text-foreground hover:bg-primary/5 hover:text-primary"
-                        )}
-                      >
-                        <span className="text-xl">{lang.flag}</span>
-                        <div className="flex-1 text-left">
-                          <div className="font-medium">{lang.code}</div>
-                          <div className="text-xs text-muted-foreground group-hover:text-primary/70">{lang.name}</div>
-                        </div>
-                        {selectedLanguage.code === lang.code && (
-                          <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Language Dropdown Portal - Rendered outside overflow container */}
+      {isLanguageDropdownOpen && (
+        <div 
+          className="fixed w-48 bg-white rounded-xl shadow-2xl border border-border/50 overflow-hidden z-[9999] animate-fade-in"
+          style={{ top: `${dropdownPosition.top}px`, right: `${dropdownPosition.right}px` }}
+        >
+          <div className="py-2">
+            {languages.map((lang) => (
+              <button
+                key={lang.code}
+                onClick={() => {
+                  setSelectedLanguage(lang);
+                  setIsLanguageDropdownOpen(false);
+                }}
+                className={cn(
+                  "w-full flex items-center gap-3 px-4 py-3 text-sm transition-all duration-200 relative group",
+                  selectedLanguage.code === lang.code
+                    ? "bg-primary/10 text-primary font-semibold"
+                    : "text-foreground hover:bg-primary/5 hover:text-primary"
+                )}
+              >
+                <span className="text-xl">{lang.flag}</span>
+                <div className="flex-1 text-left">
+                  <div className="font-medium">{lang.code}</div>
+                  <div className="text-xs text-muted-foreground group-hover:text-primary/70">{lang.name}</div>
+                </div>
+                {selectedLanguage.code === lang.code && (
+                  <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 0 010 1.414l-8 8a1 0 01-1.414 0l-4-4a1 0 011.414-1.414L8 12.586l7.293-7.293a1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Main navbar */}
       <div
@@ -276,7 +293,7 @@ export const Navbar = () => {
             <Link href="/" className="flex items-center gap-3 group">
               <div className={cn(
                 "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300",
-                isScrolled ? "" : ""
+                isScrolled ? "size-14" : ""
               )}>
                 <Image src={logo} alt="Columbia College DC"  className="w-full h-full object-contain" />
               </div>
@@ -429,7 +446,7 @@ export const Navbar = () => {
               {/* CTA Button */}
               <Button
                 className={cn(
-                  "ml-4 font-semibold transition-all duration-300 hover:scale-105 rounded-full",
+                  "ml-4 font-semibold transition-all duration-300 hover:scale-105 cursor-pointer rounded-full",
                   isScrolled 
                     ? "bg-primary text-white hover:bg-primary-dark" 
                     : "bg-white text-primary hover:bg-white/90"

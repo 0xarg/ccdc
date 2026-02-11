@@ -34,7 +34,7 @@ const OnlineLearning = () => {
       <SubNavigation items={programsSubNav} />
 
       {/* Standards Banner */}
-      <div className="bg-primary text-primary-foreground">
+      <div className="bg-muted ">
         <div className="container-wide py-6">
           <h2 className="font-serif text-xl md:text-2xl font-bold mb-4">
             Online Learning Standards

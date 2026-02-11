@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -16,9 +17,26 @@ interface SubNavigationProps {
 
 export const SubNavigation = ({ items }: SubNavigationProps) => {
   const pathname = usePathname();
+  const [isSticky, setIsSticky] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Make sticky when scrolled past 100px
+      setIsSticky(window.scrollY > 100);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <div className="bg-primary">
+    <div 
+      className={cn(
+        "bg-primary transition-all duration-300",
+        isSticky && "fixed top-[70px] left-0 right-0 z-40 shadow-lg"
+      )}
+    >
+     
       <div className="container-wide">
         <nav className="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
           {items.map((item) => {

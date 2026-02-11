@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Crimson_Pro } from 'next/font/google';
+import { Source_Sans_3, Crimson_Pro, Oswald } from 'next/font/google';
 import "./globals.css";
 
 const sans = Source_Sans_3({ subsets: ['latin'], variable: '--font-sans' });
 const serif = Crimson_Pro({ subsets: ['latin'], variable: '--font-serif' });
+const oswald = Oswald({ subsets: ['latin'], variable: '--font-oswald' });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -28,7 +29,7 @@ export default function RootLayout({
         <link rel="preload" href={videoUrl} as="video" type="video/mp4" />
       </head>
       <body
-        className={`${sans.variable} ${serif.variable} antialiased `}
+        className={`${sans.variable} ${serif.variable} ${oswald.variable} antialiased `}
       >
         {children}
       </body>

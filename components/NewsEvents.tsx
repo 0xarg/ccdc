@@ -32,7 +32,7 @@ const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number })
     <article
       ref={ref}
       className={cn(
-        "group bg-card rounded-xl overflow-hidden shadow-elegant hover:shadow-elegant-lg transition-all duration-500",
+        "group bg-card rounded-xl overflow-hidden shadow-elegant hover:shadow-elegant-lg transition-all duration-500 flex flex-col",
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
       )}
       style={{ transitionDelay: `${index * 150}ms` }}
@@ -53,16 +53,18 @@ const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number })
       </div>
 
       {/* Content */}
-      <div className="p-6">
-        <h3 className="font-serif font-semibold text-lg mb-3 text-card-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
-          {item.title}
-        </h3>
-        <p className="text-muted-foreground text-sm line-clamp-2 mb-4">
-          {item.description}
-        </p>
+      <div className="p-6 flex flex-col flex-1">
+        <div className="flex-1">
+          <h3 className="font-serif font-semibold text-lg mb-3 text-card-foreground group-hover:text-primary transition-colors duration-300 line-clamp-2">
+            {item.title}
+          </h3>
+          <p className="text-muted-foreground text-sm line-clamp-2">
+            {item.description}
+          </p>
+        </div>
 
         {/* Link */}
-        <div className="flex justify-end">
+        <div className="flex justify-end mt-4">
           <button className="w-10 h-10 rounded-full bg-secondary text-foreground flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -90,12 +92,12 @@ export const NewsEvents = () => {
             <p className="text-primary font-medium tracking-wider uppercase text-sm mb-2">
               Stay Updated
             </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
+            <h2 className="text-3xl md:text-4xl font-oswald font-bold text-foreground">
               News & Events
             </h2>
           </div>
           <a
-            href="#"
+            href="/calendar?category=News+and+Events&view=week"
             className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium rounded-full transition-all duration-300"
           >
             View All

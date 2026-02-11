@@ -31,24 +31,9 @@ const testimonials = [
 ];
 
 // TypewriterQuote component for individual testimonial quotes
-const TypewriterQuote = ({ quote, isActive }: { quote: string; isActive: boolean }) => {
-  const { displayText, isComplete } = useTypewriter({
-    text: quote,
-    speed: 25, // Fast typing speed
-    delay: 300,
-  });
+const TypewriterQuote = ({ quote }: { quote: string }) => {
+    return <span className="">{quote}</span>;
 
-  // Only show typewriter when slide is active
-  if (!isActive) {
-    return <span className="opacity-50">{quote}</span>;
-  }
-
-  return (
-    <span>
-      {displayText}
-      {!isComplete && <span className="animate-pulse text-primary">|</span>}
-    </span>
-  );
 };
 
 export const Testimonial = () => {
@@ -142,7 +127,6 @@ export const Testimonial = () => {
                             <TypewriterQuote 
                               key={`${index}-${slideKey}`}
                               quote={testimonial.quote} 
-                              isActive={selectedIndex === index} 
                             />
                           </blockquote>
                           <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-3 pt-4 border-t border-border/50">

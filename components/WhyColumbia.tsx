@@ -88,7 +88,7 @@ export const WhyColumbia = () => {
           <p className="text-primary font-medium tracking-wider uppercase text-sm mb-3">
             Our Difference
           </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-oswald font-bold text-foreground">
             Why Columbia College DC
           </h2>
         </div>

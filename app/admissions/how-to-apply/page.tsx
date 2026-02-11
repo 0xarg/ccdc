@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
@@ -20,7 +21,21 @@ const subNavItems = [
 ];
 
 const HowToApply = () => {
+  const searchParams = useSearchParams();
   const [activeSection, setActiveSection] = useState(howToApplyTabs[0].id);
+
+  // Read URL parameter on mount
+  useEffect(() => {
+    const tab = searchParams.get("tab");
+    
+    // Find matching tab by label
+    if (tab) {
+      const matchingTab = howToApplyTabs.find(t => t.label === tab);
+      if (matchingTab) {
+        setActiveSection(matchingTab.id);
+      }
+    }
+  }, [searchParams]);
 
   // Find the active tab content
   const activeTab = howToApplyTabs.find(tab => tab.id === activeSection) || howToApplyTabs[0];
