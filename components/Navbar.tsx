@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Phone } from "lucide-react";
+import { Menu, X, ChevronDown, Phone, PersonStanding } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
@@ -63,11 +63,29 @@ const navItems: NavItem[] = [
   },
 ];
 
+interface Language {
+  code: string;
+  name: string;
+  flag: string;
+}
+
+const languages: Language[] = [
+  { code: 'EN', name: 'English', flag: '🇺🇸' },
+  { code: 'ES', name: 'Spanish', flag: '🇪🇸' },
+  { code: 'KO', name: 'Korean', flag: '🇰🇷' },
+  { code: 'ZH', name: 'Chinese', flag: '🇨🇳' },
+  { code: 'VI', name: 'Vietnamese', flag: '🇻🇳' },
+  { code: 'AR', name: 'Arabic', flag: '🇸🇦' },
+];
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMobileItem, setOpenMobileItem] = useState<string | null>(null);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<Language>(languages[0]);
+  const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
+  const languageDropdownRef = useRef<HTMLDivElement>(null);
 
   const pathname = usePathname();
   const router = useRouter();
@@ -122,6 +140,23 @@ export const Navbar = () => {
     setOpenMobileItem(null);
   }, [pathname]);
 
+  // Close language dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (languageDropdownRef.current && !languageDropdownRef.current.contains(event.target as Node)) {
+        setIsLanguageDropdownOpen(false);
+      }
+    };
+
+    if (isLanguageDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isLanguageDropdownOpen]);
+
   const isActiveRoute = (href?: string) => {
     if (!href) return false;
     return pathname === href || pathname.startsWith(href + '/');
@@ -167,6 +202,61 @@ export const Navbar = () => {
               <Phone className="w-3.5 h-3.5" />
               Contact
             </Link>
+            <span className="text-white/40">|</span>
+             <Link 
+              href="#"
+              className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-colors"
+            >
+              <PersonStanding className="w-3.5 h-3.5" />
+              Login
+            </Link>
+            <span className="text-white/40">|</span>
+            {/* Language Dropdown */}
+            <div className="relative" ref={languageDropdownRef}>
+              <button
+                onClick={() => setIsLanguageDropdownOpen(!isLanguageDropdownOpen)}
+                className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-all duration-200 hover:scale-105"
+              >
+                <span className="text-lg">{selectedLanguage.flag}</span>
+                <ChevronDown className={cn(
+                  "w-3 h-3 transition-transform duration-200",
+                  isLanguageDropdownOpen && "rotate-180"
+                )} />
+              </button>
+              
+              {isLanguageDropdownOpen && (
+                <div className="fixed top-12 right-4 w-48 bg-black/20 backdrop-blur-sm rounded-xl shadow-2xl border border-border/50 overflow-hidden z-[9999] animate-fade-in">
+                  <div className="py-2">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang.code}
+                        onClick={() => {
+                          setSelectedLanguage(lang);
+                          setIsLanguageDropdownOpen(false);
+                        }}
+                        className={cn(
+                          "w-full flex items-center gap-3 px-4 py-3 text-sm transition-all duration-200 relative group",
+                          selectedLanguage.code === lang.code
+                            ? "bg-primary/10 text-primary font-semibold"
+                            : "text-foreground hover:bg-primary/5 hover:text-primary"
+                        )}
+                      >
+                        <span className="text-xl">{lang.flag}</span>
+                        <div className="flex-1 text-left">
+                          <div className="font-medium">{lang.code}</div>
+                          <div className="text-xs text-muted-foreground group-hover:text-primary/70">{lang.name}</div>
+                        </div>
+                        {selectedLanguage.code === lang.code && (
+                          <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
