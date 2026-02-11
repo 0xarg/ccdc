@@ -136,7 +136,7 @@ export const Navbar = () => {
           isScrolled ? "h-0 opacity-0" : "h-10 opacity-100"
         )}
       >
-        <div className="h-full bg-black/40 backdrop-blur-sm">
+        <div className="h-full ">
           <div className="container-wide h-full flex items-center justify-end gap-4">
             <a 
               href="/calendar" 
@@ -177,7 +177,7 @@ export const Navbar = () => {
           "transition-all duration-500",
           isScrolled
             ? "bg-white shadow-lg py-2"
-            : "bg-black/20 backdrop-blur-sm py-4"
+            : "py-4"
         )}
       >
         <div className="container-wide">

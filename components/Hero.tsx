@@ -73,11 +73,10 @@ export const Hero = () => {
           autoPlay
           muted
           loop
-          playsInline
-          className="w-full h-full object-cover bg-[hsl(0,0%,8%)]"
+          playsInline className="w-full h-full object-cover bg-[hsl(0,0%,8%)]"
         />
         {/* Smooth gradient transition to next dark section */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-[hsl(0,0%,8%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/40 to-[hsl(0,0%,8%)]" />
       </div>
 
       {/* Content - Centered with tighter typography */}
@@ -85,7 +84,8 @@ export const Hero = () => {
         <div className="max-w-4xl mx-auto space-y-6">
           {/* Bold Condensed Headline - tighter spacing */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[0.95] tracking-[-0.02em] uppercase animate-fade-in">
-            YOUR FUTURE
+            YOUR FUTURE 
+            {/* hero.title */}
             <br />
             <span className="text-primary">STARTS HERE</span>
           </h1>
