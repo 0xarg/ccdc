@@ -142,7 +142,7 @@ export const Hero = () => {
       {/* Video Control - Bottom right, higher z-index */}
       <button
         onClick={togglePlay}
-        className="absolute bottom-24 right-8 z-30 w-12 h-12 flex items-center justify-center bg-black/50 backdrop-blur-md rounded-full text-white/90 hover:text-white hover:bg-black/70 transition-all duration-300 border border-white/20 hover:scale-110"
+        className="absolute cursor-pointer bottom-24 right-8 z-30 w-12 h-12 flex items-center justify-center bg-black/50 backdrop-blur-md rounded-full text-white/90 hover:text-white hover:bg-black/70 transition-all duration-300 border border-white/20 hover:scale-110"
         aria-label={isPlaying ? "Pause video" : "Play video"}
       >
         {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}

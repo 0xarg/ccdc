@@ -54,11 +54,11 @@ const ProgramCard = ({ program, index }: { program: typeof programs[0]; index: n
   );
 };
 
-export const PopularPrograms = () => {
+export const PopularPrograms = ({className}: {className?: string}) => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.3 });
 
   return (
-    <section className="section-padding bg-section-dark text-section-dark-foreground">
+    <section className={cn("section-padding bg-section-dark text-section-dark-foreground", className)}>
       <div className="container-wide">
         {/* Header */}
         <div 
@@ -77,7 +77,7 @@ export const PopularPrograms = () => {
         </div>
 
         {/* Programs Grid - 4 columns */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid  md:grid-cols-2 lg:grid-cols-4 gap-8">
           {associatePrograms.slice(0, 8).map((program, index) => (
             <ProgramCard key={program.id} program={program} index={index} />
           ))}

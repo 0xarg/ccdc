@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { programs } from "../../../data/program";
 import AIChatbot from "@/components/AIChatbot";
 import expandingHistory from "@/assets/expanding-history.png";
+import NavbarOverlay from "@/components/shared/NavbarOverlay";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -207,12 +208,13 @@ const ProgramFinder = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <NavbarOverlay />
 
-      <PageHero
+      {/* <PageHero
         breadcrumb="Programs"
         title="Program Finder"
         backgroundImage={expandingHistory}
-      />
+      /> */}
 
       <SubNavigation items={programsSubNav} />
 

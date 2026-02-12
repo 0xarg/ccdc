@@ -33,6 +33,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import NavbarOverlay from "@/components/shared/NavbarOverlay";
 
 type ViewMode = "year" | "season" | "month" | "week";
 type DisplayMode = "grid" | "list";
@@ -431,7 +432,8 @@ const CalendarContent = () => {
 
 const Calendar = () => {
   return (
-    <div className="min-h-screen mt-20 bg-background">
+    <div className="min-h-screen  bg-background">
+      <NavbarOverlay/>
       <Navbar />
       <Suspense fallback={<div className="pt-32 pb-20 container-wide">Loading calendar...</div>}>
          <CalendarContent />

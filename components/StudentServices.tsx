@@ -62,7 +62,7 @@ export const StudentServices = () => {
               faculty mentoring, and learning enhancement strategies.
             </p>
             <Button 
-              className="bg-primary hover:bg-primary-dark text-white px-8 py-6 text-base rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+              className="bg-primary cursor-pointer hover:bg-primary-dark text-white px-8 py-6 text-base rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
             >
               Learn More
               <ArrowRight className="w-4 h-4 ml-2" />

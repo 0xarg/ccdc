@@ -4,6 +4,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { useTypewriter } from "@/hooks/use-typewriter";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 import gita from "../assets/gitaAkhgar.png";
 
 const testimonials = [
@@ -12,7 +13,7 @@ const testimonials = [
       "I came here as a refugee and wanted to learn English. I studied English fully online at Columbia College because I needed to take care of my 4 kids. The grant I received from FAFSA and the scholarship from Columbia College allowed me to study at almost no cost. After graduating and getting a certificate, I landed my first job in the United States.",
     name: "Gita Akhgar",
     program: "ESL Graduate",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=300&fit=crop&crop=face",
+    image: gita.src,
   },
   {
     quote:
@@ -87,7 +88,7 @@ export const Testimonial = () => {
             <p className="text-primary font-medium tracking-wider uppercase text-sm mb-3">
               Student Stories
             </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-oswald font-bold text-foreground">
               Hear From Our Community
             </h2>
           </div>
@@ -112,7 +113,7 @@ export const Testimonial = () => {
                             <div className="absolute -inset-2 bg-gradient-to-br from-primary/20 to-primary/5 rounded-full blur-lg" />
                             <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden ring-4 ring-primary/20 shadow-lg">
                               <img
-                                src={testimonial.image}
+                                src=  {testimonial.image}
                                 alt={testimonial.name}
                                 className="w-full h-full object-cover"
                               />

@@ -18,6 +18,8 @@ import interactiveCalendar from "../../assets/calendar-phone.png";
 import Link from "next/link";
 import Image from "next/image";
 import AIChatbot from "@/components/AIChatbot";
+import { cn } from "@/lib/utils";
+import PopularPrograms from "@/components/PopularPrograms";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -60,21 +62,8 @@ const Programs = () => {
       </ContentSection>
 
       {/* Featured Programs Grid */}
-      <ContentSection variant="muted" title="Featured Programs">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredPrograms.map((program) => (
-            <ProgramCard key={program.id} program={program} />
-          ))}
-        </div>
-        <div className="text-center mt-10">
-          <Link href="/programs/finder">
-            <Button variant="outline" size="lg" className="rounded-full">
-              View All Programs
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </Link>
-        </div>
-      </ContentSection>
+    
+      <PopularPrograms />
 
       {/* Global Education Preview */}
       <ContentSection>
@@ -116,7 +105,9 @@ const Programs = () => {
 
         <div className="text-center mt-10">
           <Link href="/programs/global-education">
-            <Button variant="outline" size="lg" className="rounded-full">
+            <Button variant="outline" size="lg"   className={cn(
+                              "ml-4 font-semibold transition-all duration-300 hover:scale-105 cursor-pointer rounded-full bg-primary hover:text-white text-white hover:bg-primary-dark" 
+                            )}>
               <Globe className="w-4 h-4 mr-2" />
               Learn More
             </Button>
