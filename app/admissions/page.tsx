@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, Clock, PlayCircle, ArrowRight, Check, FileText } from "lucide-react";
 import Link from "next/link";
 import admissionsHero from "@/assets/admissions-hero.jpg";
-import QuickInfo from "@/components/QuickInfo";
+import QuickInfo2 from "@/components/QuickInfo2";
 import AIChatbot from "@/components/AIChatbot";
 
 const admissionsSubNav = [
@@ -38,6 +38,7 @@ const requirements = [
 const applicationForms = [
   { name: "Enrollment Agreement", domestic: true, international: true, f1: true, changeStatus: true, transfer: true },
   { name: "Admission Application – Domestic", domestic: true, international: true, f1: false, changeStatus: false, transfer: false },
+  { name: "Admission Application – International", domestic: false, international: false, f1: true, changeStatus: true, transfer: true },
   { name: "Enrollment Acknowledgment – International", domestic: false, international: false, f1: true, changeStatus: true, transfer: true },
   { name: "I-20 Request", domestic: false, international: false, f1: true, changeStatus: true, transfer: true },
   { name: "Affidavit of Support", domestic: false, international: false, f1: true, changeStatus: true, transfer: true },
@@ -70,7 +71,7 @@ const Admissions = () => {
       <SubNavigation items={admissionsSubNav} />
 
       {/* Quick Links & Important Dates */}
-      <QuickInfo/>
+      <QuickInfo2/>
       {/* Requirements Table */}
       <ContentSection>
         <div className="overflow-x-auto">
@@ -178,24 +179,7 @@ const Admissions = () => {
         </div>
       </ContentSection>
 
-      {/* CTA Section */}
-      <ContentSection variant="dark">
-        <div className="text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">Ready to Start Your Journey?</h2>
-          <p className="text-white/80 mb-8 max-w-2xl mx-auto">
-            Take the first step toward your future. Apply now or contact our admissions team for guidance.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 rounded-full">
-              Apply Now
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-foreground hover:bg-white/10 rounded-full">
-              Contact Admissions
-            </Button>
-          </div>
-        </div>
-      </ContentSection>
-
+    
       <Footer />
       <AIChatbot />
     </div>

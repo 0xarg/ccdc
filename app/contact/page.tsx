@@ -30,22 +30,26 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import Navbar2 from "@/components/Navbar2";
 
 const reasonOptions = [
   "I want to enroll",
-  "I need academic advising",
-  "Financial aid question",
-  "Transfer credit inquiry",
+  "I have a question about financial aid",
+  "I want to speak with an advisor",
   "Other",
 ];
 
 const programOptions = [
-  "Business Administration",
+  "English Language Programs",
   "Information Technology",
-  "Healthcare Management",
-  "General Studies",
-  "Accounting",
-  "Other",
+  "Culinary Arts",
+  "Dental Laboratory Technology",
+  "Business Administration",
+  "Early Childhood Education",
+  "Technical & Business English",
+  "Massage Therapy",
+  "Cosmetology",
+  "I need help choosing a program",
 ];
 
 const studentTypeOptions = [
@@ -57,6 +61,7 @@ const studentTypeOptions = [
   "Other",
 ];
 
+
 const residencyOptions = [
   "U.S. Citizen",
   "U.S. Permanent Resident (Green Card holder)",
@@ -66,20 +71,33 @@ const residencyOptions = [
   "Veteran",
   "None",
 ];
-
+const militaryOptions = [
+  "Currently serving in the U.S. Military",
+  "Veteran",
+  "None",
+];
 const startOptions = [
-  "Fall 2026",
-  "Spring 2026",
-  "Summer 2026",
-  "Not sure yet",
+  "2025 Spring (1/13)",
+  "2025 Summer (06/02)",
+  "2025 Fall (08/18)",
+  "2025 Winter (10/27)",
 ];
 
 const hearAboutOptions = [
   "Google Search",
-  "Social Media",
-  "Friend or Family",
-  "School Counselor",
-  "Advertisement",
+  "Instagram",
+  "Facebook",
+  "Youtube",
+  "Online Ad",
+  "Friend/Family (Columbia College graduate)",
+  "Friend/Family (non-graduate)",
+  "Current Student",
+  "Columbia College Employee",
+  "High School Visit / Counselor",
+  "College Fair / Event",
+  "Employer Referral",
+  "School Visit",
+  "Event",
   "Other",
 ];
 
@@ -126,6 +144,7 @@ const enrollReasonSchema = z.object({
     .array(z.string())
     .min(1, "Please select at least one student type"),
   residency: z.string().min(1, "Please select your residency status"),
+  military: z.string().min(1, "Please select your military status"),
   startTerm: z.string().min(1, "Please select a start term"),
   hearAbout: z.string().min(1, "Please select an option"),
   firstName: z
@@ -411,15 +430,16 @@ const ContactUs = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <PageHero breadcrumb="Home / Contact Us" title="Contact Us" />
+      <Navbar2 />
+      {/* <PageHero breadcrumb="Home / Contact Us" title="Contact Us" /> */}
 
-      <main className="flex-1">
+      <main className="flex-1 mt-40">
         <section className="py-16">
           <div className="container-wide">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               {/* Form Column */}
               <div className="lg:col-span-2">
+                <h1 className="text-6xl font-oswald mb-6">Contact Us</h1>
                 <p className="text-muted-foreground mb-8">
                   We are here to help you with any questions or concerns you may
                   have. Please feel free to reach out to us through the contact
@@ -557,6 +577,45 @@ const ContactUs = () => {
                                     />
                                     <Label
                                       htmlFor={`residency-${opt}`}
+                                      className="font-normal cursor-pointer"
+                                    >
+                                      {opt}
+                                    </Label>
+                                  </div>
+                                ))}
+                              </RadioGroup>
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      {/* Military Status (radio) */}
+                      <FormField
+                        control={enrollForm.control}
+                        name="military"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>
+                              Military/Veteran{" "}
+                              <span className="text-destructive">*</span>
+                            </FormLabel>
+                            <FormControl>
+                              <RadioGroup
+                                onValueChange={field.onChange}
+                                value={field.value}
+                                className="space-y-2 mt-2"
+                              >
+                                {militaryOptions.map((opt) => (
+                                  <div
+                                    key={opt}
+                                    className="flex items-center space-x-2"
+                                  >
+                                    <RadioGroupItem
+                                      value={opt}
+                                      id={`military-${opt}`}
+                                    />
+                                    <Label
+                                      htmlFor={`military-${opt}`}
                                       className="font-normal cursor-pointer"
                                     >
                                       {opt}

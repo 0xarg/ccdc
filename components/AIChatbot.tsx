@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { X, Send, Sparkles, Loader2 } from "lucide-react";
+import { X, Send } from "lucide-react";
 
 const ChatbotIcon = ({ className, capColor = "primary", bodyColor = "white" }: { className?: string; capColor?: "primary" | "foreground"; bodyColor?: "white" | "blue" }) => {
   const capFill = capColor === "primary" ? "hsl(var(--primary))" : "hsl(var(--foreground))";
@@ -96,24 +96,42 @@ export const AIChatbot = () => {
     setInput("");
     setIsLoading(true);
 
-    // Simulate AI response (replace with actual AI integration)
-    setTimeout(() => {
-      const responses: Record<string, string> = {
-        "What programs do you offer?": "We offer a variety of programs including Associate Degrees in Dental Laboratory Technology, Culinary Arts, Cosmetology, and Business Administration. We also have comprehensive ESL programs and certificate courses. Would you like details about any specific program?",
-        "How do I apply?": "Applying to Columbia College DC is easy! You can start your application online at our admissions portal. You'll need to submit your transcripts, complete the application form, and meet with an admissions counselor. Would you like me to guide you through the process?",
-        "Tell me about financial aid": "We offer various financial aid options including federal grants, scholarships, and payment plans. Many of our students qualify for FAFSA assistance. Our financial aid office can help you explore all available options to make your education affordable.",
-        "ESL program details": "Our ESL (English as a Second Language) programs are designed to help international students achieve fluency. We offer multiple levels from beginner to advanced, with both in-person and online options. Classes focus on reading, writing, speaking, and listening skills.",
-      };
+    try {
+      const conversation = [...messages, userMessage].map((msg) => ({
+        role: msg.role,
+        content: msg.content,
+      }));
+
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: conversation }),
+      });
+
+      const data = await response.json();
+      const assistantText =
+        typeof data?.message === "string" && data.message.trim()
+          ? data.message
+          : "I’m sorry, I couldn’t generate a response right now.";
 
       const botResponse: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: responses[text] || "Thank you for your question! Our admissions team would be happy to help you with more specific information. You can reach us at admissions@ccdc.edu or call (202) 555-0100. Is there anything else I can help you with?",
+        content: assistantText,
       };
 
       setMessages((prev) => [...prev, botResponse]);
+    } catch {
+      const fallbackResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        role: "assistant",
+        content:
+          "I’m having trouble connecting right now. Please try again in a moment, or contact us at info@ccdc.edu or (703) 206-0508.",
+      };
+      setMessages((prev) => [...prev, fallbackResponse]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {

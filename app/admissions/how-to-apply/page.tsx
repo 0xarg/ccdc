@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
 import SubNavigation from "@/components/shared/SubNavigation";
-import QuickInfo from "@/components/QuickInfo";
 import AIChatbot from "@/components/AIChatbot";
 import ContentRenderer from "@/components/ContentRenderer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -65,7 +64,7 @@ const HowToApplyContent = () => {
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
                     <img
-                      src={rep.image}
+                      src={rep.image.src}
                       alt={rep.name}
                       className="w-16 h-16 rounded-full object-cover"
                     />

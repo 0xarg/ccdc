@@ -34,17 +34,10 @@ export const PartnerGrid = ({ partners, className }: PartnerGridProps) => {
           )}
           style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'forwards' }}
         >
-          {partner.logo ? (
-            <img
-              src={partner.logo}
-              alt={partner.name}
-              className="w-16 h-16 object-contain mb-3"
-            />
-          ) : (
+          
             <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-3 text-primary font-bold text-xl">
               {partner.name.charAt(0)}
             </div>
-          )}
           <p className="text-xs font-medium text-muted-foreground leading-tight">
             {partner.name}
           </p>

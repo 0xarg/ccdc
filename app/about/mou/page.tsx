@@ -54,7 +54,7 @@ const MOU = () => {
             {/* One of image is stretched */}
 
             {transferPartners.map((partner) => (
-                <Image key={partner.name} src={partner.logo.src} alt={partner.name} width={150} height={150} className={partner.name === "University of the Potomac" ? "object-cover" : "object-contain"} />
+                <Image key={partner.name} src={partner.logo} alt={partner.name} width={150} height={150} className={partner.name === "University of the Potomac" ? "object-cover" : "object-contain"} />
             ))}
           </div>
 
@@ -79,7 +79,7 @@ const MOU = () => {
         subtitle="Columbia College has established partnerships with institutions around the world to expand educational opportunities."
         variant="muted"
       >
-        <PartnerGrid partners={partnerInstitutions} />
+        <PartnerGrid partners={ partnerInstitutions} />
       </ContentSection>
 
       <Footer />

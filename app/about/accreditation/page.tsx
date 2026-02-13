@@ -41,7 +41,7 @@ const accreditations = [
     logo: schev,
     logoText: "SCHEV",
     title: "State Council of Higher Education for Virginia (SCHEV)",
-    description: "Columbia College is certified to operate in Virginia by the State Council of Higher Education for Virginia (SCHEV). James Monroe Building, 10th Floor, 101 N. 14th Street, Richmond, VA 23219",
+    description: "Columbia College is certified to operate in Virginia by the State Council of Higher Education for Virginia (SCHEV).",
     address: {
       street: "James Monroe Building, 10th Floor, 101 N. 14th Street",
       city: "Richmond, VA 23219",

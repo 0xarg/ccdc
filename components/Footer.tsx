@@ -28,35 +28,38 @@ const InstagramIcon = ({ className }: IconProps) => (
   </svg>
 );
 
-const footerLinks = {
+const footerLinks: Record<string, { label: string; href: string }[]> = {
   "Programs & Admissions": [
-    "Programs",
-    "Admissions Overview",
-    "How to Apply",
-    "Tuition & Costs",
-    "Financial Aid",
-    "Net Price Calculator",
-    "FAFSA FAQ",
-    "Admissions Representatives",
+    { label: "Programs", href: "/programs" },
+    { label: "Admissions Overview", href: "/admissions" },
+    { label: "How to Apply", href: "/admissions/how-to-apply" },
+    { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
+    { label: "Financial Aid", href: "/admissions/financial-aid" },
+    { label: "Net Price Calculator", href: "/admissions/tuition-costs" },
+    { label: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
+    { label: "Admissions Representatives", href: "/admissions/how-to-apply?tab=Admissions%20Representatives" },
   ],
   "Student Resources": [
-    "Calendar / News & Events",
-    "Canvas Login",
-    "Library",
-    "Student Services",
-    "Employer Partners",
-    "Veterans & Military",
-    "Faculty",
+    { label: "Calendar / News & Events", href: "/calendar" },
+    { label: "Canvas Login", href: "https://ccdc.instructure.com/login/canvas" },
+    { label: "Library", href: "https://proxy.lirn.net/ColumbiaCollege" },
+    { label: "Student Services", href: "/student-services" },
+    { label: "Employer Partners", href: "/alumni" },
+    { label: "Veterans & Military", href: "/admissions/how-to-apply?tab=Veterans" },
+    { label: "Faculty", href: "/programs/faculty" },
   ],
   "International Students": [
-    "F-1 Student Visa",
-    "F-1 Student Visa (Transfer-In with I-20)",
-    "F-1 Student Visa (Change of Status)",
-    "On-Campus Employment (F-1 Student Visa)",
-    "Global Education Programs",
-    "Maintaining Visa Status",
+    { label: "F-1 Student Visa", href: "/admissions/how-to-apply?tab=F-1%20Student%20Visa" },
+    { label: "F-1 Student Visa (Transfer-In with I-20)", href: "/admissions/how-to-apply?tab=F-1%20Student%20Visa%20(Transfer-In%20with%20I-20)" },
+    { label: "F-1 Student Visa (Change of Status)", href: "/admissions/how-to-apply?tab=F-1%20Student%20Visa%20(Change%20of%20Status)" },
+    { label: "On-Campus Employment (F-1 Student Visa)", href: "/admissions/how-to-apply?tab=On-Campus%20Employment%20(F-1%20Student%20Visa)" },
+    { label: "Global Education Programs", href: "/programs/global-education" },
+    { label: "Maintaining Visa Status", href: "/admissions/how-to-apply?tab=Maintaining%20Visa%20Status" },
   ],
-  Legal: ["Policies", "Accreditation & Affiliations"],
+  Legal: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Accreditation & Affiliations", href: "/about/accreditation" },
+  ],
 };
 
 const socialLinks = [
@@ -137,13 +140,15 @@ export const Footer = () => {
                 </h4>
                 <ul className="space-y-2">
                   {links.map((link) => (
-                    <li key={link}>
+                    <li key={link.label}>
                       <a
-                        href="#"
+                        href={link.href}
+                        target={link.href.startsWith("http") ? "_blank" : undefined}
+                        rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         className="text-white/70 hover:text-primary text-sm transition-all duration-300 relative inline-block group"
                       >
                         <span className="relative">
-                          {link}
+                          {link.label}
                           <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
                         </span>
                       </a>

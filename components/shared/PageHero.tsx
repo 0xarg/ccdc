@@ -27,7 +27,7 @@ export const PageHero = ({ breadcrumb, title, backgroundImage, className }: Page
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-primary via-primary-dark to-primary" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/55 to-black/25" />
       </div>
 
       {/* Content */}

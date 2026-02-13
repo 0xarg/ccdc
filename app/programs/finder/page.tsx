@@ -14,6 +14,7 @@ import { programs } from "../../../data/program";
 import AIChatbot from "@/components/AIChatbot";
 import expandingHistory from "@/assets/expanding-history.png";
 import NavbarOverlay from "@/components/shared/NavbarOverlay";
+import Navbar2 from "@/components/Navbar2";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -111,7 +112,7 @@ const ProgramFinderContent = () => {
   };
 
   return (
-    <section className="py-20">
+    <section className="py-20 ">
       <div className="container-wide">
         <div className="flex gap-8">
           {/* Filters Sidebar */}
@@ -206,16 +207,12 @@ const ProgramFinderContent = () => {
 
 const ProgramFinder = () => {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <NavbarOverlay />
+    <div className="min-h-screen">
+      <Navbar2 />
 
-      {/* <PageHero
-        breadcrumb="Programs"
-        title="Program Finder"
-        backgroundImage={expandingHistory}
-      /> */}
+<div className="h-34">
 
+</div>
       <SubNavigation items={programsSubNav} />
 
       <Suspense fallback={<div className="container-wide py-20">Loading programs...</div>}>

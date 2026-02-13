@@ -1,6 +1,11 @@
 // CMS-Compatible Content for How to Apply Page
 // Every piece of content on this page can be modified here
-
+import juilePark from "@/assets/julie-park.jpg";
+import brianPark from "@/assets/brisilda-lekorgo.jpg";
+import faisalAmarkhil from "@/assets/faisal-amarkhil.jpg";
+import NargisAzizi from "@/assets/nargis-azizi.jpg";
+import Andrea from "@/assets/andrea-de-pablo.jpg";
+import joy from "@/assets/joy-uthenphan.jpg";
 export interface ContentBlock {
   type: 'heading' | 'paragraph' | 'list' | 'table' | 'contact' | 'steps' | 'note';
   level?: 1 | 2 | 3 | 4;
@@ -49,7 +54,7 @@ export const howToApplyTabs: TabContent[] = [
         type: 'steps',
         content: 'Step 1: Application',
         items: [
-          { content: 'Submit required documents Application for Admission and Student Enrollment Agreement' },
+          { content: `Submit required documents Application for Admission and Student Enrollment Agreement` },
           { content: 'Submit a high school diploma or proof of graduation from a high school or the equivalent certified by the State Department of Education' },
           { content: 'Copy of passport or permanent resident card (if you are a veteran, please submit a copy of your military ID)' },
           { content: 'Pay application fee' },
@@ -1530,7 +1535,7 @@ export const admissionsRepresentatives = [
     description: 'Contact for questions about the enrollment process.',
     email: 'juliep@ccdc.edu',
     phone: '(703) 206-0508',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop&crop=face',
+    image: juilePark,
     flag: null,
   },
   {
@@ -1539,7 +1544,7 @@ export const admissionsRepresentatives = [
     description: 'From Albania. Contact for questions about the enrollment process.',
     email: 'brosildal@ccdc.edu',
     phone: '(240) 687-8045',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face',
+    image: brianPark,
     flag: '🇦🇱',
   },
   {
@@ -1548,7 +1553,7 @@ export const admissionsRepresentatives = [
     description: 'From Afghanistan. Contact for enrollment assistance.',
     email: 'faisala@ccdc.edu',
     phone: '(571) 552-2655',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+    image: faisalAmarkhil,
     flag: '🇦🇫',
   },
   {
@@ -1557,7 +1562,7 @@ export const admissionsRepresentatives = [
     description: 'From Afghanistan. Contact for enrollment assistance.',
     email: 'nargisa@ccdc.edu',
     phone: '(703) 843-5026',
-    image: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=150&h=150&fit=crop&crop=face',
+    image: NargisAzizi,
     flag: '🇦🇫',
   },
   {
@@ -1566,7 +1571,7 @@ export const admissionsRepresentatives = [
     description: 'From Spain. Contact for enrollment assistance.',
     email: 'andreap@ccdc.edu',
     phone: '(703) 202-0203',
-    image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+    image: Andrea,
     flag: '🇪🇸',
   },
   {
@@ -1575,7 +1580,7 @@ export const admissionsRepresentatives = [
     description: 'From Thailand. Specializes in the Dental Laboratory Technology program.',
     email: 'joyu@ccdc.edu',
     phone: '(703) 943-6163',
-    image: 'https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=150&h=150&fit=crop&crop=face',
+    image: joy,
     flag: '🇹🇭',
   },
 ];

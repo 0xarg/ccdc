@@ -34,6 +34,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import NavbarOverlay from "@/components/shared/NavbarOverlay";
+import Navbar2 from "@/components/Navbar2";
 
 type ViewMode = "year" | "season" | "month" | "week";
 type DisplayMode = "grid" | "list";
@@ -293,7 +294,7 @@ const CalendarContent = () => {
 
   return (
     <>
-      <main className="pt-32 pb-20">
+      <main className="pt-32 mt-20 pb-20">
         <div className="container-wide">
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Sidebar Filters - Desktop */}
@@ -330,7 +331,7 @@ const CalendarContent = () => {
             </aside>
 
             {/* Main Content */}
-            <div className="flex-1">
+            <div className="flex-1 ">
               {/* Header */}
               <CalendarHeader
                 title={getHeaderTitle()}
@@ -433,8 +434,7 @@ const CalendarContent = () => {
 const Calendar = () => {
   return (
     <div className="min-h-screen  bg-background">
-      <NavbarOverlay/>
-      <Navbar />
+      <Navbar2 />
       <Suspense fallback={<div className="pt-32 pb-20 container-wide">Loading calendar...</div>}>
          <CalendarContent />
       </Suspense>

@@ -4,9 +4,10 @@
 import type { ContentBlock, TabContent } from "@/data/howToApplyContent";
 
 export const policiesTabs: TabContent[] = [
+ 
   {
-    id: 'academic-policies',
-    label: 'Academic Policies',
+    id: 'sap',
+    label: 'Academic Policies & (SAP)',
     sections: [
       {
         type: 'heading',
@@ -17,12 +18,6 @@ export const policiesTabs: TabContent[] = [
         type: 'paragraph',
         content: 'Overview of academic policies and standards at Columbia College.',
       },
-    ],
-  },
-  {
-    id: 'sap',
-    label: 'Satisfactory Academic Progress (SAP)',
-    sections: [
       {
         type: 'heading',
         level: 2,
@@ -536,21 +531,16 @@ export const policiesTabs: TabContent[] = [
       },
     ],
   },
+
   {
-    id: 'student-rights',
-    label: 'Student Rights & Responsibilities',
+    id: 'student-records',
+    label: 'Release of Student Records',
     sections: [
       {
         type: 'heading',
         level: 2,
         content: 'Student Rights & Responsibilities',
       },
-    ],
-  },
-  {
-    id: 'student-records',
-    label: 'Release of Student Records',
-    sections: [
       {
         type: 'heading',
         level: 2,
@@ -1018,21 +1008,16 @@ export const policiesTabs: TabContent[] = [
       },
     ],
   },
+  
   {
-    id: 'institutional-policies',
-    label: 'Institutional & Administrative Policies',
+    id: 'distance-education',
+    label: 'Distance Education',
     sections: [
       {
         type: 'heading',
         level: 2,
         content: 'Institutional & Administrative Policies',
       },
-    ],
-  },
-  {
-    id: 'distance-education',
-    label: 'Distance Education',
-    sections: [
       {
         type: 'heading',
         level: 2,

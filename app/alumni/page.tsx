@@ -4,6 +4,21 @@ import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/shared/PageHero";
 import { ContentSection } from "@/components/shared/ContentSection";
 import { AIChatbot } from "@/components/AIChatbot";
+import Image, { StaticImageData } from "next/image";
+import barrelBushelLogo from "@/assets/alumni/barrel-bushel.jpg";
+import commonwealthLogo from "@/assets/alumni/commonwealth.jpg";
+import designCuisineLogo from "@/assets/alumni/design-cuisine.jpg";
+import fairfaxLogo from "@/assets/alumni/fairfax.jpg";
+import hairCutteryLogo from "@/assets/alumni/hair-cuttery.jpg";
+import handStoneLogo from "@/assets/alumni/hand-stone.jpg";
+import infiniaDentalLogo from "@/assets/alumni/infinia-dental.jpg";
+import kinderCareLogo from "@/assets/alumni/kinder-care.png";
+import marriottLogo from "@/assets/alumni/marriott.jpg";
+import massageEnvyLogo from "@/assets/alumni/massage-envy.jpg";
+import meritSchoolLogo from "@/assets/alumni/merit-school.jpg";
+import nandosLogo from "@/assets/alumni/nandos.jpg";
+import protechLogo from "@/assets/alumni/protech.jpg";
+import cheesecakeFactoryLogo from "@/assets/alumni/the-Cheesecake-factory  .jpg";
 
 const employers = [
   { name: "Marriott", initial: "M" },
@@ -31,6 +46,68 @@ const employers = [
   { name: "Nob School Kids", initial: "NS" },
 ];
 
+const alumniLogos: { fileName: string; image: StaticImageData }[] = [
+  { fileName: "barrel-bushel", image: barrelBushelLogo },
+  { fileName: "commonwealth", image: commonwealthLogo },
+  { fileName: "design-cuisine", image: designCuisineLogo },
+  { fileName: "fairfax", image: fairfaxLogo },
+  { fileName: "hair-cuttery", image: hairCutteryLogo },
+  { fileName: "hand-stone", image: handStoneLogo },
+  { fileName: "infinia-dental", image: infiniaDentalLogo },
+  { fileName: "kinder-care", image: kinderCareLogo },
+  { fileName: "marriott", image: marriottLogo },
+  { fileName: "massage-envy", image: massageEnvyLogo },
+  { fileName: "merit-school", image: meritSchoolLogo },
+  { fileName: "nandos", image: nandosLogo },
+  { fileName: "protech", image: protechLogo },
+  { fileName: "the-Cheesecake-factory", image: cheesecakeFactoryLogo },
+];
+
+const normalizeForMatch = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+const tokenize = (value: string) =>
+  normalizeForMatch(value).split(" ").filter(Boolean);
+
+const getLogoForEmployer = (employerName: string): StaticImageData | undefined => {
+  const employerNormalized = normalizeForMatch(employerName);
+  const employerTokens = new Set(tokenize(employerName));
+  let bestMatch: { score: number; image: StaticImageData } | undefined;
+
+  for (const logo of alumniLogos) {
+    const logoNormalized = normalizeForMatch(logo.fileName);
+    const logoTokens = tokenize(logo.fileName);
+
+    if (
+      employerNormalized === logoNormalized ||
+      employerNormalized.includes(logoNormalized) ||
+      logoNormalized.includes(employerNormalized)
+    ) {
+      return logo.image;
+    }
+
+    let overlapCount = 0;
+    for (const token of logoTokens) {
+      if (employerTokens.has(token)) overlapCount += 1;
+    }
+
+    if (!bestMatch || overlapCount > bestMatch.score) {
+      bestMatch = { score: overlapCount, image: logo.image };
+    }
+  }
+
+  return bestMatch && bestMatch.score > 0 ? bestMatch.image : undefined;
+};
+
+const employersWithLogos = employers.map((employer) => ({
+  ...employer,
+  logo: getLogoForEmployer(employer.name),
+}));
+
 const Alumni = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -57,14 +134,24 @@ const Alumni = () => {
           <div 
             className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
           >
-            {employers.map((employer, index) => (
+            {employersWithLogos.map((employer) => (
               <div
                 key={employer.name}
                 className="bg-background rounded-xl p-6 flex flex-col items-center justify-center text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-border"
               >
-                <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-3 text-primary font-bold text-sm">
-                  {employer.initial}
-                </div>
+                {employer.logo ? (
+                  <div className="w-16 h-16 rounded-full bg-white border border-border flex items-center justify-center mb-3 overflow-hidden p-1">
+                    <Image
+                      src={employer.logo}
+                      alt={`${employer.name} logo`}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-3 text-primary font-bold text-sm">
+                    {employer.initial}
+                  </div>
+                )}
                 <p className="text-xs font-medium text-muted-foreground leading-tight">
                   {employer.name}
                 </p>
@@ -80,22 +167,15 @@ const Alumni = () => {
           <div 
             className="grid md:grid-cols-2 gap-12 items-center"
           >
-            {/* Video Embed Placeholder */}
-            <div className="relative aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-black/60 to-black/40">
-                <div className="text-center">
-                  <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-4 cursor-pointer hover:scale-110 transition-transform">
-                    <svg className="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </div>
-                  <p className="text-white/80 text-sm">Meet our DLT student, Cuong Nhat Nguyen</p>
-                </div>
-              </div>
-              <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                <span className="text-white/60 text-xs">Watch on</span>
-                <span className="text-white text-xs font-semibold">YouTube</span>
-              </div>
+            <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl">
+              <iframe
+                className="absolute inset-0 h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/2Sn1r-b6Yig"
+                title="Dental Laboratory Technology Graduate at Protech Dental Studio"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
 
             {/* Content */}
@@ -138,34 +218,15 @@ const Alumni = () => {
               </p>
             </div>
 
-            {/* Video Embed Placeholder */}
-            <div className="relative aspect-video bg-black rounded-xl overflow-hidden shadow-2xl order-1 md:order-2">
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/80 to-primary/60">
-                <div className="text-center">
-                  <div className="absolute top-4 left-4 right-4">
-                    <p className="text-white/90 text-sm text-left">Alumni Video Message | Columbia College Culinary A...</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p className="text-white font-serif text-2xl">CULINARY ARTS</p>
-                    <p className="text-white/80 text-lg">PROGRAM</p>
-                  </div>
-                  <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mt-6 cursor-pointer hover:scale-110 transition-transform backdrop-blur-sm">
-                    <svg className="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z"/>
-                    </svg>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <p className="text-white text-sm">T.T.'S EXPERIENCE</p>
-                    <div className="flex items-center justify-between mt-2">
-                      <div className="flex items-center gap-2">
-                        <span className="text-white/60 text-xs">Watch on</span>
-                        <span className="text-white text-xs font-semibold">YouTube</span>
-                      </div>
-                      <span className="text-white font-bold">THANAPH</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div className="relative aspect-video rounded-xl overflow-hidden shadow-2xl order-1 md:order-2">
+              <iframe
+                className="absolute inset-0 h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/TmHzf1rdf1w"
+                title="Culinary Arts Graduate at Barrel and Bushel (Hyatt Regency Tysons Corner)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

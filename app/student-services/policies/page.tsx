@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
@@ -18,6 +18,17 @@ const subNavItems = [
 
 const Policies = () => {
   const [activeSection, setActiveSection] = useState(policiesTabs[0].id);
+
+  // Check for hash in URL and set active tab
+  useEffect(() => {
+    const hash = window.location.hash.slice(1); // Remove the '#'
+    if (hash) {
+      const matchingTab = policiesTabs.find(tab => tab.id === hash);
+      if (matchingTab) {
+        setActiveSection(hash);
+      }
+    }
+  }, []);
 
   // Find the active tab content
   const activeTab = policiesTabs.find(tab => tab.id === activeSection) || policiesTabs[0];

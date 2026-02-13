@@ -1149,7 +1149,7 @@ export const financialAidTabs: TabContent[] = [
       },
       {
         type: 'paragraph',
-        content: 'If you meet the basic eligibility criteria for federal student aid, the Financial Aid Office at your college or career school determines how much aid you\'re eligible to receive.',
+        content: 'If you meet the basic eligibility criteria for federal student aid, the Financial Aid Office at your college or career school determines how much aid you’re eligible to receive.',
       },
       {
         type: 'paragraph',
@@ -1166,7 +1166,113 @@ export const financialAidTabs: TabContent[] = [
       },
       {
         type: 'paragraph',
-        content: 'Formula: Cost of Attendance (COA) – Student Aid Index (SAI) = Financial Need',
+        content: 'Here’s how the Financial Aid Office calculates your aid:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'They determine your school’s Cost of Attendance (COA).' },
+          { content: 'They consider your SAI (or EFC).' },
+          { content: 'They subtract your SAI/EFC from the COA to determine your financial need and the amount of need-based aid you can receive.' },
+          { content: 'To calculate your non-need-based aid, they subtract any aid already awarded from your COA.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Formula:',
+      },
+      {
+        type: 'paragraph',
+        content: 'Cost of Attendance (COA) – Student Aid Index (SAI) = Financial Need',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'Awarding of Federal (Title IV) Funds',
+      },
+      {
+        type: 'paragraph',
+        content: 'All Title IV funds are awarded based on information provided in the FAFSA. You must complete the FAFSA to be eligible: fafsa.gov',
+      },
+      {
+        type: 'paragraph',
+        content: 'The 2025–2026 school year covers July 1, 2025 – June 30, 2026. The federal expiration date for this award year is June 30, 2026.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Once the FAFSA is processed, the school receives an Institutional Student Information Record (ISIR) summarizing your FAFSA. Awards are made on a first-come, first-served basis.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Based on your enrollment, an estimated Cost of Attendance (COA) is assigned for packaging purposes. COA includes:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Tuition and Fees' },
+          { content: 'Books and Supplies' },
+          { content: 'Personal Expenses' },
+          { content: 'Transportation Costs' },
+          { content: 'Room and Board' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'The Student Aid Index (SAI) is an eligibility index number calculated from your FAFSA. Colleges use the SAI to determine how much federal aid you qualify for.',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Most tax information is transferred directly from the IRS to the FAFSA if you consent.' },
+          { content: 'Some applicants may need to manually provide tax information.' },
+          { content: 'Need-based aid is awarded if you demonstrate financial need and meet all other eligibility criteria.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'You cannot receive more need-based aid than your demonstrated need.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Formula:',
+      },
+      {
+        type: 'paragraph',
+        content: 'Cost of Attendance (COA) - Student Aid Index (SAI) = Financial Need',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'Packaging Methodology for Undergraduate Students',
+      },
+      {
+        type: 'paragraph',
+        content: 'Pell Grants are automatically awarded based on your SAI and the U.S. Department of Education’s Pell tables.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Columbia College Scholarship eligibility is determined based on the following:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'U.S. citizen or eligible non-citizen' },
+          { content: 'FAFSA filed by school’s deadline' },
+          { content: 'Enrolled full-time or part-time in a certificate or associate program (ESL excluded)' },
+          { content: 'Demonstrated significant financial need with a low SAI' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Award amounts depend on program tuition on the disbursement date at the start of the term.',
+      },
+      {
+        type: 'paragraph',
+        content: 'All institutionally awarded scholarships and merit-based grants are included in the aid package.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Eligibility for Subsidized and/or Unsubsidized Direct Loans is calculated and added to your package if applicable.',
       },
       {
         type: 'heading',
@@ -1193,8 +1299,406 @@ export const financialAidTabs: TabContent[] = [
         content: 'Financial aid is based on your demonstrated financial need (as calculated from your FAFSA) and your estimated costs. Awards depend on whether you are enrolled part-time or full-time for each 25-week payment period.',
       },
       {
-        type: 'note',
+        type: 'paragraph',
+        content: 'Once school begins each payment period, your grants and scholarships are applied directly to your student account.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Pell and Columbia College Scholarship amounts are estimated based on:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Pending federal funding confirmation' },
+          { content: 'Verification of your reported financial information and your Student Aid Index (SAI)' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Loan funds are applied only after you sign the required promissory note(s) and complete Entrance Counseling.',
+      },
+      {
+        type: 'paragraph',
+        content: 'First-time borrowers of Federal Direct Student Loans must complete an MPN and Entrance Counseling at: studentloans.gov.',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Counseling helps you understand your rights and obligations as a borrower.' },
+          { content: 'Master Promissory Note (MPN): studentaid.gov/mpn/' },
+          { content: 'Entrance Counseling: studentaid.gov/entrance-counseling/' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Student and parent borrowers of Title IV and HEA loans:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Columbia College reports loan information to the National Student Loan Data System (NSLDS).' },
+          { content: 'Data is accessible by guaranty agencies, lenders, and authorized schools.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Loan-eligible students wishing to purchase books and supplies with a credit balance may request this during the first week of classes (before refunds are processed).',
+      },
+      {
+        type: 'paragraph',
+        content: 'Any outside funding sources (e.g., private scholarships, grants) must be reported to the Financial Aid Office.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Adjustments may be made, typically by reducing loan amounts.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Exit Counseling is required at studentloans.gov/exit-counseling before you:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Graduate' },
+          { content: 'Leave school' },
+          { content: 'Drop below half-time enrollment' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'This counseling prepares you for loan repayment and explains your responsibilities.',
+      },
+      {
+        type: 'paragraph',
         content: 'Students must maintain Satisfactory Academic Progress (SAP) as defined by Columbia College to continue receiving aid.',
+      },
+      {
+        type: 'paragraph',
+        content: 'All aid is subject to verification of the information you submitted.',
+      },
+      {
+        type: 'paragraph',
+        content: 'You or your parents may be required to complete the IRS Data Retrieval process or submit federal tax transcripts.',
+      },
+      {
+        type: 'paragraph',
+        content: 'A billing statement is mailed before each session; payment is due by the start of the new session.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Aid offers are valid for one academic year.',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'You must file a new FAFSA each year.' },
+          { content: 'Your aid may vary from year to year depending on need and eligibility.' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'Financial Aid Professional Judgment',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Introduction & Purpose',
+      },
+      {
+        type: 'paragraph',
+        content: 'The FAFSA Simplification Act (the Act) updated rules for professional judgment under section 479A of the HEA.',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Special Circumstances: Changes in financial situations (e.g., job loss) that justify adjustments to Cost of Attendance (COA) or Student Aid Index (SAI).' },
+          { content: 'Unusual Circumstances: Unique situations (e.g., human trafficking, refugee status, parental abuse/abandonment, incarceration) that justify adjusting a student’s dependency status (dependency override).' },
+          { content: 'A student may qualify for both special and unusual circumstances.' },
+          { content: 'Financial Aid Administrators (FAAs) may adjust aid on a case-by-case basis, with proper documentation.' },
+          { content: 'See GEN-22-15 for full guidance on changes implemented beginning with the 2025–26 Award Year.' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Examples of Special Circumstances',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Change in employment status, income, or assets' },
+          { content: 'Change in housing status (e.g., homelessness)' },
+          { content: 'Tuition expenses at an elementary/secondary school' },
+          { content: 'Additional family members in college' },
+          { content: 'Uncovered medical, dental, or nursing home expenses' },
+          { content: 'Child or dependent care expenses' },
+          { content: 'Severe disability of the student or household member' },
+          { content: 'Other documented changes affecting cost or ability to pay' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'The Head Financial Aid Administrator is responsible for making reasonable, fully documented decisions.',
+      },
+      {
+        type: 'paragraph',
+        content: 'All decisions are final; there is no appeal process.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'Dependency Status and Overrides',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Unusual Circumstances',
+      },
+      {
+        type: 'paragraph',
+        content: 'Under HEA Sec. 480(d)(9), additional unusual circumstances may justify overriding dependency status if the student cannot contact parents or contact poses a risk.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Examples include:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Human trafficking (Trafficking Victims Protection Act of 2000)' },
+          { content: 'Refugee or asylum status' },
+          { content: 'Parental abandonment or estrangement' },
+          { content: 'Student or parental incarceration' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'These situations do not disqualify a student from being classified as homeless or at-risk youth.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Conditions That Do Not Warrant Override',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Parents refuse to contribute financially' },
+          { content: 'Parents refuse to provide FAFSA or verification information' },
+          { content: 'Parents do not claim the student as a dependent for tax purposes' },
+          { content: 'Student claims total self-sufficiency' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'An aid administrator may override only from dependent to independent, not the reverse.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Requesting a Dependency Override',
+      },
+      {
+        type: 'paragraph',
+        content: 'To request an override:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Submit a written explanation of your circumstances.' },
+          { content: 'Include independent third-party documentation (e.g., letters from social workers, clergy, counselors, doctors familiar with your situation).' },
+          { content: 'Include your federal income tax transcripts for the current and prior year.' },
+          { content: 'Send all documentation to the Office of Student Financial Assistance.' },
+          { content: 'You will receive a written response within 10 business days.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Dependency overrides are valid for one year only; continued eligibility must be re-verified annually.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'Estimated Cost of Attendance (COA)',
+      },
+      {
+        type: 'paragraph',
+        content: 'Below are standard estimates for full-time Cost of Attendance (COA) for the 2025–2026 Award Year.',
+      },
+      {
+        type: 'paragraph',
+        content: 'These can be adjusted for variations in tuition rates.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Certificate Programs',
+      },
+      {
+        type: 'table',
+        tableData: {
+          headers: ['Budget Item', 'VESL', 'Massage Therapy', 'Dental Lab Tech', 'Culinary Arts', 'Cosmetology'],
+          rows: [
+            {
+              'Budget Item': 'Tuition',
+              'VESL': '$9,200',
+              'Massage Therapy': '$10,200',
+              'Dental Lab Tech': '$16,500',
+              'Culinary Arts': '$12,040',
+              'Cosmetology': '$11,900',
+            },
+            {
+              'Budget Item': 'Housing & Meals',
+              'VESL': '$18,185',
+              'Massage Therapy': '$10,911',
+              'Dental Lab Tech': '$18,185',
+              'Culinary Arts': '$18,185',
+              'Cosmetology': '$18,185',
+            },
+            {
+              'Budget Item': 'Personal Expenses',
+              'VESL': '$4,729',
+              'Massage Therapy': '$2,837',
+              'Dental Lab Tech': '$4,729',
+              'Culinary Arts': '$4,729',
+              'Cosmetology': '$4,729',
+            },
+            {
+              'Budget Item': 'Transportation',
+              'VESL': '$2,365',
+              'Massage Therapy': '$1,419',
+              'Dental Lab Tech': '$2,365',
+              'Culinary Arts': '$2,365',
+              'Cosmetology': '$2,365',
+            },
+            {
+              'Budget Item': 'Books & Supplies',
+              'VESL': '$680',
+              'Massage Therapy': '$330',
+              'Dental Lab Tech': '$1,500',
+              'Culinary Arts': '$400',
+              'Cosmetology': '$1,500',
+            },
+            {
+              'Budget Item': 'Obtaining a License',
+              'VESL': 'N/A',
+              'Massage Therapy': '$405',
+              'Dental Lab Tech': 'N/A',
+              'Culinary Arts': 'N/A',
+              'Cosmetology': '$304',
+            },
+            {
+              'Budget Item': 'Financial Aid Student Fee',
+              'VESL': 'N/A',
+              'Massage Therapy': 'N/A',
+              'Dental Lab Tech': '$100',
+              'Culinary Arts': '$100',
+              'Cosmetology': '$100',
+            },
+            {
+              'Budget Item': 'Application Fee',
+              'VESL': '$100',
+              'Massage Therapy': '$100',
+              'Dental Lab Tech': '$100',
+              'Culinary Arts': '$100',
+              'Cosmetology': '$100',
+            },
+            {
+              'Budget Item': 'Total COA',
+              'VESL': '$35,258',
+              'Massage Therapy': '$26,202',
+              'Dental Lab Tech': '$43,478',
+              'Culinary Arts': '$37,918',
+              'Cosmetology': '$39,182',
+            },
+          ],
+        },
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Associate Programs',
+      },
+      {
+        type: 'table',
+        tableData: {
+          headers: ['Budget Item', 'Dental Lab Tech', 'Culinary Arts', 'Business Admin', 'Information Tech', 'Technical & Business English', 'Early Childhood Education'],
+          rows: [
+            {
+              'Budget Item': 'Tuition',
+              'Dental Lab Tech': '$22,085',
+              'Culinary Arts': '$18,560',
+              'Business Admin': '$14,400',
+              'Information Tech': '$14,400',
+              'Technical & Business English': '$14,400',
+              'Early Childhood Education': '$14,400',
+            },
+            {
+              'Budget Item': 'Housing & Meals',
+              'Dental Lab Tech': '$18,185',
+              'Culinary Arts': '$18,185',
+              'Business Admin': '$18,185',
+              'Information Tech': '$18,185',
+              'Technical & Business English': '$18,185',
+              'Early Childhood Education': '$18,185',
+            },
+            {
+              'Budget Item': 'Personal Expenses',
+              'Dental Lab Tech': '$4,729',
+              'Culinary Arts': '$4,729',
+              'Business Admin': '$4,729',
+              'Information Tech': '$4,729',
+              'Technical & Business English': '$4,729',
+              'Early Childhood Education': '$4,729',
+            },
+            {
+              'Budget Item': 'Transportation',
+              'Dental Lab Tech': '$2,365',
+              'Culinary Arts': '$2,365',
+              'Business Admin': '$2,365',
+              'Information Tech': '$2,365',
+              'Technical & Business English': '$2,365',
+              'Early Childhood Education': '$2,365',
+            },
+            {
+              'Budget Item': 'Books & Supplies',
+              'Dental Lab Tech': '$1,500',
+              'Culinary Arts': '$400',
+              'Business Admin': '$1,803',
+              'Information Tech': '$1,803',
+              'Technical & Business English': '$1,803',
+              'Early Childhood Education': '$1,803',
+            },
+            {
+              'Budget Item': 'Financial Aid Student Fee',
+              'Dental Lab Tech': '$100',
+              'Culinary Arts': '$100',
+              'Business Admin': '$100',
+              'Information Tech': '$100',
+              'Technical & Business English': '$100',
+              'Early Childhood Education': '$100',
+            },
+            {
+              'Budget Item': 'Application Fee',
+              'Dental Lab Tech': '$100',
+              'Culinary Arts': '$100',
+              'Business Admin': '$100',
+              'Information Tech': '$100',
+              'Technical & Business English': '$100',
+              'Early Childhood Education': '$100',
+            },
+            {
+              'Budget Item': 'Total COA',
+              'Dental Lab Tech': '$49,063',
+              'Culinary Arts': '$44,438',
+              'Business Admin': '$41,681',
+              'Information Tech': '$41,681',
+              'Technical & Business English': '$41,681',
+              'Early Childhood Education': '$41,681',
+            },
+          ],
+        },
       },
       {
         type: 'heading',
@@ -1203,15 +1707,196 @@ export const financialAidTabs: TabContent[] = [
       },
       {
         type: 'paragraph',
-        content: 'This policy explains how federal Title IV funds are handled when a student withdraws from all courses. Title IV aid is awarded assuming the student attends the entire payment period.',
+        content: 'Purpose',
+      },
+      {
+        type: 'paragraph',
+        content: 'This policy explains how federal Title IV funds are handled when a student withdraws from all courses.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Title IV aid is awarded assuming the student attends the entire payment period.',
+      },
+      {
+        type: 'paragraph',
+        content: 'If you withdraw before completing 60% of the period, you may owe back part of the aid.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'How Withdrawal Affects Financial Aid',
       },
       {
         type: 'list',
         items: [
-          { content: 'If you withdraw before completing 60% of the period, only the earned portion of Title IV aid is retained; the rest is returned.' },
+          { content: 'If you withdraw before completing 60% of the payment period, only the earned portion of Title IV aid is retained; the rest is returned.' },
           { content: 'After 60% completion, all aid for the period is considered earned.' },
           { content: 'If you never begin attendance, all Title IV aid is canceled.' },
         ],
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Withdrawal Date',
+      },
+      {
+        type: 'paragraph',
+        content: 'Your withdrawal date for R2T4 purposes is your last date of attendance (with academic engagement) as documented.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Credit Balances',
+      },
+      {
+        type: 'paragraph',
+        content: 'Any pending credit balances are held until the R2T4 calculation is complete.',
+      },
+      {
+        type: 'paragraph',
+        content: 'If entitled to a credit balance, it will be disbursed within 14 days of calculation.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'R2T4 Calculation Steps',
+      },
+      {
+        type: 'paragraph',
+        content: 'Step 1: Identify Title IV Aid',
+      },
+      {
+        type: 'paragraph',
+        content: 'Total Title IV aid disbursed (or could have been disbursed) at time of withdrawal.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Step 2: Percentage of Aid Earned',
+      },
+      {
+        type: 'paragraph',
+        content: 'Days completed ÷ Total days in period (excluding breaks >5 days) = % completed',
+      },
+      {
+        type: 'paragraph',
+        content: 'If ≥ 60%, 100% of aid is earned.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Step 3: Earned Aid',
+      },
+      {
+        type: 'paragraph',
+        content: 'Total aid × % completed = Earned aid',
+      },
+      {
+        type: 'paragraph',
+        content: 'Step 4: Unearned Aid to Be Returned',
+      },
+      {
+        type: 'paragraph',
+        content: 'Disbursed aid – Earned aid = Unearned aid to return',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Order of Funds Returned',
+      },
+      {
+        type: 'paragraph',
+        content: 'If funds must be returned, they are applied in this order:',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Unsubsidized Federal Stafford Loans' },
+          { content: 'Subsidized Federal Stafford Loans' },
+          { content: 'Federal PLUS Loans' },
+          { content: 'Federal Pell Grants' },
+          { content: 'Columbia College Scholarship' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Responsibilities',
+      },
+      {
+        type: 'paragraph',
+        content: 'School Responsibilities',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Inform students about this policy.' },
+          { content: 'Identify affected students and calculate R2T4.' },
+          { content: 'Notify students of any balance owed.' },
+          { content: 'Return unearned Title IV aid within 45 days.' },
+          { content: 'Notify borrower of Post-Withdrawal Disbursement eligibility if applicable.' },
+        ],
+      },
+      {
+        type: 'paragraph',
+        content: 'Student Responsibilities',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Understand this policy and how withdrawing affects your aid.' },
+          { content: 'Pay any outstanding balance due to R2T4.' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Loan Repayment',
+      },
+      {
+        type: 'list',
+        items: [
+          { content: 'Loan grace period starts on withdrawal date or drop below half-time.' },
+          { content: 'Contact your servicer about repayment arrangements.' },
+          { content: 'Non-repayment may make you ineligible for future aid and put you in default.' },
+        ],
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Consequences of Withdrawal',
+      },
+      {
+        type: 'paragraph',
+        content: 'Outstanding balances to Columbia College or Department of Education must be resolved before future enrollment or transcript release.',
+      },
+      {
+        type: 'paragraph',
+        content: 'Withdrawals may affect your Satisfactory Academic Progress (SAP) and future aid eligibility.',
+      },
+      {
+        type: 'heading',
+        level: 4,
+        content: 'Policy Updates',
+      },
+      {
+        type: 'paragraph',
+        content: 'This policy is reviewed and updated regularly.',
+      },
+      {
+        type: 'paragraph',
+        content: 'You are responsible for complying with the most current version.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        content: 'HEOA Consumer Information',
+      },
+      {
+        type: 'paragraph',
+        content: 'Learn more about the Higher Education Opportunity Act (HEOA) at:',
+      },
+      {
+        type: 'paragraph',
+        content: '🌐 U.S. Department of Education',
       },
     ],
   },

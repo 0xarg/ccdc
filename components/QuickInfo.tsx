@@ -20,7 +20,7 @@ const importantDates = [
 
 export const QuickInfo = () => {
   return (
-    <section className="relative z-20 translate-y-0">
+    <section className="relative z-30 -mb-21 -translate-y-10">
       <div className="container-wide px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto bg-white rounded-xl shadow-xl border border-border/50 overflow-hidden">
           <div className="flex flex-col sm:flex-row items-stretch divide-y sm:divide-y-0 sm:divide-x divide-border">

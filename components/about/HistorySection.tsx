@@ -40,12 +40,14 @@ const timelineEvents: TimelineEvent[] = [
   {
     year: "2009",
     title: "Federal Financial Aid",
-    description: "Approved to participate in the Federal Student Financial Aid Programs.",
+    
+    description: "In May 2009, Columbia College was approved to participate in the Federal Student Financial Aid Programs (Title IV), enabling students to receive financial assistance to help finance their education.",
   },
   {
     year: "2010",
     title: "Veterans & International Students",
-    description: "Approved for the training of Veterans by the State Department of Veterans Affairs. J-1 Visa program for visiting international students and scholars was approved by U.S. Department of State.",
+    // description: "Approved for the training of Veterans by the State Department of Veterans Affairs. J-1 Visa program for visiting international students and scholars was approved by U.S. Department of State.",
+    description:"the College was also approved by the State Department of Veterans Affairs to provide training for Veterans, giving members of the armed forces access to a quality education and resources to support their transition into the global workforce."
   },
   {
     year: "2016",

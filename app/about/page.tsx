@@ -115,7 +115,6 @@ const WelcomeSection = () => {
             <a href="mailto:president@ccdc.edu" className="text-primary hover:underline">
               president@ccdc.edu
             </a>
-            <span className="text-muted-foreground">703-206-0508</span>
           </div>
         </div>
       </div>

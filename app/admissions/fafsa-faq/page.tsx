@@ -9,6 +9,7 @@ import AIChatbot from "@/components/AIChatbot";
 import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
 import { fafsaFaqTabs } from "@/data/fafsaFaqContent";
+import fafsaFaqBg from "@/assets/fafsa-faq-hero.jpg";
 
 const subNavItems = [
   { label: "Tuition & Costs", href: "/admissions/tuition" },
@@ -35,6 +36,7 @@ const FafsaFaq = () => {
       <PageHero
         breadcrumb="Admissions"
         title="FAFSA & FAQ"
+        backgroundImage={fafsaFaqBg}
       />
       <SubNavigation items={subNavItems} />
 

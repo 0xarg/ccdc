@@ -40,8 +40,13 @@ const OnlineLearning = () => {
             Online Learning Standards
           </h2>
           <p className="text-sm md:text-base opacity-90 max-w-4xl">
-            At Columbia College, online learning delivers the <strong>same quality of instruction as in-person classes</strong>. All programs and classes offered online follow <strong>federal and state regulations</strong>, with safeguards in place to <strong>verify student identity</strong> through secure logins, proctoring, or other technologies. <strong>Students are responsible for protecting their login information</strong>, while faculty and staff monitor progress and uphold academic integrity.
-          </p>
+            At Columbia College, online learning delivers the <strong>same quality of instruction as in-person classes</strong>. All programs and classes offered online <strong>follow federal and state regulations</strong>, with safeguards in place to <strong>verify student identity</strong> through secure logins, proctoring, or other technologies. <strong>Students are responsible for protecting their login information</strong>, while faculty and staff monitor progress and uphold academic integrity.
+            <br />
+            <br />
+            Faculty remain engaged with students and <strong>respond within 24 hours</strong>. Communication is conducted <strong>primarily through email</strong>. To ensure student success, online courses are designed with clear objectives, updated learning materials, and reliable technology. <strong>Students learn how to use Canvas when they first log in to their new accounts</strong>. Online VESL students receive orientation on Zoom expectations and a Canvas booklet for guidance. Additional training and support are available for all students, with in-person troubleshooting offered at the office.
+            <br />
+            <br />
+           <a className="text-primary hover:underline font-medium" href="/student-services/policies#institutional-policies">Click here</a> for Distance Learning policies.          </p>
         </div>
       </div>
 
@@ -231,8 +236,8 @@ const OnlineLearning = () => {
 
       {/* Contact Section */}
       <ContentSection title="Contact">
-        <div className="max-w-2xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
             <div className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl">
               <Phone className="w-6 h-6 text-primary" />
               <span className="font-medium">Main Office</span>
@@ -243,11 +248,22 @@ const OnlineLearning = () => {
               <span className="font-medium">Admissions</span>
               <span className="text-sm text-muted-foreground">admin@ccdc.edu</span>
             </a>
-            <div className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl">
+            <a href="mailto:studentservices@ccdc.edu" className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl hover:shadow-lg transition-all">
+              <Mail className="w-6 h-6 text-primary" />
+              <span className="font-medium">Student Services</span>
+              <span className="text-sm text-muted-foreground">studentservices@ccdc.edu</span>
+            </a>
+            
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=8620+Westwood+Center+Drive+Vienna+VA+22182" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl hover:shadow-lg transition-all"
+            >
               <MapPin className="w-6 h-6 text-primary" />
               <span className="font-medium">Address</span>
               <span className="text-sm text-muted-foreground text-center">8620 Westwood Center Drive, Vienna, VA 22182</span>
-            </div>
+            </a>
           </div>
           <div className="text-center text-sm text-muted-foreground">
             <p><strong>Office Hours:</strong> Monday – Friday, 8:30 AM – 5:00 PM</p>
