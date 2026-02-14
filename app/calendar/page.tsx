@@ -50,7 +50,7 @@ const getCurrentSeason = (): Season => {
 
 const CalendarContent = () => {
   const searchParams = useSearchParams();
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 1, 9)); // Feb 9, 2026 as reference
+  const [currentDate, setCurrentDate] = useState(new Date(Date.now())); 
   const [viewMode, setViewMode] = useState<ViewMode>("season");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("grid");
   const [season, setSeason] = useState<Season>(getCurrentSeason());
@@ -62,6 +62,7 @@ const CalendarContent = () => {
   useEffect(() => {
     const category = searchParams.get("category");
     const view = searchParams.get("view");
+    const date = searchParams.get("date");
 
     // Apply category filter if provided
     if (category) {
@@ -79,6 +80,14 @@ const CalendarContent = () => {
     // Apply view mode if provided
     if (view && (view === "year" || view === "season" || view === "month" || view === "week")) {
       setViewMode(view as ViewMode);
+    }
+
+    // Focus a specific date if provided
+    if (date) {
+      const parsedDate = new Date(`${date}T00:00:00`);
+      if (!Number.isNaN(parsedDate.getTime())) {
+        setCurrentDate(parsedDate);
+      }
     }
   }, [searchParams]);
 
@@ -354,7 +363,7 @@ const CalendarContent = () => {
       </main>
 
       {/* Mobile Filter Button */}
-      <div className="lg:hidden fixed bottom-6 right-6 z-40">
+      <div className="lg:hidden fixed bottom-6  right-70 z-40">
         <Sheet>
           <SheetTrigger asChild>
             <Button size="lg" className="rounded-full shadow-lg">

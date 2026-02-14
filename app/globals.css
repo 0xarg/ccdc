@@ -176,6 +176,7 @@
 }
 
 /* Variables from your Index.css */
+/* Remove the yellow and use the blue */
 @layer base {
   :root {
     /* Core brand colors */
@@ -290,6 +291,35 @@
 
   body {
     @apply bg-background text-foreground antialiased font-sans;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  /* Normalize Safari/iOS default control styling */
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: transparent;
+  }
+
+  /* Prevent Safari/WebKit autofill from injecting unexpected backgrounds */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-text-fill-color: hsl(var(--foreground));
+    -webkit-box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+    box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+    transition: background-color 9999s ease-in-out 0s;
   }
 
   h1, h2 {

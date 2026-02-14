@@ -3,16 +3,19 @@ import Link from "next/link";
 import { useScrollAnimation, useScrollZoom } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import { programs } from "@/data/program";
+import { popularProgramsContent } from "@/data/homeContent";
 
-// Filter to get only Associates Degree programs
-const associatePrograms = programs.filter(p => p.studyType === "Associates Degree");
+const getFeaturedPrograms = () => {
+  const filteredByType = programs.filter((program) => program.studyType === popularProgramsContent.studyType);
+  return filteredByType.slice(0, popularProgramsContent.maxItems);
+};
 
 const ProgramCard = ({ program, index }: { program: typeof programs[0]; index: number }) => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
   const { ref: imageRef, scale } = useScrollZoom(1, 1.1);
 
   return (
-    <Link href={`/programs/${program.slug}`}>
+    <Link href={`/program/${program.id}`}>
       <article
         ref={ref}
         className={cn(
@@ -56,6 +59,7 @@ const ProgramCard = ({ program, index }: { program: typeof programs[0]; index: n
 
 export const PopularPrograms = ({className}: {className?: string}) => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.3 });
+  const featuredPrograms = getFeaturedPrograms();
 
   return (
     <section className={cn("section-padding bg-section-dark text-section-dark-foreground", className)}>
@@ -69,16 +73,16 @@ export const PopularPrograms = ({className}: {className?: string}) => {
           )}
         >
           <p className="text-primary font-medium tracking-wider uppercase text-sm mb-3">
-            Explore Our Offerings
+            {popularProgramsContent.sectionLabel}
           </p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold">
-            Popular Programs
+            {popularProgramsContent.sectionTitle}
           </h2>
         </div>
 
         {/* Programs Grid - 4 columns */}
         <div className="grid  md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {associatePrograms.slice(0, 8).map((program, index) => (
+          {featuredPrograms.map((program, index) => (
             <ProgramCard key={program.id} program={program} index={index} />
           ))}
         </div>
@@ -86,10 +90,10 @@ export const PopularPrograms = ({className}: {className?: string}) => {
         {/* View All Button */}
         <div className="text-center mt-12">
           <Link
-            href="/programs/finder?degreeType=Associates+Degree"
+            href={popularProgramsContent.viewAllHref}
             className="inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-medium rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
           >
-            View All Programs
+            {popularProgramsContent.viewAllLabel}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

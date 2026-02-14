@@ -64,7 +64,7 @@ export const CalendarFilters = ({
         <h3 className="font-semibold text-foreground">Search by</h3>
         <button
           onClick={onReset}
-          className="text-sm text-primary hover:underline font-medium transition-colors"
+          className="text-sm text-primary cursor-pointer hover:underline font-medium transition-colors"
         >
           Reset Filters
         </button>

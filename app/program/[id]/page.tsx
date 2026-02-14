@@ -13,6 +13,7 @@ import InstructorsSection from "@/components/programs/detail/InstructorsSection"
 import { useParams   } from "next/navigation";
 import Link from "next/link";
 import AIChatbot from "@/components/AIChatbot";
+import Navbar2 from "@/components/Navbar2";
 
 const ProgramDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -21,7 +22,7 @@ const ProgramDetails = () => {
   if (!program) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar />
+        <Navbar2 />
         <div className="pt-32 pb-16 text-center">
           <h1 className="font-serif text-4xl font-bold mb-4">Program Not Found</h1>
           <p className="text-muted-foreground mb-8">
@@ -38,13 +39,13 @@ const ProgramDetails = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Navbar2 />
 
       {/* Header Section - No Hero Image */}
       <ProgramHeader program={program} />
 
       {/* Content Grid */}
-      <section className="py-10">
+      <section className="py-10 mt-7">
         <div className="container-wide">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             {/* Main Content - Accordions */}
@@ -76,8 +77,10 @@ const ProgramDetails = () => {
 
               {/* Apply Button - Mobile */}
               <div className="lg:hidden pt-4">
-                <Button size="lg" className="w-full rounded-full">
-                  Apply For This Program
+                <Button asChild size="lg" className="w-full rounded-full">
+                  <Link href={`/contact?topic=${encodeURIComponent(`Apply - ${program.name}`)}`}>
+                    Apply For This Program
+                  </Link>
                 </Button>
               </div>
 

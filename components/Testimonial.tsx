@@ -150,7 +150,7 @@ export const Testimonial = () => {
             {/* Navigation Arrows - Positioned on sides */}
             <button
               onClick={scrollPrev}
-              className="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 hover:scale-110 -ml-2 md:ml-0"
+              className="absolute left-0 top-1/2 cursor-pointer -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 hover:scale-110 -ml-2 md:ml-0"
               aria-label="Previous testimonial"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -158,7 +158,7 @@ export const Testimonial = () => {
             
             <button
               onClick={scrollNext}
-              className="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 hover:scale-110 -mr-2 md:mr-0"
+              className="absolute right-0 top-1/2 cursor-pointer -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur border border-border shadow-lg flex items-center justify-center text-foreground hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 hover:scale-110 -mr-2 md:mr-0"
               aria-label="Next testimonial"
             >
               <ChevronRight className="w-5 h-5" />
@@ -171,7 +171,7 @@ export const Testimonial = () => {
                   key={index}
                   onClick={() => emblaApi?.scrollTo(index)}
                   className={cn(
-                    "h-2.5 rounded-full transition-all duration-300",
+                    "h-2.5 rounded-full cursor-pointer transition-all duration-300",
                     selectedIndex === index
                       ? "bg-primary w-10"
                       : "bg-border w-2.5 hover:bg-primary/50"

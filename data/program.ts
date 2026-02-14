@@ -168,7 +168,7 @@ export const programs: Program[] = [
       ],
       links: [
         { label: "CAREER SERVICES", url: "/student-services" },
-        { label: "How Classes in the Week Look", url: "/programs/finder/dental-labs" }
+        { label: "How Classes in the Week Look", url: "/program/dental-labs" }
       ]
     },
     requirements: [
@@ -262,7 +262,7 @@ export const programs: Program[] = [
     },
     complianceLinks: [
       { label: "Accreditations", url: "/about/accreditation" },
-      { label: "Policies", url: "/about" }
+      { label: "Policies", url: "/student-services/policies" }
     ],
     industryAssociations: [
       { name: "National Association of Dental Laboratories (NADL)", logo: "/images/associations/nadl.png" },
@@ -322,7 +322,7 @@ export const programs: Program[] = [
       ],
       links: [
         { label: "CAREER SERVICES", url: "/student-services" },
-        { label: "How Classes in the Week Look", url: "/programs/finder/culinary-arts" }
+        { label: "How Classes in the Week Look", url: "/program/culinary-arts" }
       ]
     },
     requirements: [
@@ -475,7 +475,7 @@ export const programs: Program[] = [
       ],
       links: [
         { label: "CAREER SERVICES", url: "/student-services" },
-        { label: "How Classes in the Week Look", url: "/programs/finder/dental-labs-certificate" }
+        { label: "How Classes in the Week Look", url: "/program/dental-labs-certificate" }
       ]
     },
     requirements: [
@@ -628,7 +628,7 @@ export const programs: Program[] = [
       ],
       links: [
         { label: "CAREER SERVICES", url: "/student-services" },
-        { label: "How Classes in the Week Look", url: "/programs/finder/culinary-arts-certificate" }
+        { label: "How Classes in the Week Look", url: "/program/culinary-arts-certificate" }
       ]
     },
     requirements: [

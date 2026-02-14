@@ -130,7 +130,7 @@ export const Hero = () => {
             style={{ animationDelay: '0.45s' }}
           >
             <a
-              href="#"
+              href="/programs/finder"
               className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-white font-semibold text-base rounded-full hover:bg-primary-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 border border-primary-dark/20"
             >
               Explore Programs

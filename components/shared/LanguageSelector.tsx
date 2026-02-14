@@ -91,14 +91,14 @@ const LanguageSelector = ({ className }: LanguageSelectorProps) => {
         ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "flex items-center gap-1.5 text-white/90 hover:text-white text-sm font-normal transition-colors",
+          "flex items-center cursor-pointer gap-1.5 text-white/90 hover:text-white text-sm font-normal transition-colors",
           className
         )}
       >
         <span className="text-lg leading-none">{selected.flag}</span>
         <ChevronDown
           className={cn(
-            "w-3 h-3 transition-transform duration-200",
+            "w-3 h-3 transition-transform duration-200 cursor-pointer",
             isOpen && "rotate-180"
           )}
         />
@@ -142,7 +142,7 @@ const LanguageSelector = ({ className }: LanguageSelectorProps) => {
                       setSearch("");
                     }}
                     className={cn(
-                      "w-full flex items-center gap-4 px-4 py-3 transition-colors",
+                      "w-full flex items-center cursor-pointer gap-4 px-4 py-3 transition-colors",
                       selected.code === lang.code
                         ? "bg-primary/5"
                         : "hover:bg-muted/50"

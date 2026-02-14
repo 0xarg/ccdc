@@ -78,7 +78,7 @@ export const CalendarHeader = ({
             variant="outline"
             size="icon"
             onClick={onPrevious}
-            className="rounded-full h-10 w-10"
+            className="rounded-full h-10 w-10 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </Button>
@@ -96,7 +96,7 @@ export const CalendarHeader = ({
             variant="outline"
             size="icon"
             onClick={onNext}
-            className="rounded-full h-10 w-10"
+            className="rounded-full h-10 w-10 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </Button>
@@ -105,7 +105,7 @@ export const CalendarHeader = ({
             variant="ghost"
             size="sm"
             onClick={onToday}
-            className="ml-2 text-primary hover:text-primary"
+            className="ml-2 text-primary hover:text-primary cursor-pointer"
           >
             Today
           </Button>
@@ -118,7 +118,7 @@ export const CalendarHeader = ({
               key={mode}
               onClick={() => setViewMode(mode)}
               className={cn(
-                "px-4 py-2 text-sm font-medium rounded-full transition-all capitalize",
+                "px-4 py-2 text-sm font-medium rounded-full transition-all capitalize cursor-pointer",
                 viewMode === mode
                   ? "bg-primary text-primary-foreground shadow-sm"
                   : "text-muted-foreground hover:text-foreground"

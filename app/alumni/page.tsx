@@ -1,5 +1,5 @@
 'use client'
-import { Navbar } from "@/components/Navbar";
+import Navbar2 from "@/components/Navbar2";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/shared/PageHero";
 import { ContentSection } from "@/components/shared/ContentSection";
@@ -19,6 +19,7 @@ import meritSchoolLogo from "@/assets/alumni/merit-school.jpg";
 import nandosLogo from "@/assets/alumni/nandos.jpg";
 import protechLogo from "@/assets/alumni/protech.jpg";
 import cheesecakeFactoryLogo from "@/assets/alumni/the-Cheesecake-factory  .jpg";
+import PageHeroNoImage from "@/components/shared/PageHeroNoImage";
 
 const employers = [
   { name: "Marriott", initial: "M" },
@@ -111,14 +112,17 @@ const employersWithLogos = employers.map((employer) => ({
 const Alumni = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar />
+      <Navbar2 />
       
-      <PageHero
+      {/* <PageHero
         breadcrumb="Home / Alumni"
         title="Alumni"
         // backgroundImage="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80"
+      /> */}
+  <PageHeroNoImage
+        breadcrumb="Home / Alumni"
+        title="Alumni"
       />
-
       {/* Introduction */}
       <ContentSection disableAnimation>
         <div className="max-w-4xl">

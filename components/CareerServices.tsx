@@ -6,6 +6,7 @@ import panelEvents from "../assets/panelEvent.png";
 import onCampusJob from "../assets/onCampusJobs.png";
 import guidedCareerAdvising from "../assets/guidedCareer.png";
 import Image from "next/image";
+import Link from "next/link";
 
 const services = [
   {
@@ -86,16 +87,21 @@ export const CareerServices = () => {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button className="bg-primary cursor-pointer hover:bg-primary-dark text-white px-8 py-6 text-base rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
-            <ArrowRight className="w-4 h-4 mr-2" />
-            Alumni Success Stories
+          <Button asChild className="bg-primary cursor-pointer hover:bg-primary-dark text-white px-8 py-6 text-base rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+            <Link href="/alumni">
+              <ArrowRight className="w-4 h-4 mr-2" />
+              Alumni Success Stories
+            </Link>
           </Button>
           <Button 
+            asChild
             variant="outline" 
             className="border-2 cursor-pointer border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base rounded-full transition-all duration-300"
           >
-            <Search className="w-4 h-4 mr-2" />
-            Search by Career Path
+            <Link href="/programs/finder">
+              <Search className="w-4 h-4 mr-2" />
+              Search by Career Path
+            </Link>
           </Button>
         </div>
       </div>

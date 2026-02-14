@@ -48,7 +48,7 @@ export const SeasonView = ({ year, season, events, onDateClick }: SeasonViewProp
   return (
     <div className="space-y-8">
       {/* Season Header */}
-      <div className="flex items-center gap-4 pb-6 border-b border-border">
+      {/* <div className="flex items-center gap-4 pb-6 border-b border-border">
         <span className="text-4xl">{seasonData.icon}</span>
         <div>
           <h2 className="text-2xl font-bold text-foreground">
@@ -58,7 +58,7 @@ export const SeasonView = ({ year, season, events, onDateClick }: SeasonViewProp
             {seasonEvents.length} events this season
           </p>
         </div>
-      </div>
+      </div> */}
 
       {/* Calendar Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

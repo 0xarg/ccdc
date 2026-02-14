@@ -14,7 +14,7 @@ export const PageHero = ({ breadcrumb, title, backgroundImage, className }: Page
   const { displayText, isComplete } = useTypewriter({ text: title, speed: 50 });
 
   return (
-    <section className={cn("relative h-[35vh] min-h-[240px] flex items-end", className)}>
+    <section className={cn("relative h-[30vh] min-h-[200px] flex items-end", className)}>
       {/* Background */}
       <div className="absolute inset-0 z-0">
         {backgroundImage ? (

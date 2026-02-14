@@ -14,7 +14,7 @@ import { howToApplyTabs, admissionsRepresentatives } from "@/data/howToApplyCont
 import howToApplyBg from "@/assets/how-to-apply-hero.jpg";
 
 const subNavItems = [
-  { label: "Tuition & Costs", href: "/admissions/tuition" },
+  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
   { label: "How to Apply", href: "/admissions/how-to-apply" },
   { label: "Financial Aid", href: "/admissions/financial-aid" },
   { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },

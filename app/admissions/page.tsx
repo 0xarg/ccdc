@@ -124,7 +124,7 @@ const Admissions = () => {
                 {applicationForms.map((form, idx) => (
                   <tr key={idx} className="border-b border-border">
                     <td className="py-3 px-4 w-1/4">
-                      <Link href="#" className="text-primary hover:underline font-medium">
+                      <Link href={`/contact?topic=${encodeURIComponent(form.name)}`} className="text-primary hover:underline font-medium">
                         {form.name}
                       </Link>
                     </td>

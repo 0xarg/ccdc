@@ -18,7 +18,7 @@ const programLinks = [{
   href: "/admissions/how-to-apply?tab=On-Campus+Employment+(F-1+Student+Visa)"
 }, {
   label: "Tuition & Costs",
-  href: "/admissions/tuition"
+  href: "/admissions/tuition-costs"
 }, {
   label: "Financial Aid",
   href: "/admissions"

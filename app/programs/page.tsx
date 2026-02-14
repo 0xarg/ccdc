@@ -176,8 +176,8 @@ const Programs = () => {
                 Sync into class schedules: See start/stop times, class times, locations, and details
               </li>
             </ul>
-            <Button variant="outline" size="lg" className="rounded-full border-white text-foreground hover:bg-white hover:text-primary">
-              View Calendar
+            <Button asChild variant="outline" size="lg" className="rounded-full border-white text-foreground hover:bg-white hover:text-primary">
+              <Link href="/calendar">View Calendar</Link>
             </Button>
           </div>
           <div>

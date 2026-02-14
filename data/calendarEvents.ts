@@ -20,6 +20,7 @@ export interface CalendarEvent {
   category: EventCategory;
   description?: string;
   link?: string;
+  image?: string;
 }
 
 export interface FilterCategory {
@@ -84,7 +85,15 @@ export const calendarEvents: CalendarEvent[] = [
   // March 2026
   { id: "5", title: "Spring Break", date: "2026-03-09", endDate: "2026-03-14", category: "college-breaks" },
   { id: "6", title: "Tuition Payment Due", date: "2026-03-21", category: "tuition-deadline" },
-  { id: "7", title: "Career Fair", date: "2026-03-27", endDate: "2026-03-29", category: "news-events" },
+  {
+    id: "7",
+    title: "Career Fair",
+    date: "2026-03-27",
+    endDate: "2026-03-29",
+    category: "news-events",
+    description: "Meet employers, attend resume reviews, and explore internship and job opportunities.",
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=600&fit=crop",
+  },
   
   // April 2026
   { id: "8", title: "Summer Registration Opens", date: "2026-04-15", endDate: "2026-04-18", category: "registration-start" },
@@ -112,7 +121,15 @@ export const calendarEvents: CalendarEvent[] = [
   
   // September 2026
   { id: "22", title: "Labor Day - College Closed", date: "2026-09-07", category: "federal-holidays" },
-  { id: "23", title: "Fall Career Fair", date: "2026-09-14", endDate: "2026-09-17", category: "news-events" },
+  {
+    id: "23",
+    title: "Fall Career Fair",
+    date: "2026-09-14",
+    endDate: "2026-09-17",
+    category: "news-events",
+    description: "Connect with hiring managers and alumni mentors at the Fall Career Fair week.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop",
+  },
   
   // October 2026
   { id: "24", title: "Fall Break", date: "2026-10-12", endDate: "2026-10-13", category: "college-breaks" },
@@ -127,6 +144,14 @@ export const calendarEvents: CalendarEvent[] = [
   { id: "29", title: "Final Exams", date: "2026-12-07", endDate: "2026-12-12", category: "programs" },
   { id: "30", title: "Winter Break Begins", date: "2026-12-19", category: "college-breaks" },
   { id: "31", title: "Winter Break", date: "2026-12-27", endDate: "2026-12-31", category: "college-breaks" },
+  {
+    id: "32",
+    title: "Student Leadership Summit",
+    date: "2026-05-10",
+    category: "news-events",
+    description: "A campus-wide summit focused on leadership, communication, and career readiness.",
+    image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?w=800&h=600&fit=crop",
+  },
 ];
 
 // Helper to get category color
@@ -143,4 +168,76 @@ export const getCategoryColor = (category: EventCategory): string => {
     "programs": "hsl(220, 9%, 46%)",
   };
   return colorMap[category];
+};
+
+export interface QuickInfoDateItem {
+  id: string;
+  date: string;
+  label: string;
+  icon: "calendar" | "clock";
+}
+
+export interface HomeNewsEventItem {
+  id: string;
+  date: string;
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+}
+
+const parseIsoDate = (isoDate: string) => new Date(`${isoDate}T00:00:00`);
+
+const startOfToday = () => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+};
+
+const sortByDateAsc = (a: CalendarEvent, b: CalendarEvent) =>
+  parseIsoDate(a.date).getTime() - parseIsoDate(b.date).getTime();
+
+export const getQuickInfoImportantDates = (limit = 2): QuickInfoDateItem[] => {
+  const quickInfoCategories: EventCategory[] = [
+    "financial-aid-deadline",
+    "programs",
+    "registration-deadline",
+    "registration-start",
+    "tuition-deadline",
+  ];
+
+  const relevant = calendarEvents
+    .filter((event) => quickInfoCategories.includes(event.category))
+    .sort(sortByDateAsc);
+
+  const today = startOfToday();
+  const upcoming = relevant.filter((event) => parseIsoDate(event.date) >= today);
+  const source = upcoming.length > 0 ? upcoming : relevant;
+
+  return source.slice(0, limit).map((event) => ({
+    id: event.id,
+    date: event.date,
+    label: event.title,
+    icon: event.category === "financial-aid-deadline" ? "clock" : "calendar",
+  }));
+};
+
+export const getHomeNewsEvents = (limit = 3): HomeNewsEventItem[] => {
+  const allNewsEvents = calendarEvents
+    .filter((event) => event.category === "news-events")
+    .sort(sortByDateAsc);
+
+  const today = startOfToday();
+  const upcoming = allNewsEvents.filter((event) => parseIsoDate(event.date) >= today);
+  const source = (upcoming.length > 0 ? upcoming : allNewsEvents).slice(0, limit);
+
+  return source.map((event) => ({
+    id: event.id,
+    date: event.date,
+    title: event.title,
+    description: event.description || event.title,
+    image: event.image || "",
+    href:
+      event.link ||
+      `/calendar?category=News+and+Events&view=month&date=${event.date}`,
+  }));
 };

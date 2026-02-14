@@ -1,32 +1,23 @@
 "use client";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useScrollAnimation, useScrollZoom } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { newsEventsSectionContent } from "@/data/homeContent";
+import { getHomeNewsEvents, type HomeNewsEventItem } from "@/data/calendarEvents";
 
-const newsItems = [
-  {
-    date: { month: "MAR", day: "8" },
-    title: "Daylight Savings Time Start",
-    description: "Daylight savings time will start on March 8th, at 2am, set your clock forward 1h",
-    image: "https://images.unsplash.com/photo-1501139083538-0139583c060f?w=400&h=300&fit=crop",
-  },
-  {
-    date: { month: "SEPT", day: "11" },
-    title: "Federal Student Aid (FAFSA®) Deadline for 2026 Fall B",
-    description: "Deadline to apply for the Federal Student Aid (FAFSA®) for 2026 Fall B Session.",
-    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop",
-  },
-  {
-    date: { month: "NOV", day: "1" },
-    title: "2026 Daylight Savings Time Ends",
-    description: "Daylight savings time will end on November 1st, at 2am, set your clock back 1h.",
-    image: "https://images.unsplash.com/photo-1501139083538-0139583c060f?w=400&h=300&fit=crop",
-  },
-];
+const formatDateParts = (isoDate: string) => {
+  const date = new Date(`${isoDate}T00:00:00`);
+  return {
+    month: date.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
+    day: date.toLocaleDateString("en-US", { day: "numeric" }),
+  };
+};
 
-const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number }) => {
+const NewsCard = ({ item, index }: { item: HomeNewsEventItem; index: number }) => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.1 });
   const { ref: imageRef, scale } = useScrollZoom(1, 1.08);
+  const dateParts = formatDateParts(item.date);
 
   return (
     <article
@@ -47,8 +38,8 @@ const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number })
         />
         {/* Date Badge */}
         <div className="absolute top-4 left-4 bg-primary text-white text-center px-4 py-2 rounded-lg shadow-lg">
-          <div className="text-xs font-semibold tracking-wide">{item.date.month}</div>
-          <div className="text-2xl font-bold">{item.date.day}</div>
+          <div className="text-xs font-semibold tracking-wide">{dateParts.month}</div>
+          <div className="text-2xl font-bold">{dateParts.day}</div>
         </div>
       </div>
 
@@ -65,9 +56,13 @@ const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number })
 
         {/* Link */}
         <div className="flex justify-end mt-4">
-          <button className="w-10 h-10 rounded-full bg-secondary text-foreground flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110">
+          <Link
+            href={item.href}
+            className="w-10 h-10 rounded-full bg-secondary text-foreground flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300 group-hover:scale-110"
+            aria-label={`View details for ${item.title}`}
+          >
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </Link>
         </div>
       </div>
     </article>
@@ -76,6 +71,7 @@ const NewsCard = ({ item, index }: { item: typeof newsItems[0]; index: number })
 
 export const NewsEvents = () => {
   const { ref: headerRef, isVisible: headerVisible } = useScrollAnimation({ threshold: 0.3 });
+  const newsItems = getHomeNewsEvents(3);
 
   return (
     <section className="section-padding bg-section-light">
@@ -90,25 +86,25 @@ export const NewsEvents = () => {
         >
           <div>
             <p className="text-primary font-medium tracking-wider uppercase text-sm mb-2">
-              Stay Updated
+              {newsEventsSectionContent.sectionLabel}
             </p>
             <h2 className="text-3xl md:text-4xl font-oswald font-bold text-foreground">
-              News & Events
+              {newsEventsSectionContent.sectionTitle}
             </h2>
           </div>
-          <a
-            href="/calendar?category=News+and+Events&view=week"
+          <Link
+            href={newsEventsSectionContent.viewAllHref}
             className="group inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary hover:bg-primary hover:text-white font-medium rounded-full transition-all duration-300"
           >
-            View All
+            {newsEventsSectionContent.viewAllLabel}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+          </Link>
         </div>
 
         {/* News Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {newsItems.map((item, index) => (
-            <NewsCard key={index} item={item} index={index} />
+            <NewsCard key={item.id} item={item} index={index} />
           ))}
         </div>
       </div>

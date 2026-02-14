@@ -4,6 +4,7 @@ import { useScrollAnimation, useScrollZoom } from "@/hooks/use-scroll-animation"
 import { cn } from "@/lib/utils";
 import studentServicesImage from "../assets/studentService.png";
 import Image from "next/image";
+import Link from "next/link";
 
 export const StudentServices = () => {
   const { ref: sectionRef, isVisible } = useScrollAnimation({ threshold: 0.2 });
@@ -62,10 +63,13 @@ export const StudentServices = () => {
               faculty mentoring, and learning enhancement strategies.
             </p>
             <Button 
+              asChild
               className="bg-primary cursor-pointer hover:bg-primary-dark text-white px-8 py-6 text-base rounded-full hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
             >
-              Learn More
-              <ArrowRight className="w-4 h-4 ml-2" />
+              <Link href="/student-services">
+                Learn More
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
             </Button>
           </div>
         </div>

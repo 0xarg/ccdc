@@ -142,7 +142,7 @@ const ProgramAccordionItem = ({ program }: ProgramAccordionItemProps) => {
       value={program.id}
       className="group/accordion border-0 rounded-2xl mb-4 overflow-hidden bg-card shadow-xs hover:shadow-md data-[state=open]:shadow-lg transition-all duration-500 ring-1 ring-border/40 data-[state=open]:ring-primary/20"
     >
-      <AccordionTrigger className="px-6 py-5 hover:no-underline hover:bg-muted/20 transition-all duration-300 gap-4 [&>svg]:hidden">
+      <AccordionTrigger className="px-6 py-5 cursor-pointer hover:no-underline hover:bg-muted/20 transition-all duration-300 gap-4 [&>svg]:hidden">
         <div className="flex flex-col items-start gap-1.5 text-left">
           <span className="text-lg font-bold text-foreground leading-tight group-hover/accordion:text-primary transition-colors duration-300">
             {program.title}

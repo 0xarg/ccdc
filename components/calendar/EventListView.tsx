@@ -134,11 +134,8 @@ export const EventListView = ({ events, showPast = false, startDate, endDate }: 
                         
                         {/* Category Badge */}
                         <span
-                          className="flex-shrink-0 px-3 py-1 rounded-full text-xs font-medium"
-                          style={{
-                            backgroundColor: `${color}15`,
-                            color: color,
-                          }}
+                          className="flex-shrink-0 text-xs font-medium capitalize"
+                          style={{ color }}
                         >
                           {event.category.replace(/-/g, " ")}
                         </span>

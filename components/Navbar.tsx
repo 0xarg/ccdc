@@ -26,8 +26,8 @@ const navItems: NavItem[] = [
     title: "About",
     href: "/about",
     items: [
-      { title: "Mission & Vision", href: "/about#mission-vision" },
-      { title: "Welcome Letter", href: "/about#welcome-letter" },
+      { title: "Mission & Vision", href: "/about/#mission-vision" },
+      { title: "Welcome Letter", href: "/about/#welcome-letter" },
       { title: "History", href: "/about#history" },
       { title: "Accreditation & Affiliations", href: "/about/accreditation" },
       { title: "Memorandum of Understanding", href: "/about/mou" },
@@ -58,8 +58,8 @@ const navItems: NavItem[] = [
     href: "/student-services",
     items: [
       { title: "Policies", href: "/student-services/policies" },
-      { title: "Library", href: "/student-services/library" },
-      { title: "CANVAS", href: "/student-services/canvas" },
+      { title: "Library", href: "/student-services#library-resources" },
+      { title: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
     ],
   },
 ];
@@ -71,9 +71,7 @@ export const Navbar = ({ className }: { className?: string }) => {
   const [openMobileItem, setOpenMobileItem] = useState<string | null>(null);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [isLanguageDropdownOpen, setIsLanguageDropdownOpen] = useState(false);
-  const [dropdownPosition, setDropdownPosition] = useState({ top: 0, right: 0 });
   const languageDropdownRef = useRef<HTMLDivElement>(null);
-  const languageButtonRef = useRef<HTMLButtonElement>(null);
 
   const pathname = usePathname();
   const router = useRouter();
@@ -155,7 +153,7 @@ export const Navbar = ({ className }: { className?: string }) => {
             {/* Top utility bar - hides on scroll */}
       <div
         className={cn(
-          "transition-all duration-500 overflow-hidden",
+          "hidden lg:block transition-all duration-500 overflow-hidden",
           isScrolled ? "h-0 opacity-0" : "h-10 opacity-100"
         )}
       >
@@ -192,7 +190,7 @@ export const Navbar = ({ className }: { className?: string }) => {
             </Link>
             <span className="text-white/40">|</span>
              <Link 
-              href="#"
+              href="https://ccdc.instructure.com/login/canvas"
               className="flex items-center gap-2 text-white/90 hover:text-white text-sm font-normal transition-colors"
             >
               <UserCircle className="w-3.5 h-3.5" />
@@ -209,7 +207,7 @@ export const Navbar = ({ className }: { className?: string }) => {
           "transition-all duration-500",
           isScrolled
             ? "bg-white shadow-lg py-2"
-            : "py-4"
+            : ""
         )}
       >
         <div className="container-wide">
@@ -305,7 +303,7 @@ export const Navbar = ({ className }: { className?: string }) => {
                         ? "opacity-100 visible translate-y-0" 
                         : "opacity-0 invisible -translate-y-2"
                     )}>
-                      <div className="w-64 bg-white/95 backdrop-blur-xl border-t-4 border-primary shadow-2xl rounded-lg overflow-hidden">
+                      <div className="w-69 bg-white/95 backdrop-blur-xl border-t-4 border-primary shadow-2xl rounded-lg overflow-hidden">
                         <ul className="py-2">
                           {item.items.map((subItem) => {
                             const isHashLink = subItem.href.includes('#');
@@ -318,7 +316,7 @@ export const Navbar = ({ className }: { className?: string }) => {
                                       setHoveredItem(null);
                                     }}
                                     className={cn(
-                                      "block w-full text-left py-3 px-5 text-sm text-foreground transition-all duration-200 font-medium relative group/link",
+                                      "block w-full text-left py-3 cursor-pointer px-5 text-sm text-foreground transition-all duration-200 font-medium relative group/link",
                                       "hover:text-primary hover:bg-primary/5"
                                     )}
                                   >
@@ -370,6 +368,7 @@ export const Navbar = ({ className }: { className?: string }) => {
 
               {/* CTA Button */}
               <Button
+                asChild
                 className={cn(
                   "ml-4 font-semibold transition-all duration-300 hover:scale-105 cursor-pointer rounded-full",
                   isScrolled 
@@ -377,7 +376,7 @@ export const Navbar = ({ className }: { className?: string }) => {
                     : "bg-white text-primary hover:bg-white/90"
                 )}
               >
-                Apply Now
+                <Link href="/admissions/how-to-apply">Apply Now</Link>
               </Button>
             </div>
 
@@ -449,9 +448,36 @@ export const Navbar = ({ className }: { className?: string }) => {
                 )}
               </div>
             ))}
+            <div className="pt-3 mt-2 border-t border-border space-y-3">
+              <Link href="/calendar" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
+                Calendar
+              </Link>
+              <a
+                href="https://ccdc.instructure.com/login/canvas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-sm text-foreground hover:text-primary transition-colors"
+              >
+                CANVAS
+              </a>
+              <Link href="/contact" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
+                Contact
+              </Link>
+              <a
+                href="https://ccdc.instructure.com/login/canvas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-sm text-foreground hover:text-primary transition-colors"
+              >
+                Login
+              </a>
+              <div className="pt-1">
+                <LanguageSelector />
+              </div>
+            </div>
             <div className="pt-4">
-              <Button className="w-full bg-primary hover:bg-primary-dark text-white rounded-full">
-                Apply Now
+              <Button asChild className="w-full bg-primary hover:bg-primary-dark text-white rounded-full">
+                <Link href="/admissions/how-to-apply">Apply Now</Link>
               </Button>
             </div>
           </div>

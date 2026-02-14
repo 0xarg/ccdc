@@ -7,6 +7,7 @@ import { GraduationCap, Briefcase, Users, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import AIChatbot from "@/components/AIChatbot";
 import facultyHero from "@/assets/faculty-hero.jpg";
+import Link from "next/link";
 
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },
@@ -195,8 +196,8 @@ const Faculty = () => {
             We're always looking for passionate educators to join our team. If you have expertise in your field 
             and a commitment to student success, we'd love to hear from you.
           </p>
-          <Button size="lg" className="rounded-full">
-            View Career Opportunities
+          <Button asChild size="lg" className="rounded-full">
+            <Link href="/contact?topic=Faculty%20Careers">View Career Opportunities</Link>
           </Button>
         </div>
       </ContentSection>

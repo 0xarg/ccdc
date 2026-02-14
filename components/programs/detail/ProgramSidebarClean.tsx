@@ -65,11 +65,11 @@ export const ProgramSidebarClean = ({ program }: ProgramSidebarCleanProps) => {
         <div className="bg-card border border-border rounded-lg p-5">
           <h3 className="font-semibold mb-3 text-sm text-foreground">Need Assistance?</h3>
           <div className="space-y-2 mb-4">
-            <Button className="w-full" variant="default" size="sm">
-              Ask AI Colby
-            </Button>
-            <Button className="w-full" variant="outline" size="sm">
-              Request Info
+            {/* <Button asChild className="w-full" variant="default" size="sm">
+              <Link href="/contact?topic=Ask%20AI%20Colby">Ask AI Colby</Link>
+            </Button> */}
+            <Button asChild className="w-full" variant="outline" size="sm">
+              <Link href="/contact?topic=Request%20Program%20Info">Request Info</Link>
             </Button>
           </div>
           <div className="pt-4 border-t border-border space-y-2 text-sm">
@@ -88,10 +88,10 @@ export const ProgramSidebarClean = ({ program }: ProgramSidebarCleanProps) => {
         {/* Compliance Links */}
         <div className="bg-card border border-border rounded-lg p-5">
           <h3 className="font-semibold mb-3 text-sm text-foreground">Compliances & Guidelines</h3>
-          <div className="space-y-2">
+          <div className="space-y-2 flex flex-col gap-2">
             {(program.complianceLinks || [
               { label: "Accreditations", url: "/about/accreditation" },
-              { label: "Policies", url: "/about" }
+              { label: "Policies", url: "/student-services/policies" }
             ]).map((link, idx) => (
               <Link key={idx} href={link.url}>
                 <Button variant="outline" className="w-full justify-start text-muted-foreground hover:text-foreground" size="sm">

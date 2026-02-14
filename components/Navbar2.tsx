@@ -57,8 +57,8 @@ const navItems: NavItem[] = [
     href: "/student-services",
     items: [
       { title: "Policies", href: "/student-services/policies" },
-      { title: "Library", href: "/student-services/library" },
-      { title: "CANVAS", href: "/student-services/canvas" },
+      { title: "Library", href: "/student-services#library-resources" },
+      { title: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
     ],
   },
 ];
@@ -155,7 +155,7 @@ export const Navbar = ({ className }: { className?: string }) => {
             {/* Top utility bar - hides on scroll */}
       <div
         className={cn(
-          "transition-all  duration-500 overflow-hidden",
+          "hidden lg:block transition-all  duration-500 overflow-hidden",
           isScrolled ? "h-0 opacity-0" : "h-10 opacity-100"
         )}
       >
@@ -192,7 +192,7 @@ export const Navbar = ({ className }: { className?: string }) => {
             </Link>
             <span className="text-foreground/40">|</span>
              <Link 
-              href="#"
+              href="https://ccdc.instructure.com/login/canvas"
               className="flex items-center gap-2 text-foreground/90 hover:text-foreground text-sm font-normal transition-colors"
             >
               <UserCircle className="w-3.5 h-3.5" />
@@ -207,9 +207,11 @@ export const Navbar = ({ className }: { className?: string }) => {
      
       {/* Main navbar */}
       <div
-        className={cn(
+       className={cn(
           "transition-all duration-500",
-          "bg-white shadow-lg py-2"
+          isScrolled
+            ? "bg-white shadow-lg py-2"
+            : "shadow-md pb-2"
         )}
       >
         <div className="container-wide">
@@ -363,12 +365,13 @@ export const Navbar = ({ className }: { className?: string }) => {
 
               {/* CTA Button */}
               <Button
+                asChild
                 className={cn(
                   "ml-4 font-semibold transition-all duration-300 hover:scale-105 cursor-pointer rounded-full",
                   "bg-primary text-white hover:bg-primary-dark"
                 )}
               >
-                Apply Now
+                <Link href="/admissions/how-to-apply">Apply Now</Link>
               </Button>
             </div>
 
@@ -377,7 +380,7 @@ export const Navbar = ({ className }: { className?: string }) => {
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={cn(
                 "lg:hidden p-2 transition-colors",
-                isScrolled ? "text-foreground" : "text-white"
+                isScrolled ? "text-foreground" : "text-foreground"
               )}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -440,9 +443,36 @@ export const Navbar = ({ className }: { className?: string }) => {
                 )}
               </div>
             ))}
+            <div className="pt-3 mt-2 border-t border-border space-y-3">
+              <Link href="/calendar" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
+                Calendar
+              </Link>
+              <a
+                href="https://ccdc.instructure.com/login/canvas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-sm text-foreground hover:text-primary transition-colors"
+              >
+                CANVAS
+              </a>
+              <Link href="/contact" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
+                Contact
+              </Link>
+              <a
+                href="https://ccdc.instructure.com/login/canvas"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block py-2 text-sm text-foreground hover:text-primary transition-colors"
+              >
+                Login
+              </a>
+              <div className="pt-1">
+                <LanguageSelector />
+              </div>
+            </div>
             <div className="pt-4">
-              <Button className="w-full bg-primary hover:bg-primary-dark text-white rounded-full">
-                Apply Now
+              <Button asChild className="w-full bg-primary hover:bg-primary-dark text-white rounded-full">
+                <Link href="/admissions/how-to-apply">Apply Now</Link>
               </Button>
             </div>
           </div>

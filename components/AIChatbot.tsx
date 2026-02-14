@@ -147,7 +147,7 @@ export const AIChatbot = () => {
       <button
         onClick={() => setIsOpen(true)}
         className={cn(
-          "fixed bottom-6 right-6 z-50 w-16 h-16 flex items-center justify-center transition-all duration-300 hover:scale-110 group",
+          "fixed bottom-6 right-6 z-50 w-16 h-16 flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 group",
           isOpen && "scale-0 opacity-0"
         )}
         aria-label="Open AI Assistant"
@@ -165,7 +165,7 @@ export const AIChatbot = () => {
         )}
       >
         {/* Header */}
-        <div className="relative bg-gradient-to-r from-primary via-primary to-primary-dark px-5 py-5">
+        <div className="relative bg-gradient-to-r from-primary via-primary to-primary-dark px-5 py-3">
           {/* Decorative pattern */}
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-3xl" />
@@ -185,7 +185,7 @@ export const AIChatbot = () => {
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="w-10 h-10 rounded-xl hover:bg-white/20 flex items-center justify-center text-white transition-all duration-200 hover:rotate-90"
+              className="w-10 h-10 rounded-xl hover:bg-white/20 flex items-center justify-center cursor-pointer text-white transition-all duration-200 hover:rotate-90"
               aria-label="Close chat"
             >
               <X className="w-5 h-5" />
@@ -248,7 +248,7 @@ export const AIChatbot = () => {
                 <button
                   key={question}
                   onClick={() => handleSend(question)}
-                  className="text-xs bg-secondary/80 hover:bg-primary hover:text-white text-foreground px-3 py-2 rounded-full transition-all duration-200 border border-border/50 hover:border-primary hover:shadow-lg hover:shadow-primary/20"
+                  className="text-xs cursor-pointer bg-secondary/80 hover:bg-primary hover:text-white text-foreground px-3 py-2 rounded-full transition-all duration-200 border border-border/50 hover:border-primary hover:shadow-lg hover:shadow-primary/20"
                 >
                   {question}
                 </button>
