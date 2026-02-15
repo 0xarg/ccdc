@@ -5,7 +5,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import type { Program } from "@/data/program";
+import type { Program } from "@/lib/cms/content";
 import Link from "next/link";
 
 interface ProgramAccordionsProps {

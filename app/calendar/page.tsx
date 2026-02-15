@@ -18,7 +18,7 @@ import {
   CalendarEvent,
   EventCategory,
   getCategoryColor,
-} from "@/data/calendarEvents";
+} from "@/lib/cms/content";
 import {
   Sheet,
   SheetContent,

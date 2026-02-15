@@ -5,7 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
-import type { GlobalProgram, ContentSection } from "@/data/globalEducationPrograms";
+import type { GlobalProgram, ContentSection } from "@/lib/cms/content";
 
 const iconMap = {
   check: CheckCircle,

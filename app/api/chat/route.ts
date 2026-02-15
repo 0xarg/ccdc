@@ -8,7 +8,7 @@ type ChatMessage = {
   content: string;
 };
 
-const MODEL = "qwen/qwen3-next-80b-a3b-instruct:free";
+const MODEL = "nvidia/nemotron-3-nano-30b-a3b:free";
 
 const SYSTEM_PROMPT = `You are Colby Assistant for Columbia College.
 

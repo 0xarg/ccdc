@@ -10,7 +10,7 @@ import ContentRenderer from "@/components/ContentRenderer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { howToApplyTabs, admissionsRepresentatives } from "@/data/howToApplyContent";
+import { howToApplyTabs, admissionsRepresentatives } from "@/lib/cms/content";
 import howToApplyBg from "@/assets/how-to-apply-hero.jpg";
 
 const subNavItems = [

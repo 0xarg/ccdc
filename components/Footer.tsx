@@ -35,7 +35,7 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
     { label: "How to Apply", href: "/admissions/how-to-apply" },
     { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
     { label: "Financial Aid", href: "/admissions/financial-aid" },
-    { label: "Net Price Calculator", href: "/admissions/tuition-costs" },
+    { label: "Net Price Calculator", href: "https://www.ccdc.edu/netpricecal/npcalc.htm" },
     { label: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
     { label: "Admissions Representatives", href: "/admissions/how-to-apply?tab=Admissions%20Representatives" },
   ],
@@ -64,7 +64,7 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
 
 const socialLinks = [
   { icon: FacebookIcon, href: "#", label: "Facebook" },
-  { icon: YoutubeIcon, href: "#", label: "YouTube" },
+  { icon: YoutubeIcon, href: "https://www.youtube.com/@ColumbiaCollegeDC", label: "YouTube" },
   { icon: InstagramIcon, href: "#", label: "Instagram" },
 ];
 

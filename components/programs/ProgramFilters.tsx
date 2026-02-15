@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { industries, studyMonths } from "../../data/program";
+import { industries, studyMonths } from "@/lib/cms/content";
 import {
   Sheet,
   SheetContent,
@@ -212,7 +212,7 @@ export const ProgramFilters = ({
       </aside>
 
       {/* Mobile Filter Button + Sheet */}
-      <div className="lg:hidden fixed bottom-6 right-6 z-40">
+      <div className="lg:hidden fixed bottom-6  z-40">
         <Sheet>
           <SheetTrigger asChild>
             <Button size="lg" className="rounded-full shadow-lg">

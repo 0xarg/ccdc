@@ -98,7 +98,7 @@ export const CareerServices = () => {
             variant="outline" 
             className="border-2 cursor-pointer border-foreground text-foreground hover:bg-foreground hover:text-background px-8 py-6 text-base rounded-full transition-all duration-300"
           >
-            <Link href="/programs/finder">
+            <Link href="/programs/finder?searchMode=career">
               <Search className="w-4 h-4 mr-2" />
               Search by Career Path
             </Link>

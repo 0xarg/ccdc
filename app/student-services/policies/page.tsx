@@ -7,7 +7,7 @@ import SubNavigation from "@/components/shared/SubNavigation";
 import AIChatbot from "@/components/AIChatbot";
 import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
-import { policiesTabs } from "@/data/policiesContent";
+import { policiesTabs } from "@/lib/cms/content";
 import policiesHero from "@/assets/policies-hero.jpg";
 
 const subNavItems = [

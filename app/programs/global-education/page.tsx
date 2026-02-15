@@ -7,7 +7,7 @@ import ContentSection from "@/components/shared/ContentSection";
 import { Badge } from "@/components/ui/badge";
 import { Accordion } from "@/components/ui/accordion";
 import ProgramAccordionItem from "@/components/global-education/ProgramAccordian";
-import { globalPrograms } from "@/data/globalEducationPrograms";
+import { globalPrograms } from "@/lib/cms/content";
 import globalEducationHero from "@/assets/gep-hero.jpg";
 const programsSubNav = [
   { label: "Program Finder", href: "/programs/finder" },

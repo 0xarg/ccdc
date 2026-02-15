@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { CalendarEvent, getCategoryColor } from "@/data/calendarEvents";
+import { CalendarEvent, getCategoryColor } from "@/lib/cms/content";
 import { format, parseISO } from "date-fns";
 import { Calendar, Clock, MapPin, ExternalLink } from "lucide-react";
 

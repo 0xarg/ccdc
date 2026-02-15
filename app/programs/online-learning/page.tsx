@@ -6,7 +6,7 @@ import PageHero from "@/components/shared/PageHero";
 import SubNavigation from "@/components/shared/SubNavigation";
 import ContentSection from "@/components/shared/ContentSection";
 import onlineLearningHero from "@/assets/online-learning-hero.jpg";
-import { programs } from "../../../data/program";
+import { programs } from "@/lib/cms/content";
 import AIChatbot from "@/components/AIChatbot";
 
 const programsSubNav = [

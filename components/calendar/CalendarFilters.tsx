@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
-import { filterCategories, EventCategory } from "@/data/calendarEvents";
+import { filterCategories, EventCategory } from "@/lib/cms/content";
 
 interface CalendarFiltersProps {
   searchQuery: string;

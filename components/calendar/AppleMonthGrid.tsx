@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
-import { CalendarEvent, getCategoryColor } from "@/data/calendarEvents";
+import { CalendarEvent, getCategoryColor } from "@/lib/cms/content";
 import { format, isSameDay, isWithinInterval, parseISO } from "date-fns";
 import {
   HoverCard,

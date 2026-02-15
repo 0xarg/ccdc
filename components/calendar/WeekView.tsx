@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { cn } from "@/lib/utils";
-import { CalendarEvent, getCategoryColor } from "@/data/calendarEvents";
+import { CalendarEvent, getCategoryColor } from "@/lib/cms/content";
 import { format, addDays, startOfWeek, parseISO, isSameDay, isWithinInterval } from "date-fns";
 
 interface WeekViewProps {

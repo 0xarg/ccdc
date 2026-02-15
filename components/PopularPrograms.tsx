@@ -2,8 +2,8 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useScrollAnimation, useScrollZoom } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
-import { programs } from "@/data/program";
-import { popularProgramsContent } from "@/data/homeContent";
+import { programs } from "@/lib/cms/content";
+import { popularProgramsContent } from "@/lib/cms/content";
 
 const getFeaturedPrograms = () => {
   const filteredByType = programs.filter((program) => program.studyType === popularProgramsContent.studyType);

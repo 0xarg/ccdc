@@ -1,6 +1,6 @@
 import { Calendar, Clock, ArrowRight, DollarSign } from "lucide-react";
-import { quickInfoLinks, type QuickInfoIconKey } from "@/data/homeContent";
-import { getQuickInfoImportantDates } from "@/data/calendarEvents";
+import { quickInfoLinks, type QuickInfoIconKey } from "@/lib/cms/content";
+import { getQuickInfoImportantDates } from "@/lib/cms/content";
 
 const iconMap: Record<QuickInfoIconKey, typeof Calendar> = {
   calendar: Calendar,

@@ -8,7 +8,7 @@ import QuickInfo from "@/components/QuickInfo";
 import AIChatbot from "@/components/AIChatbot";
 import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
-import { fafsaFaqTabs } from "@/data/fafsaFaqContent";
+import { fafsaFaqTabs } from "@/lib/cms/content";
 import fafsaFaqBg from "@/assets/fafsa-faq-hero.jpg";
 
 const subNavItems = [

@@ -2,7 +2,7 @@
 import { Mail, Phone, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import type { Program } from "@/data/program";
+import type { Program } from "@/lib/cms/content";
 
 interface ProgramSidebarCleanProps {
   program: Program;

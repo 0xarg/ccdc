@@ -10,7 +10,7 @@ import ProgramCard from "@/components/programs/ProgramCard";
 import ProgramFilters from "@/components/programs/ProgramFilters";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { programs } from "../../../data/program";
+import { industries, programs } from "@/lib/cms/content";
 import AIChatbot from "@/components/AIChatbot";
 import expandingHistory from "@/assets/expanding-history.png";
 import NavbarOverlay from "@/components/shared/NavbarOverlay";
@@ -36,10 +36,34 @@ const ProgramFinderContent = () => {
   // Read URL parameters on mount
   useEffect(() => {
     const degreeType = searchParams.get("degreeType");
+    const mode = searchParams.get("searchMode");
+    const singleCareerPath = searchParams.get("careerPath");
+    const singleIndustry = searchParams.get("industry");
+    const multiCareerPaths = searchParams.getAll("careerPath");
     
     // Apply degree type filter if provided
     if (degreeType) {
       setSelectedStudyTypes([degreeType]);
+    }
+
+    // Apply search mode if provided
+    if (mode === "program" || mode === "career") {
+      setSearchMode(mode);
+    }
+
+    // Apply career path filters if provided
+    const rawCareerFilters = multiCareerPaths.length
+      ? multiCareerPaths
+      : [singleCareerPath, singleIndustry].filter(Boolean) as string[];
+
+    const parsedCareerFilters = rawCareerFilters
+      .flatMap((value) => value.split(","))
+      .map((value) => value.trim())
+      .filter((value) => industries.includes(value));
+
+    if (parsedCareerFilters.length > 0) {
+      setSelectedIndustries([...new Set(parsedCareerFilters)]);
+      setSearchMode("career");
     }
   }, [searchParams]);
 

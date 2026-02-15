@@ -8,7 +8,7 @@ import ContentSection from "@/components/shared/ContentSection";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import ProgramCard from "@/components/programs/ProgramCard";
-import { programs } from "../../data/program";
+import { programs } from "@/lib/cms/content";
 import programsHero from "../../assets/programs-hero.jpg";
 import exchangeStudent from "../../assets/gep-1.jpg";
 import auPair from "../../assets/gep-2.jpg";

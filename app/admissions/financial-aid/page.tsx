@@ -7,7 +7,7 @@ import SubNavigation from "@/components/shared/SubNavigation";
 import AIChatbot from "@/components/AIChatbot";
 import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
-import { financialAidTabs } from "@/data/financialAidContent";
+import { financialAidTabs } from "@/lib/cms/content";
 import financialAidHero from "@/assets/financial-aid-hero.jpg";
 
 const subNavItems = [

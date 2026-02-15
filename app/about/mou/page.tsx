@@ -12,7 +12,7 @@ import mouHero from "../../../assets/mou-hero.jpg";
 import potomac from "../../../assets/potomac.jpg";
 import strayer from "../../../assets/strayer.jpg";
 import Image from "next/image";
-import { mouPartners } from "@/data/mou-images";
+import { mouPartners } from "@/lib/cms/content";
 
 const aboutSubNav = [
   { label: "About", href: "/about", isAnchor: false },

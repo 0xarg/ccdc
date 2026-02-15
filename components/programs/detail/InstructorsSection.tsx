@@ -1,5 +1,5 @@
-import { faculty } from "@/data/program";
-import type { Program } from "@/data/program";
+import { faculty } from "@/lib/cms/content";
+import type { Program } from "@/lib/cms/content";
 
 interface InstructorsSectionProps {
   program: Program;

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 // import { programs } from "@/data/programs";
-import { programs } from "@/data/program";
+import { programs } from "@/lib/cms/content";
 
 // Detail section components
 import ProgramHeader from "@/components/programs/detail/ProgramHeader";

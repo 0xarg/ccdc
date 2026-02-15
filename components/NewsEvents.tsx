@@ -3,8 +3,8 @@ import { ArrowRight } from "lucide-react";
 import { useScrollAnimation, useScrollZoom } from "@/hooks/use-scroll-animation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { newsEventsSectionContent } from "@/data/homeContent";
-import { getHomeNewsEvents, type HomeNewsEventItem } from "@/data/calendarEvents";
+import { newsEventsSectionContent } from "@/lib/cms/content";
+import { getHomeNewsEvents, type HomeNewsEventItem } from "@/lib/cms/content";
 
 const formatDateParts = (isoDate: string) => {
   const date = new Date(`${isoDate}T00:00:00`);

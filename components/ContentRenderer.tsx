@@ -1,5 +1,5 @@
 "use client";
-import { ContentBlock } from "@/data/howToApplyContent";
+import { ContentBlock } from "@/lib/cms/content";
 import { Mail, Phone, Globe } from "lucide-react";
 
 interface ContentRendererProps {
