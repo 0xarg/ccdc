@@ -270,14 +270,14 @@ const TuitionCosts = () => {
               {tuitionData.map((item, idx) => (
                 <tr key={idx} className="border-b border-border hover:bg-muted/10 transition-colors">
                   <td className="py-3 px-4 font-medium text-foreground">{item.program}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{item.associateDegree.totalSessions}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{item.associateDegree.perSession}</td>
-                  <td className="py-3 px-4 text-destructive font-semibold">{item.associateDegree.tuitionTotal}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{item.certificate.totalSessions}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{item.certificate.totalHours}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{item.certificate.perSession}</td>
-                  <td className="py-3 px-4 text-destructive font-semibold">{item.certificate.tuitionTotal}</td>
-                  <td className="py-3 px-4 text-destructive font-semibold">{item.costs}</td>
+                  <td className="py-3 px-4 text-right text-muted-foreground">{item.associateDegree.totalSessions}</td>
+                  <td className="py-3 px-4 text-right text-muted-foreground">{item.associateDegree.perSession}</td>
+                  <td className="py-3 px-4 text-right text-destructive font-semibold">{item.associateDegree.tuitionTotal}</td>
+                  <td className="py-3 px-4 text-right text-muted-foreground">{item.certificate.totalSessions}</td>
+                  <td className="py-3 px-4 text-right text-muted-foreground">{item.certificate.totalHours}</td>
+                  <td className="py-3 px-4 text-right text-muted-foreground">{item.certificate.perSession}</td>
+                  <td className="py-3 px-4 text-right text-destructive font-semibold">{item.certificate.tuitionTotal}</td>
+                  <td className="py-3 px-4 text-right text-destructive font-semibold">{item.costs}</td>
                 </tr>
               ))}
             </tbody>
@@ -304,7 +304,7 @@ const TuitionCosts = () => {
               {otherFees.map((item, idx) => (
                 <tr key={idx} className="border-b border-border">
                   <td className="py-3 px-4 text-foreground">{item.service}</td>
-                  <td className="py-3 px-4 text-primary font-semibold">{item.fee}</td>
+                  <td className="py-3 px-4 text-right text-primary font-semibold">{item.fee}</td>
                   <td className="py-3 px-4 text-muted-foreground text-sm">{item.info}</td>
                 </tr>
               ))}
@@ -349,15 +349,15 @@ const TuitionCosts = () => {
             <tbody>
               <tr className="border-b border-border">
                 <td className="py-3 px-4 text-foreground">Through 25%</td>
-                <td className="py-3 px-4 text-muted-foreground">50% of Course Cost</td>
+                <td className="py-3 px-4 text-right text-muted-foreground">50% of Course Cost</td>
               </tr>
               <tr className="border-b border-border">
                 <td className="py-3 px-4 text-foreground">After 25% through 50%</td>
-                <td className="py-3 px-4 text-muted-foreground">25% of Course Cost</td>
+                <td className="py-3 px-4 text-right text-muted-foreground">25% of Course Cost</td>
               </tr>
               <tr className="border-b border-border">
                 <td className="py-3 px-4 text-foreground">After 50%</td>
-                <td className="py-3 px-4 text-muted-foreground">None</td>
+                <td className="py-3 px-4 text-right text-muted-foreground">None</td>
               </tr>
             </tbody>
           </table>
