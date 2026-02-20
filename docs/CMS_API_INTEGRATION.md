@@ -145,7 +145,7 @@ Then map these in route metadata generators/layouts.
 
 ## Validation Checklist (must pass before go-live)
 - Homepage renders with API content (QuickInfo, News, Popular Programs)
-- Program finder filters still work
+- Programs filters still work
 - Program detail pages resolve by `id`
 - Calendar renders and filters by category/date
 - Admissions/Policies/Global pages render full rich sections

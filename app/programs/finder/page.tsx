@@ -17,7 +17,7 @@ import NavbarOverlay from "@/components/shared/NavbarOverlay";
 import Navbar2 from "@/components/Navbar2";
 
 const programsSubNav = [
-  { label: "Program Finder", href: "/programs/finder" },
+  { label: "Programs", href: "/programs/finder" },
   { label: "Global Education Programs", href: "/programs/global-education" },
   { label: "Online Learning", href: "/programs/online-learning" },
   { label: "Faculty", href: "/programs/faculty" },
@@ -234,7 +234,7 @@ const ProgramFinder = () => {
     <div className="min-h-screen">
       <Navbar2 />
 
-<div className="h-34">
+<div className="h-32">
 
 </div>
       <SubNavigation items={programsSubNav} />

@@ -10,7 +10,7 @@ import facultyHero from "@/assets/faculty-hero.jpg";
 import Link from "next/link";
 
 const programsSubNav = [
-  { label: "Program Finder", href: "/programs/finder" },
+  { label: "Programs", href: "/programs/finder" },
   { label: "Global Education Programs", href: "/programs/global-education" },
   { label: "Online Learning", href: "/programs/online-learning" },
   { label: "Faculty", href: "/programs/faculty" },

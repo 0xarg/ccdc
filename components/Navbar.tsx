@@ -34,17 +34,18 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    title: "Programs",
+    title: "Academics",
     href: "/programs",
     items: [
-      { title: "Program Finder", href: "/programs/finder" },
+      { title: "Programs", href: "/programs/finder" },
       { title: "Global Education Programs", href: "/programs/global-education" },
       { title: "Online Learning", href: "/programs/online-learning" },
       { title: "Faculty", href: "/programs/faculty" },
+      { title: "Academic Calendar", href: "/calendar" },
     ],
   },
   {
-    title: "Admissions & Tuition",
+    title: "Admissions & Aid",
     href: "/admissions",
     items: [
       { title: "Tuition & Costs", href: "/admissions/tuition-costs" },
@@ -169,8 +170,15 @@ export const Navbar = ({ className }: { className?: string }) => {
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              Calendar
+              Academic Calendar
             </a>
+            <span className="text-white/40">|</span>
+            <Link
+              href="/news-events"
+              className="text-white/90 hover:text-white text-sm transition-colors"
+            >
+              News/Events
+            </Link>
             <span className="text-white/40">|</span>
             <a 
               href="https://ccdc.instructure.com/login/canvas" 
@@ -450,7 +458,10 @@ export const Navbar = ({ className }: { className?: string }) => {
             ))}
             <div className="pt-3 mt-2 border-t border-border space-y-3">
               <Link href="/calendar" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
-                Calendar
+                Academic Calendar
+              </Link>
+              <Link href="/news-events" className="block py-2 text-sm text-foreground hover:text-primary transition-colors">
+                News/Events
               </Link>
               <a
                 href="https://ccdc.instructure.com/login/canvas"

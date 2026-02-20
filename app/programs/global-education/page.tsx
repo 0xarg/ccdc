@@ -10,7 +10,7 @@ import ProgramAccordionItem from "@/components/global-education/ProgramAccordian
 import { globalPrograms } from "@/lib/cms/content";
 import globalEducationHero from "@/assets/gep-hero.jpg";
 const programsSubNav = [
-  { label: "Program Finder", href: "/programs/finder" },
+  { label: "Programs", href: "/programs/finder" },
   { label: "Global Education Programs", href: "/programs/global-education" },
   { label: "Online Learning", href: "/programs/online-learning" },
   { label: "Faculty", href: "/programs/faculty" },

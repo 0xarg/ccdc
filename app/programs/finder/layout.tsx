@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Program Finder",
+  title: "Programs",
   description:
     "Search Columbia College DC programs by study type, start dates, career path, and online availability.",
   path: "/programs/finder",
