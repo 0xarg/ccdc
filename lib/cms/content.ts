@@ -11,12 +11,11 @@ import {
   filterCategories,
   getCategoryColor,
   getQuickInfoImportantDates,
-  getHomeNewsEvents,
   type CalendarEvent,
   type EventCategory,
   type QuickInfoDateItem,
-  type HomeNewsEventItem,
 } from "@/data/calendarEvents";
+import { getHomeNewsEvents, type HomeNewsEventItem } from "@/data/newsEvents";
 import {
   globalPrograms,
   type GlobalProgram,

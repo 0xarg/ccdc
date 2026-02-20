@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { programs } from "@/lib/cms/content";
 import { siteConfig } from "@/lib/seo";
+import { newsEvents } from "@/data/newsEvents";
 
 const staticRoutes = [
   "/",
@@ -20,6 +21,7 @@ const staticRoutes = [
   "/student-services",
   "/student-services/policies",
   "/calendar",
+  "/news-events",
   "/contact",
   "/alumni",
   "/privacy-policy",
@@ -42,5 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...programEntries];
+  const newsEventEntries: MetadataRoute.Sitemap = newsEvents.map((item) => ({
+    url: `${siteConfig.url}/news-events/${item.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...programEntries, ...newsEventEntries];
 }

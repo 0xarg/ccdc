@@ -40,7 +40,8 @@ const footerLinks: Record<string, { label: string; href: string }[]> = {
     { label: "Admissions Representatives", href: "/admissions/how-to-apply?tab=Admissions%20Representatives" },
   ],
   "Student Resources": [
-    { label: "Calendar / News & Events", href: "/calendar" },
+    { label: "Calendar", href: "/calendar" },
+    { label: "News & Events", href: "/news-events" },
     { label: "Canvas Login", href: "https://ccdc.instructure.com/login/canvas" },
     { label: "Library", href: "https://proxy.lirn.net/ColumbiaCollege" },
     { label: "Student Services", href: "/student-services" },

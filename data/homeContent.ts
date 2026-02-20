@@ -32,7 +32,7 @@ export const newsEventsSectionContent = {
   sectionLabel: "Stay Updated",
   sectionTitle: "News & Events",
   viewAllLabel: "View All",
-  viewAllHref: "/calendar?category=News+and+Events&view=week",
+  viewAllHref: "/news-events",
 };
 
 export const popularProgramsContent: PopularProgramsConfig = {

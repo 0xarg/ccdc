@@ -1,6 +1,6 @@
 "use client";
 import { useState, useMemo, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { addMonths, subMonths, addWeeks, subWeeks, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, format } from "date-fns";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -50,6 +50,7 @@ const getCurrentSeason = (): Season => {
 
 const CalendarContent = () => {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const [currentDate, setCurrentDate] = useState(new Date(Date.now())); 
   const [viewMode, setViewMode] = useState<ViewMode>("season");
   const [displayMode, setDisplayMode] = useState<DisplayMode>("grid");
@@ -66,8 +67,12 @@ const CalendarContent = () => {
 
     // Apply category filter if provided
     if (category) {
+      if (category === "News and Events" || category === "News & Events") {
+        router.replace("/news-events");
+        return;
+      }
+
       const categoryMap: Record<string, EventCategory> = {
-        "News and Events": "news-events",
         "Important Dates": "registration-start",
         "Programs": "programs",
       };
@@ -89,7 +94,7 @@ const CalendarContent = () => {
         setCurrentDate(parsedDate);
       }
     }
-  }, [searchParams]);
+  }, [router, searchParams]);
 
 
   const year = currentDate.getFullYear();
@@ -322,7 +327,6 @@ const CalendarContent = () => {
                   <h3 className="font-semibold text-foreground mb-4 text-sm">Legend</h3>
                   <div className="space-y-3">
                     {[
-                      { label: "News & Events", category: "news-events" as EventCategory },
                       { label: "Important Dates", category: "registration-start" as EventCategory },
                       { label: "Programs", category: "programs" as EventCategory },
                     ].map((item) => (
