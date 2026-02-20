@@ -6,12 +6,10 @@ import { PageHero } from "@/components/shared/PageHero";
 import { SubNavigation } from "@/components/shared/SubNavigation";
 import { ContentSection } from "@/components/shared/ContentSection";
 import { GlassCard } from "@/components/shared/GlassCard";
-import { PartnerGrid } from "@/components/shared/PartnerGrid";
 import mouHero from "../../../assets/mou-hero.jpg";
 import potomac from "../../../assets/potomac.jpg";
 import strayer from "../../../assets/strayer.jpg";
 import Image from "next/image";
-import { mouPartners } from "@/lib/cms/content";
 
 const aboutSubNav = [
   { label: "About", href: "/about", isAnchor: false },
@@ -26,10 +24,6 @@ const transferPartners = [
   { name: "University of the Potomac", logo: potomac },
   { name: "Strayer University", logo: strayer },
 ];
-
-const partnerInstitutions = mouPartners.filter(
-  (partner) => partner.name !== "Hyatt Regency Tysons Corner Center"
-);
 
 const MOU = () => {
   return (
@@ -73,7 +67,7 @@ const MOU = () => {
         subtitle="We have partnerships with over 50 universities worldwide and more than 100 industry partners."
         variant="muted"
       >
-        <PartnerGrid partners={ partnerInstitutions} />
+        <div />
       </ContentSection>
 
       <Footer />
