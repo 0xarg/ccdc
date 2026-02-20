@@ -1,4 +1,12 @@
 // ===== PROGRAM DATA TYPES =====
+import businessAdminHero from "../assets/programs/ba/hero.png";
+import businessEnglishHero from "../assets/programs/busines-eng/hero.png";
+import culinaryArtsHero from "../assets/programs/CulnaryArts/hero.png";
+import dentalLabsHero from "../assets/programs/DentalLabs/her.png";
+import earlyChildhoodEducationHero from "../assets/programs/child-edu/hero.png";
+import informationTechnologyHero from "../assets/programs/it/hero.png";
+import massageTherapyHero from "../assets/programs/therepy/hero.png";
+import cosmetologyHero from "../assets/programs/cosematology/hero.png";
 
 export interface RequirementItem {
   label: string;
@@ -120,11 +128,11 @@ export interface Faculty {
 export const programs: Program[] = [
   {
     id: "dental-labs",
-    name: "Dental Labs",
+    name: "Associate of Applied Science in Dental Laboratory Technology",
     slug: "dental-labs",
     shortDescription: "As the only program of its kind in the Washington DC Metropolitan area, the Associate in Applied Science in Dental Laboratory Technology Program at Columbia College offers students comprehensive training in designing and constructing crowns, bridges, dentures, and orthodontic appliances.",
     fullDescription: "As the only program of its kind in the Washington DC Metropolitan area, the Associate in Applied Science in Dental Laboratory Technology Program at Columbia College offers students comprehensive training in designing and constructing crowns, bridges, dentures, and orthodontic appliances, using the latest CAD/CAM technology, all while developing a strong understanding of fundamental dental science courses and hands-on training. This program not only prepares students for RDT certification but it also prepares students for a high demand dental technician field that offers higher than average pay, good benefits, and career advancement opportunities. The option to pursue an Associate of Applied Science offers a flexible career path with opportunities for advancement. Graduates may go on to manage their own laboratory or take on a leadership role as department heads in large-scale dental labs.",
-    image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=400&fit=crop",
+    image: dentalLabsHero.src,
     studyType: "Associates Degree",
     credits: 99,
     duration: "2 years",
@@ -275,11 +283,11 @@ export const programs: Program[] = [
   },
   {
     id: "culinary-arts",
-    name: "Culinary Arts",
+    name: "Associate of Applied Science in Culinary Arts",
     slug: "culinary-arts",
     shortDescription: "The Associate of Applied Science in Culinary Arts/Management offers hands-on training in culinary processes and techniques, from baking to food service management, preparing students for leadership roles in the industry.",
     fullDescription: "The Associate of Applied Science in Culinary Arts/Management offers comprehensive training in culinary techniques and management principles. This program prepares students for rewarding careers in kitchens, restaurant management, and the broader hospitality industry. Students are trained beyond the basics, from knife techniques to full station management. The Columbia College program integrates the fundamentals of culinary arts with critical thinking, problem-solving, nutrition studies, and sustainability in the food industry. Graduates' exposure to restaurant management, food science, hospitality, and even entrepreneurship allows them to start their own culinary ventures.",
-    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop",
+    image: culinaryArtsHero.src,
     studyType: "Associates Degree",
     credits: 90,
     duration: "2 years",
@@ -431,7 +439,7 @@ export const programs: Program[] = [
     slug: "dental-labs-certificate",
     shortDescription: "The Dental Laboratory Technology Program at Columbia College offers students comprehensive training in designing and constructing crowns, bridges, dentures, and orthodontic appliances.",
     fullDescription: "The Dental Laboratory Technology Program at Columbia College prepares students for a rewarding career in the dental technician field. Course work is broken into two portions, the first of which focuses on basic dental prosthetics, while the second covers advanced techniques. Students are trained on state-of-the-art lab equipment to ensure job readiness upon graduation.",
-    image: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=400&fit=crop",
+    image: dentalLabsHero.src,
     studyType: "Certificate",
     credits: 51,
     duration: "1 year",
@@ -585,7 +593,7 @@ export const programs: Program[] = [
     slug: "culinary-arts-certificate",
     shortDescription: "The Culinary Arts Certificate program offers focused, hands-on training in culinary techniques for students seeking to enter the culinary industry quickly.",
     fullDescription: "The Culinary Arts Certificate program offered at Columbia College provides intensive training in the culinary arts field. Students learn cooking techniques and food preparation skills. This shorter, focused program allows students who want to get started on a culinary career path a meaningful foundation. The program at Columbia College integrates the fundamentals of culinary arts with knowledge, problem-solving, nutrition studies, and sustainability in the food industry to offer a well-rounded educational experience.",
-    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop",
+    image: culinaryArtsHero.src,
     studyType: "Certificate",
     credits: 42,
     duration: "1 year",
@@ -736,7 +744,7 @@ export const programs: Program[] = [
     slug: "massage-therapy",
     shortDescription: "The Massage Therapy Certificate Program at Columbia College provides students with the skills and knowledge to become licensed massage therapists, combining theoretical instruction with hands-on practice.",
     fullDescription: "The Massage Therapy Certificate Program at Columbia College provides students with the skills and knowledge to become licensed massage therapists, combining theoretical training with hands-on application. Students will learn anatomy, physiology, kinesiology, ethics, various massage modalities, and more. The program at Columbia College combines classroom instruction with supervised clinical practice, ensuring that graduates are ready to enter the workforce as competent, licensed professionals.",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&h=400&fit=crop",
+    image: massageTherapyHero.src,
     studyType: "Certificate",
     credits: 38,
     duration: "9 months",
@@ -879,7 +887,7 @@ export const programs: Program[] = [
     slug: "cosmetology",
     shortDescription: "The Cosmetology Program at Columbia College prepares students for exciting careers in the dynamic beauty industry. This hands-on training equips students with the knowledge and skills to excel in hair design, nail artistry, and facial care.",
     fullDescription: "The Cosmetology Program at Columbia College prepares students for exciting careers in the dynamic beauty industry through hands-on training and classroom instruction. The program covers hair design, nail artistry, esthetics, and facial care. Students practice cutting-edge techniques in hairstyling, coloring, makeup artistry, and skincare. Our program exceeds state licensing requirements and prepares graduates for successful careers in salons, spas, and the broader beauty industry. The comprehensive curriculum covers client service, business management, and communication skills essential for career success.",
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop",
+    image: cosmetologyHero.src,
     studyType: "Certificate",
     credits: 45,
     duration: "12 months",
@@ -1019,11 +1027,11 @@ export const programs: Program[] = [
   },
   {
     id: "business-administration",
-    name: "Business Administration",
+    name: "Associate of Applied Science in Business Administration",
     slug: "business-administration",
     shortDescription: "The Associate of Applied Science in Business Administration at Columbia College DC prepares students with the business acumen and practical experience to thrive in today's competitive business environment.",
     fullDescription: "The Associate of Applied Science in Business Administration at Columbia College DC prepares students with comprehensive business knowledge. Students learn the essentials of modern business operations, including organizational behavior, financial accounting principles, business law, business communications, and more. The curriculum provides a solid foundation in management, marketing, finance, and entrepreneurship. Students develop critical thinking, leadership, and communication skills essential for success in today's competitive business environment. The program offers flexibility with 100% online learning options. Graduates are prepared to pursue entry-level business positions or continue their education at a four-year institution.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop",
+    image: businessAdminHero.src,
     studyType: "Associates Degree",
     credits: 60,
     duration: "2 years",
@@ -1158,11 +1166,11 @@ export const programs: Program[] = [
   },
   {
     id: "information-technology",
-    name: "Information Technology",
+    name: "Associate of Applied Science in Information Technology",
     slug: "information-technology",
     shortDescription: "The Associate of Applied Science in Information Technology at Columbia College DC provides students with cutting-edge technology skills in networking, cybersecurity, and systems administration.",
     fullDescription: "The Associate of Applied Science in Information Technology at Columbia College DC provides students with comprehensive training in the ever-evolving field of technology. This 100% online program provides comprehensive training in networking, cybersecurity, cloud computing, and systems administration. Students gain hands-on experience with industry-standard tools and technologies, preparing them for in-demand careers in the rapidly growing tech sector. The program includes preparation for industry certifications including CompTIA A+, Network+, and Security+.",
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop",
+    image: informationTechnologyHero.src,
     studyType: "Associates Degree",
     credits: 60,
     duration: "2 years",
@@ -1301,11 +1309,11 @@ export const programs: Program[] = [
   },
   {
     id: "early-childhood-education",
-    name: "Early Childhood Education",
+    name: "Associate of Occupational Science in Early Childhood Education program",
     slug: "early-childhood-education",
     shortDescription: "The Associate of Applied Science in Early Childhood Education at Columbia College DC prepares students to work with young children, learning child development theory and hands-on teaching practices.",
     fullDescription: "The Associate of Applied Science in Early Childhood Education at Columbia College DC prepares students for meaningful careers working with young children from birth through age eight. Students learn child development theory, curriculum design, classroom management, and family engagement strategies. The 100% online program meets state licensing requirements and prepares graduates for careers in childcare centers, preschools, and Head Start programs. Upon completing the A.A.S. in Early Childhood Education, students can further their studies in pursuit of a BACHELOR'S DEGREE IN EARLY CHILDHOOD EDUCATION or related field such as Child and Family Studies, Child Development, Education, or more.",
-    image: "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=400&fit=crop",
+    image: earlyChildhoodEducationHero.src,
     studyType: "Associates Degree",
     credits: 60,
     duration: "2 years",
@@ -1441,12 +1449,12 @@ export const programs: Program[] = [
   },
   {
     id: "technical-business-english",
-    name: "Technical & Business English",
+    name: "Associate of Occupational Science in Technical and Business English",
     slug: "technical-business-english",
     shortDescription: "The Technical and Business English Certificate at Columbia College DC provides intensive English language instruction for students seeking to develop advanced English skills for the workplace.",
     fullDescription: "The Technical and Business English Certificate at Columbia College DC provides intensive English language instruction for students seeking to develop advanced English skills for the workplace. This program is designed for non-native English speakers who want to improve their English communication skills for professional settings. Students develop proficiency in speaking, listening, reading, and writing for business and technical contexts. The curriculum emphasizes professional vocabulary, business correspondence, presentations, and workplace communication.",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=400&fit=crop",
-    studyType: "Certificate",
+    image: businessEnglishHero.src,
+    studyType: "Associates Degree",
     credits: 36,
     duration: "1 year",
     startDates: ["January 2026", "June 2026"],

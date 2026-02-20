@@ -9,12 +9,7 @@ import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
 import { policiesTabs } from "@/lib/cms/content";
 import policiesHero from "@/assets/policies-hero.jpg";
-
-const subNavItems = [
-  { label: "Policies", href: "/student-services/policies" },
-  { label: "Library", href: "https://proxy.lirn.net/ColumbiaCollege" },
-  { label: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
-];
+import studentServicesSubNavItems from "../subNavItems";
 
 const Policies = () => {
   const [activeSection, setActiveSection] = useState(policiesTabs[0].id);
@@ -47,7 +42,7 @@ const Policies = () => {
         title="Policies"
         backgroundImage={policiesHero}
       />
-      <SubNavigation items={subNavItems} />
+      <SubNavigation items={studentServicesSubNavItems} />
 
       <main className="flex-1">
         <div className="container mx-auto px-4 py-12">

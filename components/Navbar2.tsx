@@ -57,8 +57,10 @@ const navItems: NavItem[] = [
     title: "Student Services",
     href: "/student-services",
     items: [
-      { title: "Policies", href: "/student-services/policies" },
       { title: "Library", href: "/student-services#library-resources" },
+      { title: "Graduation Requirements", href: "/student-services/graduation-requirements" },
+      { title: "Policies", href: "/student-services/policies" },
+      { title: "Career Outcomes", href: "/student-services/career-outcomes" },
       { title: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
     ],
   },
@@ -356,21 +358,6 @@ export const Navbar = ({ className }: { className?: string }) => {
                   )}
                 </div>
               ))}
-              
-              {/* Research link */}
-              <Link
-                href="/alumni"
-                className={cn(
-                  "h-12 px-4 text-sm font-medium transition-all duration-300 flex items-center relative group",
-                  "text-foreground hover:text-primary" 
-                )}
-              >
-                <span className="relative">
-                  Alumni
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary transform origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100" />
-                </span>
-              </Link>
-
               {/* CTA Button */}
               <Button
                 asChild

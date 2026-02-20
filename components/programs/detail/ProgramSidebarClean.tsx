@@ -10,6 +10,7 @@ interface ProgramSidebarCleanProps {
 
 export const ProgramSidebarClean = ({ program }: ProgramSidebarCleanProps) => {
   const contact = program.contactInfo || { email: "info@ccdc.edu", phone: "(703) 206-0508" };
+  const programTypeLabel = program.studyType === "Associates Degree" ? "Associate Degree" : program.studyType;
 
   return (
     <div className="lg:col-span-1">
@@ -18,8 +19,8 @@ export const ProgramSidebarClean = ({ program }: ProgramSidebarCleanProps) => {
         <div className="bg-card border border-border rounded-lg p-5">
           <div className="space-y-3 text-sm">
             <div className="flex justify-between py-1 border-b border-border">
-              <span className="text-muted-foreground">Study Type</span>
-              <span className="font-medium text-foreground">{program.studyType}</span>
+              <span className="text-muted-foreground">Program Type</span>
+              <span className="font-medium text-foreground">{programTypeLabel}</span>
             </div>
             <div className="flex justify-between py-1 border-b border-border">
               <span className="text-muted-foreground">Online Learning</span>

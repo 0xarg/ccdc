@@ -13,11 +13,8 @@ import supportServices from "@/assets/student-services-1.png"
 import library from "@/assets/library.png"
 import parking from "@/assets/parking.png"
 import campusSafety from "@/assets/campus-safety.png"
-const subNavItems = [
-  { label: "Policies", href: "/student-services/policies" },
-  { label: "Library", href: "https://proxy.lirn.net/ColumbiaCollege" },
-  { label: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
-];
+import studentServicesSubNavItems from "./subNavItems";
+
 const StudentServices = () => {
   const [otherServicesOpen, setOtherServicesOpen] = useState(true);
 
@@ -30,7 +27,7 @@ const StudentServices = () => {
         title="Student Services"
         backgroundImage={studentServicesHero}
       />
-      <SubNavigation items={subNavItems} />
+      <SubNavigation items={studentServicesSubNavItems} />
 
       <div className="section-padding">
         <div className="container-wide">

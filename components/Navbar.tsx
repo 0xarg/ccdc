@@ -58,8 +58,10 @@ const navItems: NavItem[] = [
     title: "Student Services",
     href: "/student-services",
     items: [
-      { title: "Policies", href: "/student-services/policies" },
       { title: "Library", href: "/student-services#library-resources" },
+      { title: "Graduation Requirements", href: "/student-services/graduation-requirements" },
+      { title: "Policies", href: "/student-services/policies" },
+      { title: "Career Outcomes", href: "/student-services/career-outcomes" },
       { title: "CANVAS", href: "https://ccdc.instructure.com/login/canvas" },
     ],
   },
@@ -226,14 +228,14 @@ export const Navbar = ({ className }: { className?: string }) => {
                 "w-20 h-20 rounded-full flex items-center justify-center transition-all duration-300",
                 isScrolled ? "size-14" : ""
               )}>
-                <Image src={logo} alt="Columbia College DC"  className="w-full h-full object-contain" />
+                <Image src={logo} alt="Columbia College"  className="w-full h-full object-contain" />
               </div>
               <div className="hidden sm:block">
                 <span className={cn(
                   "font-serif text-xl font-bold tracking-tight transition-colors duration-300",
                   isScrolled ? "text-foreground" : "text-white"
                 )}>
-                  Columbia College DC
+                  Columbia College
                 </span>
               </div>
             </Link>
@@ -357,23 +359,6 @@ export const Navbar = ({ className }: { className?: string }) => {
                   )}
                 </div>
               ))}
-              
-              {/* Research link */}
-              <Link
-                href="/alumni"
-                className={cn(
-                  "h-12 px-4 text-sm font-medium transition-all duration-300 flex items-center relative group",
-                  isScrolled 
-                    ? "text-foreground hover:text-primary" 
-                    : "text-white/90 hover:text-primary"
-                )}
-              >
-                <span className="relative">
-                  Alumni
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary transform origin-left transition-transform duration-300 scale-x-0 group-hover:scale-x-100" />
-                </span>
-              </Link>
-
               {/* CTA Button */}
               <Button
                 asChild

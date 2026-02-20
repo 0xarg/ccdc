@@ -2,7 +2,7 @@
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Calendar, MapPin, Clock, User, ExternalLink, Share2 } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/components/Navbar2";
 import { Footer } from "@/components/Footer";
 import { AIChatbot } from "@/components/AIChatbot";
 import { Button } from "@/components/ui/button";
@@ -47,16 +47,8 @@ const NewsEventDetail = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero Image */}
       <div className="relative h-[45vh] min-h-[320px] max-h-[520px] overflow-hidden">
-        <img
-          src={event.image}
-          alt={event.title}
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
 
-        {/* Back Link */}
         <div className="absolute top-0 left-0 right-0 z-10">
           <div className="container-wide -mt-4">
             <Link
@@ -70,14 +62,14 @@ const NewsEventDetail = () => {
         </div>
 
         {/* Title overlay */}
-        <div className="absolute bottom-0 left-0 right-0 container-wide pb-8">
+        <div className="absolute bottom-0 left-0  right-0 container-wide pb-8">
           <span
             className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-3 text-white"
             style={{ backgroundColor: color }}
           >
             {getCategoryLabel(event.category)}
           </span>
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl leading-tight">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold  max-w-3xl leading-tight">
             {event.title}
           </h1>
         </div>

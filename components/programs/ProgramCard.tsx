@@ -10,6 +10,8 @@ interface ProgramCardProps {
 }
 
 export const ProgramCard = ({ program, variant = "grid" }: ProgramCardProps) => {
+  const programTypeLabel = program.studyType === "Associates Degree" ? "Associate Degree" : program.studyType;
+
   if (variant === "list") {
     return (
       <Link
@@ -28,7 +30,7 @@ export const ProgramCard = ({ program, variant = "grid" }: ProgramCardProps) => 
 
             <div className="absolute top-3 left-3">
               <Badge variant="secondary" className="bg-primary text-primary-foreground">
-                {program.studyType}
+                {programTypeLabel}
               </Badge>
             </div>
           </div>
@@ -45,8 +47,8 @@ export const ProgramCard = ({ program, variant = "grid" }: ProgramCardProps) => 
             {/* Quick Info Grid */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
               <div>
-                <p className="text-muted-foreground">Study Type</p>
-                <p className="font-medium">{program.studyType}</p>
+                <p className="text-muted-foreground">Program Type</p>
+                <p className="font-medium">{programTypeLabel}</p>
               </div>
               <div>
                 <p className="text-muted-foreground">Credits</p>
@@ -95,7 +97,7 @@ export const ProgramCard = ({ program, variant = "grid" }: ProgramCardProps) => 
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           <Badge variant="secondary" className="bg-primary text-primary-foreground mb-2">
-            {program.studyType}
+            {programTypeLabel}
           </Badge>
           <h3 className="font-serif text-lg font-bold text-white">
             {program.name}

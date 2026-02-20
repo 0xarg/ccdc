@@ -79,7 +79,8 @@ Registration is free for all current students and alumni. Walk-ins are welcome, 
     date: "2026-06-19",
     endDate: "2026-06-20",
     category: "graduation",
-    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=500&fit=crop",
+    // this image is giving 404
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&h=500&fit=crop",
     excerpt: "Join us in celebrating the academic achievements of Columbia College DC's graduating class of Summer 2026. Family and friends are welcome.",
     fullContent: `We are proud to announce the Summer 2026 Graduation Ceremony for Columbia College DC. This milestone event celebrates the dedication and hard work of our graduating students.
 

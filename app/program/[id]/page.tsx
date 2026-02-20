@@ -1,6 +1,5 @@
 "use client"
 import { Button } from "@/components/ui/button";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 // import { programs } from "@/data/programs";
 import { programs } from "@/lib/cms/content";
@@ -14,10 +13,19 @@ import { useParams   } from "next/navigation";
 import Link from "next/link";
 import AIChatbot from "@/components/AIChatbot";
 import Navbar2 from "@/components/Navbar2";
+import { cn } from "@/lib/utils";
 
 const ProgramDetails = () => {
   const { id } = useParams<{ id: string }>();
   const program = programs.find((p) => p.id === id);
+  const isCertificate = program?.slug.endsWith("-certificate");
+  const baseSlug = program ? program.slug.replace(/-certificate$/, "") : "";
+  const degreeProgram = program
+    ? programs.find((p) => p.slug === baseSlug && !p.slug.endsWith("-certificate"))
+    : undefined;
+  const certificateProgram = program
+    ? programs.find((p) => p.slug === `${baseSlug}-certificate`)
+    : undefined;
 
   if (!program) {
     return (
@@ -52,7 +60,43 @@ const ProgramDetails = () => {
             <div className="lg:col-span-2 space-y-6">
               {/* Program Description */}
               <div className="space-y-4">
-                <h2 className="font-serif text-2xl font-bold text-foreground">Associated Degree | Certificate</h2>
+                <div className="inline-flex bg-secondary rounded-full p-1">
+                  {degreeProgram ? (
+                    <Link
+                      href={`/program/${degreeProgram.id}`}
+                      className={cn(
+                        "px-5 py-2 text-sm font-medium rounded-full transition-all",
+                        !isCertificate
+                          ? "bg-primary text-white shadow-sm"
+                          : "text-foreground hover:text-primary"
+                      )}
+                    >
+                      Associate
+                    </Link>
+                  ) : (
+                    <span className="px-5 py-2 text-sm font-medium rounded-full text-muted-foreground">
+                      Associate
+                    </span>
+                  )}
+
+                  {certificateProgram ? (
+                    <Link
+                      href={`/program/${certificateProgram.id}`}
+                      className={cn(
+                        "px-5 py-2 text-sm font-medium rounded-full transition-all",
+                        isCertificate
+                          ? "bg-primary text-white shadow-sm"
+                          : "text-foreground hover:text-primary"
+                      )}
+                    >
+                      Certificate
+                    </Link>
+                  ) : (
+                    <span className="px-5 py-2 text-sm font-medium rounded-full text-muted-foreground">
+                      Certificate
+                    </span>
+                  )}
+                </div>
                 <p className="text-muted-foreground leading-relaxed">
                   {program.fullDescription}
                 </p>

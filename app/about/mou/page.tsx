@@ -7,7 +7,6 @@ import { SubNavigation } from "@/components/shared/SubNavigation";
 import { ContentSection } from "@/components/shared/ContentSection";
 import { GlassCard } from "@/components/shared/GlassCard";
 import { PartnerGrid } from "@/components/shared/PartnerGrid";
-import { CheckCircle, GraduationCap } from "lucide-react";
 import mouHero from "../../../assets/mou-hero.jpg";
 import potomac from "../../../assets/potomac.jpg";
 import strayer from "../../../assets/strayer.jpg";
@@ -28,7 +27,9 @@ const transferPartners = [
   { name: "Strayer University", logo: strayer },
 ];
 
-const partnerInstitutions = mouPartners;
+const partnerInstitutions = mouPartners.filter(
+  (partner) => partner.name !== "Hyatt Regency Tysons Corner Center"
+);
 
 const MOU = () => {
   return (
@@ -62,13 +63,6 @@ const MOU = () => {
             <p className="text-muted-foreground leading-relaxed mb-6">
               This pathway is available upon successful completion of an <strong className="text-foreground">Associate Degree</strong> in <strong className="text-foreground">Business Administration</strong> or <strong className="text-foreground">Information Technology</strong> at Columbia College.
             </p>
-            <div className="flex items-center justify-center gap-2 text-primary font-medium">
-              <CheckCircle className="w-5 h-5" />
-              <span>Guaranteed Admission</span>
-            </div>
-            <p className="text-sm text-muted-foreground mt-2">
-              Students who complete the specified Associate programs are guaranteed admission to the partner universities to continue their studies.
-            </p>
           </GlassCard>
         </div>
       </ContentSection>
@@ -76,7 +70,7 @@ const MOU = () => {
       {/* Partner Institutions */}
       <ContentSection
         title="Partner Institutions"
-        subtitle="Columbia College has established partnerships with institutions around the world to expand educational opportunities."
+        subtitle="We have partnerships with over 50 universities worldwide and more than 100 industry partners."
         variant="muted"
       >
         <PartnerGrid partners={ partnerInstitutions} />
