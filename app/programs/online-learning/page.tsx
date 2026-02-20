@@ -8,6 +8,8 @@ import ContentSection from "@/components/shared/ContentSection";
 import onlineLearningHero from "@/assets/online-learning-hero.jpg";
 import { programs } from "@/lib/cms/content";
 import AIChatbot from "@/components/AIChatbot";
+import Image from "next/image";
+import onlineLearningImage from "@/assets/100-online-programs.jpg";
 
 const programsSubNav = [
   { label: "Programs", href: "/programs/finder" },
@@ -59,7 +61,7 @@ const OnlineLearning = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="order-2 lg:order-1">
             <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop"
+              src={onlineLearningImage.src}
               alt="Online learning students"
               className="rounded-2xl shadow-xl"
             />
