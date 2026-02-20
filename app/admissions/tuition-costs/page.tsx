@@ -7,13 +7,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { AIChatbot } from "@/components/AIChatbot";
 import tuitionCostsHero from "@/assets/tuition-costs-hero.jpg";
-
-const admissionsSubNav = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
-  { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "/admissions/financial-aid" },
-  { label: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
-];
+import admissionsSubNavItems from "../subNavItems";
 
 const tuitionData = [
   {
@@ -227,7 +221,7 @@ const TuitionCosts = () => {
         backgroundImage={tuitionCostsHero}
       />
       
-      <SubNavigation items={admissionsSubNav} />
+      <SubNavigation items={admissionsSubNavItems} />
 
 
       {/* Tuition & Additional Costs */}

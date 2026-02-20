@@ -20,10 +20,11 @@ const services = [
   {
     title: "Individually Guided Career Advising",
     image: guidedCareerAdvising,
+    imageClassName: "object-[0%_50%]",
   },
 ];
 
-const ServiceCard = ({ service, index }: { service: typeof services[0]; index: number }) => {
+const ServiceCard = ({ service, index }: { service: (typeof services)[number]; index: number }) => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.2 });
 
   return (
@@ -39,7 +40,10 @@ const ServiceCard = ({ service, index }: { service: typeof services[0]; index: n
         <Image
           src={service.image}
           alt={service.title}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          className={cn(
+            "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500",
+            service.imageClassName
+          )}
         />
       </div>
       <h3 className="font-medium  text-foreground group-hover:text-primary transition-colors duration-300 max-w-xs mx-auto">

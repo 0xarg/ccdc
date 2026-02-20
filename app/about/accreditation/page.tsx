@@ -20,6 +20,8 @@ const aboutSubNav = [
   { label: "History", href: "/about#history", isAnchor: false },
   { label: "Accreditation & Affiliations", href: "/about/accreditation", isAnchor: false },
   { label: "Memorandum of Understanding", href: "/about/mou", isAnchor: false },
+  { label: "News and events", href: "/news-events", isAnchor: false },
+  { label: "Contact US", href: "/contact", isAnchor: false },
 ];
 
 const accreditations = [

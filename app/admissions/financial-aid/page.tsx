@@ -9,13 +9,7 @@ import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
 import { financialAidTabs } from "@/lib/cms/content";
 import financialAidHero from "@/assets/financial-aid-hero.jpg";
-
-const subNavItems = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
-  { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "/admissions/financial-aid" },
-  { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },
-];
+import admissionsSubNavItems from "../subNavItems";
 
 const FinancialAid = () => {
   const [activeSection, setActiveSection] = useState(financialAidTabs[0].id);
@@ -37,7 +31,7 @@ const FinancialAid = () => {
         title="Financial Aid"
         backgroundImage={financialAidHero}
       />
-      <SubNavigation items={subNavItems} />
+      <SubNavigation items={admissionsSubNavItems} />
 
       <main className="flex-1">
         <div className="container mx-auto px-4 py-12">

@@ -31,6 +31,8 @@ const navItems: NavItem[] = [
       { title: "History", href: "/about#history" },
       { title: "Accreditation & Affiliations", href: "/about/accreditation" },
       { title: "Memorandum of Understanding", href: "/about/mou" },
+      { title: "News and events", href: "/news-events" },
+      { title: "Contact US", href: "/contact" },
     ],
   },
   {
@@ -50,6 +52,7 @@ const navItems: NavItem[] = [
     items: [
       { title: "Tuition & Costs", href: "/admissions/tuition-costs" },
       { title: "How to Apply", href: "/admissions/how-to-apply" },
+      { title: "International Admissions", href: "/admissions/international-admissions" },
       { title: "Financial Aid", href: "/admissions/financial-aid" },
       { title: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
     ],

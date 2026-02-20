@@ -36,17 +36,21 @@ const OnlineLearning = () => {
       {/* Standards Banner */}
       <div className="bg-muted ">
         <div className="container-wide py-6">
-          <h2 className="font-serif text-xl md:text-2xl font-bold mb-4">
+          <h2 className="font-serif text-3xl font-bold mb-4">
             Online Learning Standards
           </h2>
-          <p className="text-sm md:text-base opacity-90 max-w-4xl">
-            At Columbia College, online learning delivers the <strong>same quality of instruction as in-person classes</strong>. All programs and classes offered online <strong>follow federal and state regulations</strong>, with safeguards in place to <strong>verify student identity</strong> through secure logins, proctoring, or other technologies. <strong>Students are responsible for protecting their login information</strong>, while faculty and staff monitor progress and uphold academic integrity.
-            <br />
-            <br />
-            Faculty remain engaged with students and <strong>respond within 24 hours</strong>. Communication is conducted <strong>primarily through email</strong>. To ensure student success, online courses are designed with clear objectives, updated learning materials, and reliable technology. <strong>Students learn how to use Canvas when they first log in to their new accounts</strong>. Online VESL students receive orientation on Zoom expectations and a Canvas booklet for guidance. Additional training and support are available for all students, with in-person troubleshooting offered at the office.
-            <br />
-            <br />
-           <a className="text-primary hover:underline font-medium" href="/student-services/policies#institutional-policies">Click here</a> for Distance Learning policies.          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl text-sm md:text-base opacity-90">
+            <p>
+              At Columbia College, online learning delivers the <strong>same quality of instruction as in-person classes</strong>. All programs and classes offered online <strong>follow federal and state regulations</strong>, with safeguards in place to <strong>verify student identity</strong> through secure logins, proctoring, or other technologies. <strong>Students are responsible for protecting their login information</strong>, while faculty and staff monitor progress and uphold academic integrity.
+            </p>
+            <p>
+              Faculty remain engaged with students and <strong>respond within 24 hours</strong>. Communication is conducted <strong>primarily through email</strong>. To ensure student success, online courses are designed with clear objectives, updated learning materials, and reliable technology. <strong>Students learn how to use Canvas when they first log in to their new accounts</strong>. Online VESL students receive orientation on Zoom expectations and a Canvas booklet for guidance. Additional training and support are available for all students, with in-person troubleshooting offered at the office.{" "}
+              <a className="text-primary hover:underline font-medium" href="/student-services/policies#institutional-policies">
+                Click here
+              </a>{" "}
+              for Distance Learning policies.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -246,7 +250,7 @@ const OnlineLearning = () => {
             <a href="mailto:admin@ccdc.edu" className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl hover:shadow-lg transition-all">
               <Mail className="w-6 h-6 text-primary" />
               <span className="font-medium">Admissions</span>
-              <span className="text-sm text-muted-foreground">admin@ccdc.edu</span>
+              <span className="text-sm text-muted-foreground">info@ccdc.edu</span>
             </a>
             <a href="mailto:studentservices@ccdc.edu" className="flex flex-col items-center gap-2 p-4 bg-card border border-border rounded-xl hover:shadow-lg transition-all">
               <Mail className="w-6 h-6 text-primary" />

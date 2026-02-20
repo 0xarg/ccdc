@@ -10,13 +10,7 @@ import ContentRenderer from "@/components/ContentRenderer";
 import { cn } from "@/lib/utils";
 import { fafsaFaqTabs } from "@/lib/cms/content";
 import fafsaFaqBg from "@/assets/fafsa-faq-hero.jpg";
-
-const subNavItems = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
-  { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "/admissions/financial-aid" },
-  { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },
-];
+import admissionsSubNavItems from "../subNavItems";
 
 const FafsaFaq = () => {
   const [activeSection, setActiveSection] = useState(fafsaFaqTabs[0].id);
@@ -38,7 +32,7 @@ const FafsaFaq = () => {
         title="FAFSA & FAQ"
         backgroundImage={fafsaFaqBg}
       />
-      <SubNavigation items={subNavItems} />
+      <SubNavigation items={admissionsSubNavItems} />
 
       <main className="flex-1">
         <div className="container mx-auto px-4 py-12">

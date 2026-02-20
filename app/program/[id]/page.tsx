@@ -12,7 +12,7 @@ import InstructorsSection from "@/components/programs/detail/InstructorsSection"
 import { useParams   } from "next/navigation";
 import Link from "next/link";
 import AIChatbot from "@/components/AIChatbot";
-import Navbar2 from "@/components/Navbar2";
+import Navbar from "@/components/Navbar";
 import { cn } from "@/lib/utils";
 
 const ProgramDetails = () => {
@@ -26,11 +26,13 @@ const ProgramDetails = () => {
   const certificateProgram = program
     ? programs.find((p) => p.slug === `${baseSlug}-certificate`)
     : undefined;
+  const dentalLabsVideoUrl =
+    "https://ccedu-my.sharepoint.com/personal/erink_ccdc_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Ferink%5Fccdc%5Fedu%2FDocuments%2FSocial%20Media%2FDLT2026%5FPaula%5FOriginal%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E7c03a58d%2D7199%2D4249%2D8df9%2D5fe2f83687e9&ga=1";
 
   if (!program) {
     return (
       <div className="min-h-screen bg-background">
-        <Navbar2 />
+        <Navbar />
         <div className="pt-32 pb-16 text-center">
           <h1 className="font-serif text-4xl font-bold mb-4">Program Not Found</h1>
           <p className="text-muted-foreground mb-8">
@@ -47,7 +49,7 @@ const ProgramDetails = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Navbar2 />
+      <Navbar />
 
       {/* Header Section - No Hero Image */}
       <ProgramHeader program={program} />
@@ -102,19 +104,37 @@ const ProgramDetails = () => {
                 </p>
               </div>
 
-              {/* Video Placeholder */}
-              <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
-                <img
-                  src={program.image}
-                  alt={program.name}
-                  className="w-full h-full object-cover opacity-60"
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-14 h-14 rounded-full bg-foreground/90 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-                    <div className="w-0 h-0 border-l-[16px] border-l-background border-y-[10px] border-y-transparent ml-1" />
+              {/* Program Video */}
+              {program.id === "dental-labs" ? (
+                <div className="relative aspect-video bg-muted rounded-lg overflow-hidden border border-border">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+                    <p className="text-muted-foreground">
+                      This video cannot be embedded due to Microsoft login restrictions.
+                    </p>
+                    <a
+                      href={dentalLabsVideoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-full bg-primary px-6 py-2 text-sm font-medium text-white hover:bg-primary-dark transition-colors"
+                    >
+                      Open Dental Labs Video
+                    </a>
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="relative aspect-video bg-muted rounded-lg overflow-hidden">
+                  <img
+                    src={program.image}
+                    alt={program.name}
+                    className="w-full h-full object-cover opacity-60"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-foreground/90 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+                      <div className="w-0 h-0 border-l-[16px] border-l-background border-y-[10px] border-y-transparent ml-1" />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Accordion Sections */}
               <ProgramAccordions program={program} />

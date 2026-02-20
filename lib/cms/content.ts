@@ -3,6 +3,8 @@ import { fafsaFaqTabs } from "@/data/fafsaFaqContent";
 import { financialAidTabs } from "@/data/financialAidContent";
 import {
   howToApplyTabs,
+  howToApplyDomesticTabs,
+  internationalAdmissionsTabs,
   admissionsRepresentatives,
   type ContentBlock,
 } from "@/data/howToApplyContent";
@@ -47,6 +49,8 @@ export const cmsContent = {
   fafsaFaqTabs,
   financialAidTabs,
   howToApplyTabs,
+  howToApplyDomesticTabs,
+  internationalAdmissionsTabs,
   admissionsRepresentatives,
   calendarEvents,
   filterCategories,
@@ -66,6 +70,8 @@ export {
   fafsaFaqTabs,
   financialAidTabs,
   howToApplyTabs,
+  howToApplyDomesticTabs,
+  internationalAdmissionsTabs,
   admissionsRepresentatives,
   calendarEvents,
   filterCategories,

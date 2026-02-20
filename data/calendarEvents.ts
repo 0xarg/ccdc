@@ -151,27 +151,49 @@ const startOfToday = () => {
 const sortByDateAsc = (a: CalendarEvent, b: CalendarEvent) =>
   parseIsoDate(a.date).getTime() - parseIsoDate(b.date).getTime();
 
+const isClassStartEvent = (event: CalendarEvent) => {
+  const title = event.title.toLowerCase();
+  return (
+    event.category === "programs" &&
+    ((title.includes("class") && (title.includes("begin") || title.includes("start"))) ||
+      title.includes("session i") ||
+      title.includes("session ii") ||
+      title.includes("session iii"))
+  );
+};
+
 export const getQuickInfoImportantDates = (limit = 2): QuickInfoDateItem[] => {
-  const quickInfoCategories: EventCategory[] = [
-    "financial-aid-deadline",
-    "programs",
-    "registration-deadline",
-    "registration-start",
-    "tuition-deadline",
-  ];
-
-  const relevant = calendarEvents
-    .filter((event) => quickInfoCategories.includes(event.category))
-    .sort(sortByDateAsc);
-
   const today = startOfToday();
-  const upcoming = relevant.filter((event) => parseIsoDate(event.date) >= today);
-  const source = upcoming.length > 0 ? upcoming : relevant;
+  const important: QuickInfoDateItem[] = [];
 
-  return source.slice(0, limit).map((event) => ({
-    id: event.id,
-    date: event.date,
-    label: event.title,
-    icon: event.category === "financial-aid-deadline" ? "clock" : "calendar",
-  }));
+  const financialAidEvents = calendarEvents
+    .filter((event) => event.category === "financial-aid-deadline")
+    .sort(sortByDateAsc);
+  const upcomingFinancialAid = financialAidEvents.find((event) => parseIsoDate(event.date) >= today);
+  const financialAidEvent = upcomingFinancialAid ?? financialAidEvents[0];
+  if (financialAidEvent) {
+    important.push({
+      id: financialAidEvent.id,
+      date: financialAidEvent.date,
+      label: financialAidEvent.title,
+      icon: "clock",
+    });
+  }
+
+  const classStartEvents = calendarEvents
+    .filter(isClassStartEvent)
+    .sort(sortByDateAsc);
+  const upcomingClassStart = classStartEvents.find((event) => parseIsoDate(event.date) >= today);
+  const classStartEvent = upcomingClassStart ?? classStartEvents[0];
+  const hasAnyPastClassStart = classStartEvents.some((event) => parseIsoDate(event.date) < today);
+  if (classStartEvent) {
+    important.push({
+      id: classStartEvent.id,
+      date: classStartEvent.date,
+      label: hasAnyPastClassStart ? "Next Class Start" : "Classes Start",
+      icon: "calendar",
+    });
+  }
+
+  return important.slice(0, limit);
 };

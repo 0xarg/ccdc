@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/shared/PageHero";
@@ -10,19 +11,14 @@ import ContentRenderer from "@/components/ContentRenderer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { howToApplyTabs, admissionsRepresentatives } from "@/lib/cms/content";
+import { howToApplyDomesticTabs, internationalAdmissionsTabs, admissionsRepresentatives } from "@/lib/cms/content";
 import howToApplyBg from "@/assets/how-to-apply-hero.jpg";
-
-const subNavItems = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
-  { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "/admissions/financial-aid" },
-  { label: "FAFSA & FAQ", href: "/admissions/fafsa-faq" },
-];
+import admissionsSubNavItems from "../subNavItems";
 
 const HowToApplyContent = () => {
   const searchParams = useSearchParams();
-  const [activeSection, setActiveSection] = useState(howToApplyTabs[0].id);
+  const router = useRouter();
+  const [activeSection, setActiveSection] = useState(howToApplyDomesticTabs[0].id);
 
   // Read URL parameter on mount
   useEffect(() => {
@@ -30,18 +26,24 @@ const HowToApplyContent = () => {
     
     // Find matching tab by label
     if (tab) {
-      const matchingTab = howToApplyTabs.find(t => t.label === tab);
+      const matchingTab = howToApplyDomesticTabs.find(t => t.label === tab);
       if (matchingTab) {
         setActiveSection(matchingTab.id);
+        return;
+      }
+
+      const internationalTab = internationalAdmissionsTabs.find((t) => t.label === tab);
+      if (internationalTab) {
+        router.push(`/admissions/international-admissions?tab=${encodeURIComponent(tab)}`);
       }
     }
-  }, [searchParams]);
+  }, [searchParams, router]);
 
   // Find the active tab content
-  const activeTab = howToApplyTabs.find(tab => tab.id === activeSection) || howToApplyTabs[0];
+  const activeTab = howToApplyDomesticTabs.find(tab => tab.id === activeSection) || howToApplyDomesticTabs[0];
 
   // Generate sidebar navigation from tabs
-  const sidebarNav = howToApplyTabs.map(tab => ({
+  const sidebarNav = howToApplyDomesticTabs.map(tab => ({
     id: tab.id,
     label: tab.label,
   }));
@@ -63,11 +65,21 @@ const HowToApplyContent = () => {
               <Card key={index} className="overflow-hidden hover:shadow-lg transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
-                    <img
-                      src={rep.image.src}
-                      alt={rep.name}
-                      className="w-16 h-16 rounded-full object-cover"
-                    />
+                    {rep.image ? (
+                      <img
+                        src={rep.image.src}
+                        alt={rep.name}
+                        className="w-16 h-16 rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-sm font-semibold text-muted-foreground">
+                        {rep.name
+                          .split(" ")
+                          .map((part: string) => part[0])
+                          .join("")
+                          .slice(0, 2)}
+                      </div>
+                    )}
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="font-semibold">{rep.name}</h3>
@@ -97,6 +109,25 @@ const HowToApplyContent = () => {
               </Card>
             ))}
           </div>
+        </div>
+      );
+    }
+
+    if (activeSection === "international-admissions-link") {
+      return (
+        <div className="space-y-6">
+          <div>
+            <h2 className="font-serif text-3xl font-bold mb-4">International Admissions</h2>
+            <p className="text-muted-foreground mb-6">
+              For international student visa and exchange visitor admissions, use the dedicated International Admissions page.
+            </p>
+          </div>
+          <a
+            href="/admissions/international-admissions"
+            className="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary-dark transition-colors"
+          >
+            Go to International Admissions
+          </a>
         </div>
       );
     }
@@ -161,7 +192,7 @@ const HowToApply = () => {
         title="How to Apply"
         backgroundImage={howToApplyBg}
       />
-      <SubNavigation items={subNavItems} />
+      <SubNavigation items={admissionsSubNavItems} />
 
       <main className="flex-1">
         <Suspense fallback={<div className="container mx-auto px-4 py-12">Loading...</div>}>

@@ -6,6 +6,7 @@ import faisalAmarkhil from "@/assets/faisal-amarkhil.jpg";
 import NargisAzizi from "@/assets/nargis-azizi.jpg";
 import Andrea from "@/assets/andrea-de-pablo.jpg";
 import joy from "@/assets/joy-uthenphan.jpg";
+import gitaAkhgar from "@/assets/gitaAkhgar.png";
 export interface ContentBlock {
   type: 'heading' | 'paragraph' | 'list' | 'table' | 'contact' | 'steps' | 'note';
   level?: 1 | 2 | 3 | 4;
@@ -1528,6 +1529,42 @@ export const howToApplyTabs: TabContent[] = [
   },
 ];
 
+const internationalAdmissionsTabIds = [
+  'f1-visa',
+  'f1-transfer',
+  'f1-change-status',
+  'f1-111-program',
+  'j1-student',
+  'j1-professor',
+  'j1-intern',
+  'j1-aupair',
+  'on-campus-employment',
+  'maintaining-visa',
+];
+
+export const internationalAdmissionsTabs: TabContent[] = howToApplyTabs.filter((tab) =>
+  internationalAdmissionsTabIds.includes(tab.id)
+);
+
+export const howToApplyDomesticTabs: TabContent[] = [
+  ...howToApplyTabs.filter((tab) => !internationalAdmissionsTabIds.includes(tab.id)),
+  {
+    id: 'international-admissions-link',
+    label: 'International Admissions',
+    sections: [
+      {
+        type: 'heading',
+        level: 2,
+        content: 'International Admissions',
+      },
+      {
+        type: 'paragraph',
+        content: 'For F-1 and J-1 visa admissions information, visit the International Admissions page.',
+      },
+    ],
+  },
+];
+
 export const admissionsRepresentatives = [
   {
     name: 'Julie Park',
@@ -1582,5 +1619,95 @@ export const admissionsRepresentatives = [
     phone: '(703) 943-6163',
     image: joy,
     flag: '🇹🇭',
+  },
+  {
+    name: 'Safi Ali',
+    title: 'Admissions Representative',
+    description: 'From Afghanistan. Contact for enrollment assistance.',
+    email: 'mohammada@ccdc.edu',
+    phone: '540-359-5759',
+    image: null,
+    flag: '🇦🇫',
+  },
+  {
+    name: 'Gita Akhgar',
+    title: 'Admissions Representative',
+    description: 'From Afghanistan. Contact for enrollment assistance.',
+    email: 'gitaa@ccdc.edu',
+    phone: '301-332-3699',
+    image: gitaAkhgar,
+    flag: '🇦🇫',
+  },
+  {
+    name: 'Laila Ebadi',
+    title: 'Senior Admissions',
+    description: 'From Afghanistan. Contact for enrollment assistance.',
+    email: 'lailae@ccdc.edu',
+    phone: '703-606-8625',
+    image: null,
+    flag: '🇦🇫',
+  },
+  {
+    name: 'Lina Gao',
+    title: 'Admissions Representative',
+    description: 'From China. Contact for enrollment assistance.',
+    email: 'linag@ccdc.edu',
+    phone: '703-217-2612',
+    image: null,
+    flag: '🇨🇳',
+  },
+  {
+    name: 'Wendy Cao',
+    title: 'Admissions Representative',
+    description: 'From China. Contact for enrollment assistance.',
+    email: 'wendyc@ccdc.edu',
+    phone: '(301)800-8880',
+    image: null,
+    flag: '🇨🇳',
+  },
+  {
+    name: 'Ashley Park',
+    title: 'Assistant Director of Admissions',
+    description: 'From Korea. Contact for enrollment assistance.',
+    email: 'ashleyp@ccdc.edu',
+    phone: '571-249-3345',
+    image: null,
+    flag: '🇰🇷',
+  },
+  {
+    name: 'Sophie Lee',
+    title: 'Senior Admissions',
+    description: 'From Korea. Contact for enrollment assistance.',
+    email: 'sophiel@ccdc.edu',
+    phone: '703-206-0508',
+    image: null,
+    flag: '🇰🇷',
+  },
+  {
+    name: 'Tagwa Osman',
+    title: 'Admissions Representative',
+    description: 'From Sudan. Contact for enrollment assistance.',
+    email: 'tagwao@ccdc.edu',
+    phone: '703-459-8022',
+    image: null,
+    flag: '🇸🇩',
+  },
+  {
+    name: 'Naw Wah',
+    title: 'Admissions Representative',
+    description: 'From Myanmar. Contact for enrollment assistance.',
+    email: 'nawwahh@ccdc.edu',
+    phone: '(301) 395-4511',
+    image: null,
+    flag: '🇲🇲',
+  },
+  {
+    name: 'Hkawn Raw Sumlut',
+    title: 'Admissions Representative',
+    description: 'From Myanmar. Contact for enrollment assistance.',
+    email: 'hkawns@ccdc.edu',
+    phone: '(270) 316-6951',
+    image: null,
+    flag: '🇲🇲',
   },
 ];

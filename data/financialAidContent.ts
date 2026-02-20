@@ -90,27 +90,6 @@ export const financialAidTabs: TabContent[] = [
       {
         type: 'heading',
         level: 3,
-        content: 'Does bankruptcy affect eligibility?',
-      },
-      {
-        type: 'paragraph',
-        content: 'Your bankruptcy status does not affect your financial need calculation for financial aid.',
-      },
-      {
-        type: 'paragraph',
-        content: 'However, before aid can be awarded, you must submit one of the following to the Office of Financial Aid:',
-      },
-      {
-        type: 'list',
-        items: [
-          { content: 'A copy of your "Meeting of the Creditors" letter, which you can obtain from your attorney or the court' },
-          { content: 'Or another document showing that your education loans are NOT included in the bankruptcy' },
-          { content: 'Contact your attorney or the court if you need help obtaining this documentation.' },
-        ],
-      },
-      {
-        type: 'heading',
-        level: 3,
         content: 'Satisfactory Academic Progress (SAP)',
       },
       {

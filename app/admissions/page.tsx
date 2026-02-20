@@ -10,13 +10,7 @@ import Link from "next/link";
 import admissionsHero from "@/assets/admissions-hero.jpg";
 import QuickInfo2 from "@/components/QuickInfo2";
 import AIChatbot from "@/components/AIChatbot";
-
-const admissionsSubNav = [
-  { label: "Tuition & Costs", href: "/admissions/tuition-costs" },
-  { label: "How to Apply", href: "/admissions/how-to-apply" },
-  { label: "Financial Aid", href: "/admissions/financial-aid" },
-  { label: "FAFSA FAQ", href: "/admissions/fafsa-faq" },
-];
+import admissionsSubNavItems from "./subNavItems";
 
 
 
@@ -68,7 +62,7 @@ const Admissions = () => {
         backgroundImage={admissionsHero}
       />
       
-      <SubNavigation items={admissionsSubNav} />
+      <SubNavigation items={admissionsSubNavItems} />
 
       {/* Quick Links & Important Dates */}
       <QuickInfo2/>
